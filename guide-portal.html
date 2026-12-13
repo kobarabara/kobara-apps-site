@@ -2,183 +2,960 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ensemble Portal 使い方ガイド｜団体作成から日々の運営まで</title>
-  <meta name="description" content="Ensemble Portalを初めて使う音楽団体向けの使い方ガイドです。団体作成、団員招待、練習予定・出欠、楽譜、アンケート、動画、イベント調整、公開ページの使い方を順番に紹介します。">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ensemble Portal 使い方ガイド｜団員・管理者向け手順書</title>
+  <meta name="description" content="参加申請や招待後のログイン、出欠登録、パート譜の取得、アンケート、団員へのメールの手順を、実際のボタン名と完了の目印で確認できます。">
   <link rel="canonical" href="https://apps.kobaracreative.com/guide-portal.html">
   <link rel="stylesheet" href="assets/site.css">
   <style>
-    html { scroll-behavior: smooth; }
-    .guide-wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
-    .guide-hero { padding: 42px; border: 1px solid #e4d8c6; border-radius: 24px; background: linear-gradient(135deg, #fffdf9, #f3eadc); box-shadow: 0 12px 30px rgba(30,40,60,.07); }
-    .guide-hero h1 { margin: 8px 0 14px; color: #14213d; font-size: clamp(1.8rem,4vw,2.55rem); line-height: 1.35; }
-    .guide-hero p { margin: 0; line-height: 1.9; }
-    .guide-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-    .guide-actions .btn { display: inline-flex; min-height: 46px; padding: 0 18px; align-items: center; justify-content: center; border: 1px solid #263f68; border-radius: 999px; color: #263f68; background: #fff; font-weight: 700; text-decoration: none; }
-    .guide-actions .btn-primary { color: #fff; background: #263f68; }
-    .guide-actions .btn-primary:hover { background: #14213d; border-color: #14213d; }
-    .guide-actions .btn-secondary:hover { background: #f6eddf; }
-    .guide-section { scroll-margin-top: 24px; margin-top: 38px; padding: 34px; border: 1px solid #e8dfd3; border-radius: 20px; background: #fff; box-shadow: 0 8px 22px rgba(30,40,60,.045); }
-    .guide-section h2 { margin: 0 0 12px; color: #14213d; font-size: 1.55rem; }
-    .guide-section h3 { margin: 28px 0 10px; color: #263f68; font-size: 1.15rem; }
-    .guide-section p, .guide-section li { line-height: 1.85; }
-    .guide-section p { margin: 0 0 14px; }
-    .guide-label { display: inline-block; color: #52657f; font-size: .83rem; font-weight: 800; letter-spacing: .08em; }
-    .guide-toc, .guide-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin-top: 20px; }
-    .guide-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-    .guide-toc a, .guide-card { display: block; padding: 18px; border: 1px solid #dfd4c3; border-radius: 14px; color: #14213d; background: #fdfaf5; line-height: 1.6; }
-    .guide-toc a { font-weight: 700; text-decoration: none; }
-    .guide-toc a:hover { background: #f6eddf; }
-    .guide-toc small { display: block; margin-top: 5px; color: #60708a; font-size: .82rem; font-weight: 400; }
-    .guide-card h3 { margin: 0 0 7px; font-size: 1.05rem; }
-    .guide-card p { margin: 0; font-size: .96rem; }
-    .guide-note { margin-top: 20px; padding: 17px 19px; border-left: 4px solid #b88940; border-radius: 10px; background: #fbf6ed; line-height: 1.8; }
-    .guide-warning { border-left-color: #a9514c; background: #fff6f4; }
-    .step-list { counter-reset: step; margin: 16px 0 0; padding: 0; list-style: none; }
-    .step-list li { position: relative; min-height: 38px; padding: 0 0 17px 52px; }
-    .step-list li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0; display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; color: #fff; background: #23395d; font-weight: 800; }
-    .step-list li:not(:last-child)::after { content: ""; position: absolute; top: 34px; bottom: 0; left: 14px; width: 2px; background: #d9e0e9; }
-    details { margin-top: 14px; border: 1px solid #e5ddd2; border-radius: 12px; background: #fff; }
-    summary { padding: 15px 17px; cursor: pointer; color: #263f68; font-weight: 700; }
-    details > div { padding: 0 17px 17px; line-height: 1.8; }
-    .guide-back { margin-top: 25px; text-align: right; }
-    .guide-back a { color: #263f68; font-weight: 700; }
-    @media (max-width:760px) { .guide-wrap{padding:20px 14px 56px}.guide-hero,.guide-section{padding:24px 19px;border-radius:17px}.guide-toc,.guide-grid{grid-template-columns:1fr}.guide-toc{gap:0;margin-top:10px}.guide-toc a{padding:10px 2px;border:0;border-bottom:1px solid #dfd4c3;border-radius:0;background:transparent;line-height:1.5}.guide-toc small{display:inline;margin:0 0 0 8px;font-size:.78rem}.guide-actions .btn{width:100%;text-align:center} }
+    html { scroll-behavior:auto; }
+    .site-header { position:static; background:#fffdf9; }
+    .guide {
+      --ink:#152f4e; --teal:#176154; --muted:#48617b; --hair:#d9e2e8;
+      --paper:#fff; --bar:58px; --round:16px;
+      width:min(1080px, 100% - 40px); margin:28px auto 56px; color:var(--ink);
+      overflow-wrap:anywhere; line-break:strict;
+    }
+    .guide :is(h1, h2, p, ol) { margin:0; }
+    .guide :is(h1, h2, summary) { line-height:1.45; }
+    .guide [id], .guide summary { scroll-margin-top:calc(var(--bar) + 15px); }
+    .guide a, .guide summary { touch-action:manipulation; text-underline-offset:.24em; }
+    .guide a:focus-visible, .guide summary:focus-visible, .skip:focus { outline:3px solid #ab5418; outline-offset:2px; }
+    .skip { position:absolute; left:6px; top:-100px; padding:10px; background:white; }
+    .skip:focus { top:6px; z-index:50; }
+    .intro {
+      position:relative; overflow:hidden; padding:30px 40px; border-radius:22px;
+      color:white; background:#153754; isolation:isolate;
+    }
+    .intro .product { color:#a7e5d3; letter-spacing:.075em; font-weight:700; }
+    .intro h1 { font-size:clamp(1.75rem,4.2vw,2.5rem); letter-spacing:.04em; margin:.08em 0 .22em; }
+    .intro p { line-height:1.6; }
+    .staff { position:absolute; right:3%; height:82%; top:10%; color:#e9c384; z-index:-1; }
+    .shortcut, .end, .mail-links, .related { display:flex; align-items:center; flex-wrap:wrap; gap:6px 20px; }
+    .shortcut {
+      position:sticky; top:0; z-index:10; background:#f8f4ed; min-height:var(--bar);
+      border-bottom:1px solid #ded6c9; font-size:.93rem; padding:3px 8px;
+    }
+    .shortcut a, .end a, .back, .related a, .mail-links a, .contents a, .quick a {
+      display:inline-flex; align-items:center; min-height:44px; font-weight:650;
+      color:#224f78; text-decoration:none; line-height:1.5;
+    }
+    .shortcut a:last-child { margin-left:auto; }
+    .guide a:hover { text-decoration:underline; }
+    .paths { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding:22px 0 16px; }
+    .lane, .mail-links { border:1px solid #e4ddd3; background:var(--paper); border-radius:var(--round); padding:21px 24px; }
+    .lane { --lane:#1a4a78; --wash:#eff5fa; }
+    .lane + .lane { --lane:var(--teal); --wash:#edf7f3; }
+    .lane h2 { margin-bottom:14px; color:var(--lane); font-size:1.13rem; }
+    .quick { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .quick a {
+      color:var(--lane); background:var(--wash); border-radius:9px; padding:10px 12px;
+      min-height:48px; justify-content:space-between; gap:6px;
+    }
+    .quick a::after { content:'›'; font-size:1.25em; line-height:1; }
+    .quick a:hover { box-shadow:inset 0 0 0 1.5px var(--lane); }
+    .mail-links { padding:8px 24px; gap:0 24px; }
+    .mail-links h2, .contents h2 { font-size:1rem; }
+    .mail-links a, .related a { text-decoration:underline; font-size:.91rem; }
+    .hint, .chapter-intro { color:var(--muted); font-size:.94rem; }
+    .guide .hint { margin:14px 0 30px; }
+    .book { display:grid; grid-template-columns:242px minmax(0,1fr); gap:44px; align-items:start; }
+    .contents { position:sticky; top:calc(var(--bar) + 14px); max-height:calc(100dvh - var(--bar) - 30px); overflow:auto; }
+    .contents h2 { padding-bottom:10px; }
+    .contents a { width:100%; font-size:.95rem; }
+    .contents div { border-block:1px solid #dcd3c5; margin:0 0 6px; padding:4px 0; }
+    .chapter { margin-bottom:24px; }
+    .chapter h2 { display:flex; gap:12px; align-items:baseline; font-size:1.35rem; margin:0 0 12px; }
+    .chapter h2 span { color:var(--teal); font:700 .92rem/1.2 ui-monospace, monospace; letter-spacing:.07em; }
+    .chapter-intro a { color:#214d78; margin-left:.4em; }
+    .task {
+      border:1px solid #dedfdc; margin:8px 0; border-radius:14px; background:var(--paper);
+      box-shadow:0 2px 4px #1c2b3805;
+    }
+    .task:target { border-color:var(--teal); box-shadow:0 0 0 1px var(--teal); }
+    .task > summary {
+      padding:16px 21px; cursor:pointer; display:grid; align-items:center;
+      grid-template-columns:1fr auto 18px; gap:4px 12px; font-size:1.05rem; font-weight:700; list-style:none;
+    }
+    .task > summary::-webkit-details-marker { display:none; }
+    .task > summary::after {
+      content:""; width:8px; height:8px; border:solid var(--teal); border-width:0 2px 2px 0;
+      transform:rotate(45deg); grid-column:3; justify-self:center; margin-top:-4px;
+    }
+    .task[open] > summary::after { transform:rotate(225deg); margin-top:4px; }
+    .task[open] > summary { border-bottom:1px solid var(--hair); }
+    .task > summary:hover { color:var(--teal); }
+    .responsibility { color:var(--teal); font-size:.82rem; font-weight:600; }
+    .procedure { padding:16px 22px 18px; }
+    .conclusion { color:var(--teal); font-weight:650; }
+    .procedure ol { padding:0; list-style:none; counter-reset:step; }
+    .procedure li { position:relative; padding-left:36px; margin:14px 0 0; counter-increment:step; }
+    .procedure li::before {
+      content:counter(step); position:absolute; left:0; top:1px; border-radius:50%;
+      width:25px; height:25px; text-align:center; background:#e9f0f8; color:var(--ink); font:bold .87rem/25px system-ui;
+    }
+    .procedure strong { word-break:keep-all; overflow-wrap:anywhere; color:#123b64; font-weight:700; }
+    .procedure :is(.tip, .attention) { margin-top:16px; padding:11px 15px; border-left:3px solid #7c9cb4; color:#284967; background:#f2f6fa; font-size:.93rem; }
+    .procedure .attention { color:#644010; border-color:#b77a2a; background:#fff5e6; }
+    .related { margin:10px 0 -6px; gap:0 20px; }
+    .back { font-size:.9rem; }
+    .end { padding-top:16px; border-top:1px solid #dcd3c5; }
+    @media (max-width:930px) {
+      .book { grid-template-columns:1fr; gap:24px; }
+      .contents { position:static; max-height:none; }
+      .contents div { display:grid; grid-template-columns:1fr 1fr; gap:0 14px; }
+      .contents > a { width:auto; margin-right:20px; }
+      .staff { height:auto; width:34%; top:15%; }
+      .paths { gap:12px; }
+      .lane { padding:16px; }
+      .quick a { font-size:.94rem; padding:9px; }
+    }
+    @media (max-width:720px) {
+      .site-header .brand-sub { display:none; }
+      .site-header .brand { font-size:1.15rem; }
+      .site-header .container { width:calc(100% - 28px); }
+      .site-header .topbar { min-height:52px; padding:4px 0; gap:4px; }
+      .site-header .site-nav { gap:4px; }
+      .site-header .site-nav a { padding:9px 7px; font-size:.83rem; }
+      .guide { width:calc(100% - 28px); margin-top:10px; --bar:50px; }
+      .intro { padding:19px; border-radius:16px; }
+      .intro .product { font-size:.87rem; }
+      .intro p { font-size:.94rem; }
+      .staff { right:1%; width:36%; top:7%; }
+      .shortcut { gap:0 16px; font-size:.875rem; margin:0 -14px; padding:3px 14px; }
+      .paths { grid-template-columns:minmax(0,1fr); padding:14px 0 12px; }
+      .lane, .mail-links { padding:14px; }
+      .lane h2 { margin-bottom:10px; font-size:1.03rem; }
+      .quick { gap:7px; }
+      .quick a { padding:9px; font-size:.91rem; min-height:46px; gap:2px; }
+      .mail-links { display:grid; grid-template-columns:1fr 1fr; gap:0 6px; }
+      .mail-links h2 { grid-column:1/-1; }
+      .contents a, .mail-links a, .related a { font-size:.885rem; }
+      .chapter h2 { font-size:1.15rem; gap:8px; }
+      .task > summary { padding:14px; grid-template-columns:minmax(0,1fr) 18px; gap:3px 6px; font-size:1.02rem; }
+      .task > summary::after { grid-column:2; grid-row:1; }
+      .responsibility { grid-column:1; grid-row:2; }
+      .procedure { padding:14px; }
+      .procedure li { padding-left:30px; }
+      .procedure li::before { width:22px; height:22px; line-height:22px; top:3px; }
+      .procedure :is(.tip,.attention) { padding:10px; }
+      .related { gap:0 14px; }
+      .end { flex-direction:column; gap:0; }
+    }
+    @media (max-width:370px) {
+      .shortcut { gap:0 10px; font-size:.81rem; }
+      .quick a { font-size:.86rem; padding:8px 6px; }
+      .quick a::after { display:none; }
+      .contents div { grid-template-columns:1fr; }
+      .staff { width:31%; }
+    }
+    @media print {
+      .site-header, .site-footer, .shortcut, .back, .end, .contents, .start, .staff, .related { display:none; }
+      .book { display:block; }
+      .guide { width:100%; margin:0; }
+      .task { break-inside:avoid; }
+      .intro, .intro .product { background:white; color:var(--ink); }
+    }
   </style>
 </head>
 <body data-page="guide-portal.html">
-  <div class="site-shell">
+  <div class="site-shell" id="top">
+    <a class="skip" href="#toc">手順の目次へ</a>
     <div id="site-header"></div>
-    <main class="site-main"><div class="guide-wrap">
-      <section class="guide-hero" id="top">
-        <span class="guide-label">ENSEMBLE PORTAL GUIDE</span>
-        <h1>オーケストラ・アンサンブルの団体運営アプリ「Ensemble Portal」使い方ガイド</h1>
-        <p>Ensemble Portalは、音楽団体の公開ページと、団員向けの連絡・予定・楽譜・動画をひとつにまとめるサービスです。このガイドでは、団体を作る方と参加する方が、最初に何をすればよいかを順番に説明します。</p>
-        <div class="guide-actions">
-          <a class="btn btn-primary" href="https://music.kobaracreative.com/members/organizations/create/">団体を作る</a>
-          <a class="btn btn-secondary" href="https://music.kobaracreative.com/">Ensemble Portalを開く</a>
+    <main class="guide">
+      <header class="intro" id="overview">
+        <div>
+          <p class="product" lang="en">Ensemble Portal</p>
+          <h1>使い方ガイド</h1>
+          <p>操作と完了の目印を目的別に確認できます。</p>
         </div>
-      </section>
-
-      <section class="guide-section">
-        <span class="guide-label">START HERE</span>
-        <h2>あなたはどちらですか？</h2>
-        <div class="guide-grid">
-          <article class="guide-card"><h3>団体を新しく作る方</h3><p>団体ページを作り、公開情報や団員向けの情報を必要なところから整えます。まずは「団体を作る方」の流れをご覧ください。</p></article>
-          <article class="guide-card"><h3>既存の団体へ参加する方</h3><p>公開団体ページの参加申請、または団体管理者から届く招待を使って参加します。「団員として参加する方」からご覧ください。</p></article>
-        </div>
-        <h3>目次</h3>
-        <nav class="guide-toc" aria-label="使い方ガイドの目次">
-          <a href="#overview">1. できること<small>公開ページと団員ページの役割</small></a>
-          <a href="#create-org">2. 団体を作る方<small>最初の30分で行うこと</small></a>
-          <a href="#join">3. 団員として参加する方<small>申請・招待・ログイン</small></a>
-          <a href="#daily">4. 日々の活動を管理する<small>予定・出欠・お知らせ</small></a>
-          <a href="#scores">5. 楽譜を管理する<small>曲名・パート譜の登録</small></a>
-          <a href="#surveys">6. アンケートを作る<small>設問・対象・公開</small></a>
-          <a href="#video">7. 動画を整理する<small>団員向け・公開HP向けの使い分け</small></a>
-          <a href="#events">8. イベントを調整する<small>候補日・会場・確定まで</small></a>
-          <a href="#public">9. 公開ページを整える<small>紹介・参加申請・情報公開</small></a>
-          <a href="#management">10. 団体を安全に運営する<small>招待・権限・困ったとき</small></a>
+        <svg class="staff" viewBox="0 0 310 140" fill="none" aria-hidden="true">
+          <g stroke="currentColor" opacity=".28" stroke-width="1.4">
+            <path id="line" d="M0 48 C95 -10 160 120 310 35"/>
+            <use href="#line" y="12"/><use href="#line" y="24"/><use href="#line" y="36"/><use href="#line" y="48"/>
+          </g>
+          <g fill="currentColor">
+            <ellipse cx="62" cy="79" rx="11" ry="7" transform="rotate(-23 62 79)"/>
+            <ellipse cx="115" cy="88" rx="11" ry="7" transform="rotate(-23 115 88)"/>
+            <path d="M69 79V25l56 9v54h-3V44l-50-8v43Z"/>
+            <ellipse cx="184" cy="112" rx="11" ry="7" transform="rotate(-23 184 112)"/>
+            <path d="M191 112V55h3v57Z"/>
+            <ellipse cx="251" cy="76" rx="11" ry="7" transform="rotate(-23 251 76)"/>
+            <path d="M258 76V19h3c0 16 30 16 15 42 3-18-10-19-15-24v39Z"/>
+          </g>
+        </svg>
+      </header>
+      <nav class="shortcut" aria-label="よく使うリンク">
+        <a href="#toc">目次</a><a href="#access">ボタンがない</a>
+        <a href="https://music.kobaracreative.com/accounts/login/">ログイン画面へ ↗</a>
+      </nav>
+      <div class="start" id="toc">
+        <nav class="paths" aria-label="目的別の手順">
+          <div class="lane">
+            <h2>団員・参加する方</h2>
+            <div class="quick">
+              <a href="#join">参加申請</a>
+              <a href="#invite-login">招待後のログイン</a>
+              <a href="#attendance">出欠を登録</a>
+              <a href="#score-download">楽譜を開く</a>
+              <a href="#survey-answer">アンケートに回答</a>
+              <a href="#mail-help">メールが届かない</a>
+            </div>
+          </div>
+          <div class="lane">
+            <h2>管理者・担当の方</h2>
+            <div class="quick">
+              <a href="#applicants">参加申請を承認</a>
+              <a href="#invite-issue">団員を招待</a>
+              <a href="#practice-add">練習を追加</a>
+              <a href="#score-limits">楽譜の上限と登録</a>
+              <a href="#survey-create">アンケートを作成</a>
+              <a href="#notice-mail">団員にメール</a>
+            </div>
+          </div>
         </nav>
-      </section>
-
-      <section class="guide-section" id="overview">
-        <span class="guide-label">OVERVIEW</span><h2>1. Ensemble Portalでできること</h2>
-        <p>情報をすべて公開する必要はありません。外部の方に見せる情報と、団員だけに見せる情報を分けて管理できます。</p>
-        <div class="guide-grid">
-          <article class="guide-card"><h3>公開団体ページ</h3><p>団体紹介、募集情報、公開したい動画などを掲載し、参加希望者の窓口にできます。</p></article>
-          <article class="guide-card"><h3>団員向けポータル</h3><p>お知らせ、練習予定、出欠、楽譜、動画、イベント調整を、ログインした団員だけに共有できます。</p></article>
-          <article class="guide-card"><h3>活動の準備</h3><p>練習日程と場所を整理し、出欠を集め、必要な楽譜や連絡を同じ場所に置けます。</p></article>
-          <article class="guide-card"><h3>演奏会・行事の調整</h3><p>候補日と会場候補を比較し、決まった日時と場所を団員へ共有できます。</p></article>
+        <nav class="mail-links" aria-label="メールの種類">
+          <h2>メールを送る目的で選ぶ</h2>
+          <a href="#notice-mail">掲示板の連絡</a><a href="#score-mail">楽譜の通知</a>
+          <a href="#attendance-mail">出欠の未登録</a><a href="#survey-remind">アンケートの再通知</a>
+        </nav>
+        <p class="hint">スマホでは「☰ メニュー」を開きます。「日常の確認」「連絡・共有」「団体管理」はメニュー内の見出しです。PCでは上部のリンクも使えます。</p>
+      </div>
+      <div class="book">
+        <nav class="contents" aria-label="章の目次">
+          <h2>すべての手順</h2>
+          <div>
+              <a href="#entry">参加申請・招待・ログイン</a>
+              <a href="#daily">練習予定と出欠</a>
+              <a href="#scores">楽譜を開く・登録する</a>
+              <a href="#surveys">アンケートに答える・作る</a>
+              <a href="#mail">団員へのメール</a>
+              <a href="#management">団体を運営する</a>
+              <a href="#activities">掲示板・動画・日程調整</a>
+              <a href="#more">登録情報とヘルプ</a>
+          </div>
+          <a href="#create-org">団体を新しく作る</a>
+          <a href="#help">こばら執事を使う</a>
+        </nav>
+        <div class="chapters">
+        <section class="chapter" id="entry" aria-labelledby="entry-title">
+          <h2 id="entry-title"><span>01</span>参加申請・招待・ログイン</h2>
+          <details class="task" id="join" data-topic="join" open>
+            <summary><span>公開ページから参加申請する</span></summary>
+            <div class="procedure">
+              <p class="conclusion">参加申請の後は、団体からの連絡を待ちます。</p>
+              <ol>
+                <li>ログイン画面の<strong>「公開団体一覧・参加申請」</strong>から、希望する団体の<strong>「詳細を見る」</strong>を押します。</li>
+                <li><strong>「参加申請」</strong>を押し、必要事項を入力して<strong>「この内容で参加申請する」</strong>を押します。</li>
+                <li><strong>「参加申請を受け付けました」</strong>と出れば申請完了です。承認後は招待URLを開きます。</li>
+              </ol>
+              <p class="tip"><strong>「受付休止」</strong>のときは申請できません。<strong>「団体一覧」</strong>で団体名を確認してください。</p>
+              <div class="related"><a href="#invite-login">招待URLから参加する</a><a href="#mail-help">団体のメールが届かないとき</a></div>
+            </div>
+          </details>
+          <details class="task" id="invite-login" data-topic="invite" open>
+            <summary><span>招待URLから参加する</span></summary>
+            <div class="procedure">
+              <p class="conclusion">登録済みの方は、ログイン後に<strong>「参加する」</strong>で確定します。</p>
+              <ol>
+                <li>届いた招待URLを開きます。登録済みなら招待先のアドレスで<strong>「ログイン」</strong>。登録画面が出たら<strong>「既存アカウントでログイン」</strong>を選びます。</li>
+                <li><strong>「団体への参加確認」</strong>で団体名が合っていれば<strong>「参加する」</strong>→<strong>「この団体を開く」</strong>。違うときは<strong>「参加しない」</strong>を押します。</li>
+                <li>初めての方は<strong>「アカウント作成」</strong>で入力して<strong>「登録して参加する」</strong>を押します。招待先のホームが開けば完了です。</li>
+              </ol>
+              <p class="attention">別の宛先と表示されたらログアウトして同じURLを開き直します。使用済みなら所属を確認し、未参加の場合は管理者に相談してください。</p>
+              <div class="related"><a href="#password-reset">パスワードを再設定する</a><a href="#switch">利用する団体を切り替える</a></div>
+            </div>
+          </details>
+          <details class="task" id="login" data-topic="login" open>
+            <summary><span>ログインする</span></summary>
+            <div class="procedure">
+              <p class="conclusion">登録済みのメールアドレスでログインします。</p>
+              <ol>
+                <li>招待を受けた方は、先に招待URLを開きます。</li>
+                <li>メールアドレスとパスワードを入力し、<strong>「ログイン」</strong>を押します。</li>
+                <li>元の画面か団体のページが開けば完了です。<strong>「団体への参加確認」</strong>が出たら団体名を確かめて<strong>「参加する」</strong>を押します。</li>
+              </ol>
+              <p class="tip">パスワードや招待URLはチャットに入力しないでください。</p>
+              <div class="related"><a href="#invite-login">招待URLから参加する</a><a href="#password-reset">パスワードを再設定する</a></div>
+            </div>
+          </details>
+          <details class="task" id="password-reset" data-topic="password_reset" open>
+            <summary><span>パスワードを再設定する</span></summary>
+            <div class="procedure">
+              <p class="conclusion">登録したアドレスに再設定用のリンクを送れます。</p>
+              <ol>
+                <li>ログイン画面の<strong>「パスワードを忘れた方・再設定はこちら」</strong>を押します。</li>
+                <li>メールアドレスを入力し<strong>「再設定メールを送る」</strong>を押します。</li>
+                <li>届いたリンクで新しいパスワードを入力し<strong>「パスワードを変更する」</strong>を押します。新しいパスワードでログインできれば完了です。</li>
+              </ol>
+              <p class="tip">届かない場合は迷惑メールと入力したアドレスを確認し、<strong>「ログイン画面へ戻る」</strong>からやり直します。</p>
+            </div>
+          </details>
+          <details class="task" id="switch" data-topic="portal" open>
+            <summary><span>利用する団体を切り替える</span></summary>
+            <div class="procedure">
+              <p class="conclusion">団体ごとに表示される予定や権限が変わります。</p>
+              <ol>
+                <li>団体の画面から<strong>「メニュー」</strong>→<strong>「団体切替」</strong>を開きます。</li>
+                <li><strong>「団体を選択」</strong>で、利用する団体の<strong>「この団体を開く」</strong>を押します。</li>
+                <li>ホームの団体名が切り替われば完了です。</li>
+              </ol>
+              <p class="tip">見つからないときは<strong>「解除」</strong>で検索を外し、招待への参加が済んでいるか確認します。</p>
+              <div class="related"><a href="#invite-login">招待URLから参加する</a></div>
+            </div>
+          </details>
+          <a class="back" href="#toc">目次へ戻る ↑</a>
+        </section>
+        <section class="chapter" id="daily" aria-labelledby="daily-title">
+          <h2 id="daily-title"><span>02</span>練習予定と出欠</h2>
+          <details class="task" id="attendance" data-topic="practice" open>
+            <summary><span>出欠を登録・変更する</span></summary>
+            <div class="procedure">
+              <p class="conclusion">出欠は練習ごとに登録・変更できます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「練習予定」</strong>→<strong>「これから」</strong>で、該当日の<strong>「登録/変更」</strong>を押します。</li>
+                <li><strong>「出席」</strong>か<strong>「欠席」</strong>を選び、<strong>「保存」</strong>を押します。</li>
+                <li>一覧の<strong>「出欠登録状況」</strong>に<strong>「現在：出席」</strong>または<strong>「現在：欠席」</strong>と出れば完了です。</li>
+              </ol>
+              <p class="tip">日付を間違えたら<strong>「一覧に戻る」</strong>。予定が見つからなければ団体名と<strong>「これから」</strong>を確認します。</p>
+              <div class="related"><a href="#practice-read">練習日時・場所を確認する</a><a href="#my-page">出欠・未回答のアンケートを確認する</a></div>
+            </div>
+          </details>
+          <details class="task" id="practice-read" data-topic="practice_read" open>
+            <summary><span>練習日時・場所を確認する</span></summary>
+            <div class="procedure">
+              <p class="conclusion">練習予定で日時と場所を確認できます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「練習予定」</strong>→<strong>「これから」</strong>を開きます。</li>
+                <li>以前の予定は<strong>「過去の練習」</strong>を選びます。</li>
+                <li>該当日の時刻・場所・曲目を確認します。</li>
+              </ol>
+              <p class="tip">閲覧専用の期間は出欠を変更できません。</p>
+            </div>
+          </details>
+          <details class="task" id="my-page" data-topic="mypage" open>
+            <summary><span>出欠・未回答のアンケートを確認する</span></summary>
+            <div class="procedure">
+              <p class="conclusion">マイページで未回答の予定とアンケートを確認できます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「マイページ」</strong>を開きます。</li>
+                <li><strong>「出欠（今後の予定）」</strong>で<strong>「未回答のみ」</strong>を選びます。登録は<strong>「練習予定一覧へ」</strong>から進みます。</li>
+                <li><strong>「未回答のアンケート」</strong>があれば<strong>「回答する」</strong>を押します。送信後、未回答の一覧から外れます。</li>
+              </ol>
+              <p class="tip">予定を全部見るには表示を<strong>「すべて」</strong>に戻します。</p>
+              <div class="related"><a href="#attendance">出欠を登録・変更する</a><a href="#survey-answer">アンケートに回答する</a></div>
+            </div>
+          </details>
+          <details class="task" id="practice-add" data-topic="practice_edit" open>
+            <summary><span>練習予定を登録する</span><span class="responsibility">練習担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">練習の編集権限がある人が予定を追加できます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「練習予定」</strong>→<strong>「これから」</strong>で<strong>「＋練習予定を追加」</strong>を押します。予定が空なら<strong>「＋ 練習予定を追加」</strong>です。</li>
+                <li>日付、開始・終了時刻、場所を入れます。曲を選ぶか<strong>「曲目は未定」</strong>にチェックします。</li>
+                <li><strong>「追加」</strong>を押し、一覧に日時と場所が出れば完了です。</li>
+              </ol>
+              <p class="tip">中止は<strong>「練習予定一覧に戻る」</strong>。よく使う場所は<strong>「会場を管理」</strong>で登録し、部屋名は場所欄に補足します。</p>
+              <div class="related"><a href="#practice-change">登録済みの練習予定を変更する</a><a href="#attendance-mail">出欠が未登録の人に通知する</a><a href="#access">操作ボタンが見つからないとき</a></div>
+            </div>
+          </details>
+          <details class="task" id="practice-change" data-topic="practice_change" open>
+            <summary><span>登録済みの練習予定を変更する</span><span class="responsibility">練習担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">練習担当者は日時や場所、曲目を変更できます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「練習予定」</strong>で該当日の<strong>「編集」</strong>を押します。</li>
+                <li>日付と場所を確認し、必要な項目を直して<strong>「更新」</strong>を押します。</li>
+                <li><strong>「練習予定を更新しました」</strong>と出たら、一覧で新しい内容を確認します。</li>
+              </ol>
+              <p class="tip">変更をやめるときは<strong>「練習予定一覧に戻る」</strong>。自分の出欠を変えるときは<strong>「登録/変更」</strong>です。</p>
+              <div class="related"><a href="#attendance">出欠を登録・変更する</a><a href="#access">操作ボタンが見つからないとき</a></div>
+            </div>
+          </details>
+          <a class="back" href="#toc">目次へ戻る ↑</a>
+        </section>
+        <section class="chapter" id="scores" aria-labelledby="scores-title">
+          <h2 id="scores-title"><span>03</span>楽譜を開く・登録する</h2>
+          <details class="task" id="score-download" data-topic="scores" open>
+            <summary><span>自分のパート譜を開く</span></summary>
+            <div class="procedure">
+              <p class="conclusion"><strong>「楽譜一覧」</strong>で曲ごとにパート譜のPDFを取得できます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「楽譜一覧」</strong>を開きます。</li>
+                <li>曲名かパート名を入れて<strong>「検索」</strong>を押します。</li>
+                <li>該当する曲のパート名と<strong>「PDF ↓」</strong>を押し、ファイルが開くか保存されれば完了です。</li>
+              </ol>
+              <p class="tip">検索後は<strong>「解除」</strong>で一覧に戻れます。見つからない場合は団体名を確認し、楽譜担当者に公開状況を聞いてください。</p>
+              <div class="related"><a href="#score-limits">楽譜は何曲・何パートまで？</a><a href="#access">操作ボタンが見つからないとき</a></div>
+            </div>
+          </details>
+          <details class="task" id="score-limits" data-topic="score_limits" open>
+            <summary><span>楽譜は何曲・何パートまで？</span></summary>
+            <div class="procedure">
+              <p class="conclusion">Freeは1団体で3曲、1曲につき合計3パートまでです。非表示の曲も含みます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「楽譜一覧」</strong>を開きます。</li>
+                <li>曲名で<strong>「検索」</strong>し、同じ曲にすでにあるパート譜を確認します。</li>
+                <li>別の団体なら<strong>「メニュー」</strong>→<strong>「団体切替」</strong>で戻ります。上限が分からなければ団体の楽譜担当者に確認します。</li>
+              </ol>
+              <p class="tip">Standard・Premiumは曲数制限がなく、初回は1曲5件まで。登録後も追加できます。どのプランにも容量の上限があります。</p>
+              <div class="related"><a href="#score-upload-free">Freeで新しい曲を登録する</a><a href="#score-upload">Standard・Premiumで新しい曲を登録する</a></div>
+            </div>
+          </details>
+          <details class="task" id="score-upload-free" data-topic="score_edit_free" open>
+            <summary><span>Freeで新しい曲を登録する</span><span class="responsibility">楽譜担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">Freeは1団体3曲まで、1曲につき合計3パートまでです。登録時にメールは送りません。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「楽譜一覧」</strong>→<strong>「楽譜アップロード」</strong>を押します。初回は<strong>「楽譜をアップロード」</strong>です。</li>
+                <li>曲名とパート名を入力し、PDFを選びます。2件目からは<strong>「パート譜を追加」</strong>を押します。</li>
+                <li><strong>「アップロード」</strong>を押し、一覧で曲と各パートの<strong>「PDF ↓」</strong>を確認します。</li>
+              </ol>
+              <p class="attention">非表示の曲も3曲に含みます。後から<strong>「パート編集」</strong>で足す分を含めて3パートです。中止は<strong>「楽譜一覧に戻る」</strong>です。</p>
+              <div class="related"><a href="#score-parts">パート譜を追加・差し替えする</a><a href="#score-limits">楽譜は何曲・何パートまで？</a><a href="#access">操作ボタンが見つからないとき</a></div>
+            </div>
+          </details>
+          <details class="task" id="score-upload" data-topic="score_edit" open>
+            <summary><span>Standard・Premiumで新しい曲を登録する</span><span class="responsibility">楽譜担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">Standard・Premiumでは初回に1曲5件まで登録できます。自動でメールは送りません。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「楽譜一覧」</strong>→<strong>「楽譜アップロード」</strong>を押します。初回は<strong>「楽譜をアップロード」</strong>です。</li>
+                <li>曲名とパート名を入力し、PDFを選びます。2件目からは<strong>「パート譜を追加」</strong>を押します。</li>
+                <li><strong>「アップロード」</strong>を押し、一覧で曲と各パートの<strong>「PDF ↓」</strong>を確認します。</li>
+              </ol>
+              <p class="attention">6件目からは登録後に<strong>「パート編集」</strong>を使います。中止は<strong>「楽譜一覧に戻る」</strong>です。</p>
+              <div class="related"><a href="#score-parts">パート譜を追加・差し替えする</a><a href="#score-mail">楽譜の登録をメールで知らせる</a><a href="#access">操作ボタンが見つからないとき</a></div>
+            </div>
+          </details>
+          <details class="task" id="score-parts" data-topic="score_parts" open>
+            <summary><span>パート譜を追加・差し替えする</span><span class="responsibility">楽譜担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">登録済みの曲は<strong>「パート編集」</strong>で変更できます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「楽譜一覧」</strong>で曲を探し、その曲の<strong>「パート編集」</strong>を押します。</li>
+                <li><strong>「パート一括編集」</strong>に空欄があれば、パート名とPDFを指定して追加できます。差し替えは該当行で新しいPDFを選びます。</li>
+                <li><strong>「保存」</strong>を押し、一覧で該当パートの<strong>「PDF ↓」</strong>を開いて内容を確認します。</li>
+              </ol>
+              <p class="tip">Freeで1曲3パート以上のときは追加欄がありません。差し替えや削除はできます。中止は<strong>「戻る」</strong>です。</p>
+              <div class="related"><a href="#score-upload-free">Freeで新しい曲を登録する</a><a href="#score-upload">Standard・Premiumで新しい曲を登録する</a><a href="#score-mail">楽譜の登録をメールで知らせる</a></div>
+            </div>
+          </details>
+          <a class="back" href="#toc">目次へ戻る ↑</a>
+        </section>
+        <section class="chapter" id="surveys" aria-labelledby="surveys-title">
+          <h2 id="surveys-title"><span>04</span>アンケートに答える・作る</h2>
+          <details class="task" id="survey-answer" data-topic="surveys" open>
+            <summary><span>アンケートに回答する</span></summary>
+            <div class="procedure">
+              <p class="conclusion">自分宛てで、受付中・未回答のアンケートに回答できます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>の<strong>「連絡・共有」</strong>→<strong>「アンケート」</strong>で、依頼された題名の<strong>「回答する」</strong>を押します。</li>
+                <li>匿名・記名と締切を確認し、必須の質問に答えて<strong>「回答を送信」</strong>を押します。</li>
+                <li><strong>「回答を送信しました」</strong>と出れば完了です。受付中は一覧で<strong>「回答済み」</strong>に変わります。</li>
+              </ol>
+              <p class="tip">別の題名なら<strong>「アンケート一覧」</strong>で戻ります。匿名式は送信後に変更できません。<strong>「受付終了」</strong>のときは回答できません。</p>
+              <div class="related"><a href="#survey-update">記名式の回答を編集する</a><a href="#survey-inbox">回答できるアンケートが見つからないとき</a><a href="#my-page">出欠・未回答のアンケートを確認する</a></div>
+            </div>
+          </details>
+          <details class="task" id="survey-update" data-topic="survey_update" open>
+            <summary><span>記名式の回答を編集する</span></summary>
+            <div class="procedure">
+              <p class="conclusion">記名式の回答は、受付中なら変更できます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>の<strong>「連絡・共有」</strong>→<strong>「アンケート」</strong>で、<strong>「回答済み」</strong>の題名を探します。</li>
+                <li><strong>「回答を編集」</strong>を押します。</li>
+                <li>前の回答を確認し、内容を直して<strong>「回答を更新」</strong>を押します。</li>
+                <li><strong>「回答を送信しました」</strong>と出れば更新完了です。</li>
+              </ol>
+              <p class="tip">変更をやめるときは<strong>「アンケート一覧」</strong>で戻ります。匿名式の<strong>「回答済み」</strong>と<strong>「受付終了」</strong>には編集ボタンがありません。</p>
+              <div class="related"><a href="#survey-answer">アンケートに回答する</a><a href="#survey-inbox">回答できるアンケートが見つからないとき</a></div>
+            </div>
+          </details>
+          <details class="task" id="survey-inbox" data-topic="survey_inbox" open>
+            <summary><span>回答できるアンケートが見つからないとき</span></summary>
+            <div class="procedure">
+              <p class="conclusion">自分宛てで受付中のアンケートだけに回答できます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「連絡・共有」</strong>→<strong>「アンケート」</strong>を開きます。</li>
+                <li><strong>「回答を依頼されているアンケート」</strong>で題名と締切を確認します。</li>
+                <li><strong>「受付終了」</strong>や匿名式の<strong>「回答済み」</strong>なら、ここで確認は終わりです。題名がなければ作成者に回答対象を確認します。</li>
+              </ol>
+              <p class="tip">受付終了後は新しい回答も変更もできません。匿名式は送信後に変更できません。管理者や作成者も回答対象に入っている必要があります。</p>
+              <div class="related"><a href="#survey-update">記名式の回答を編集する</a><a href="#my-page">出欠・未回答のアンケートを確認する</a><a href="#survey-access">編集できるアンケートを確認する</a></div>
+            </div>
+          </details>
+          <details class="task" id="survey-create" data-topic="survey_create" open>
+            <summary><span>アンケートを作成・公開する</span><span class="responsibility">Standard以上・団員も作成できます</span></summary>
+            <div class="procedure">
+              <p class="conclusion">団員も作成できます。Standard以上では公開時に配信対象の在籍者に依頼メールを送ります。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>の<strong>「連絡・共有」</strong>→<strong>「アンケート」</strong>→<strong>「＋ アンケートを作成」</strong>を押します。</li>
+                <li>アンケート名と匿名の設定を確認し、<strong>「下書きを作成して質問を追加」</strong>を押します。</li>
+                <li><strong>「＋ 質問を追加」</strong>で質問を入力し、<strong>「保存」</strong>を押します。</li>
+                <li><strong>「回答画面をプレビュー」</strong>で確認し、<strong>「アンケート編集へ戻る」</strong>→<strong>「回答対象を設定」</strong>→<strong>「回答対象を保存」</strong>と進みます。</li>
+                <li><strong>「回答対象者」</strong>を確認し、<strong>「公開してメールを送信」</strong>を押します。確認後に<strong>「回答結果」</strong>と送信人数が出れば完了です。</li>
+              </ol>
+              <p class="attention">公開後は質問と回答対象を変更できません。迷ったら下書きのままにします。Freeはメールなしで公開します。</p>
+              <div class="related"><a href="#survey-free">Freeでアンケートを公開する</a><a href="#survey-question">質問・選択肢を設定する</a><a href="#survey-targets">アンケートの宛先を確認・保存する</a><a href="#survey-results">回答者と集計結果を見る</a></div>
+            </div>
+          </details>
+          <details class="task" id="survey-free" data-topic="survey_create_free" open>
+            <summary><span>Freeでアンケートを公開する</span><span class="responsibility">Free・団員も作成できます</span></summary>
+            <div class="procedure">
+              <p class="conclusion">Freeでも団員がアンケートを作成できます。依頼メールは送られません。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>の<strong>「連絡・共有」</strong>→<strong>「アンケート」</strong>→<strong>「＋ アンケートを作成」</strong>を押します。</li>
+                <li>アンケート名と匿名の設定を確認し、<strong>「下書きを作成して質問を追加」</strong>を押します。</li>
+                <li><strong>「＋ 質問を追加」</strong>で質問を入力し、<strong>「保存」</strong>を押します。</li>
+                <li><strong>「回答画面をプレビュー」</strong>で確認し、<strong>「アンケート編集へ戻る」</strong>→<strong>「回答対象を設定」</strong>→<strong>「回答対象を保存」</strong>と進みます。</li>
+                <li><strong>「回答対象者」</strong>を確認し、<strong>「公開する（メールなし）」</strong>を押します。確認後に<strong>「回答結果」</strong>が開けば完了です。</li>
+              </ol>
+              <p class="tip">公開後は質問と回答対象を変更できません。団員には<strong>「アンケート」</strong>の一覧で回答依頼を確認してもらいます。</p>
+              <div class="related"><a href="#survey-question">質問・選択肢を設定する</a><a href="#survey-targets">アンケートの宛先を確認・保存する</a><a href="#survey-create">アンケートを作成・公開する</a></div>
+            </div>
+          </details>
+          <details class="task" id="survey-question" data-topic="survey_question" open>
+            <summary><span>質問・選択肢を設定する</span><span class="responsibility">下書きの編集者</span></summary>
+            <div class="procedure">
+              <p class="conclusion">作成者と共同編集者は下書きの質問を編集できます。</p>
+              <ol>
+                <li><strong>「アンケート」</strong>の下書きで<strong>「編集する」</strong>→<strong>「＋ 質問を追加」</strong>を押します。</li>
+                <li>回答形式と質問を入力します。単一選択・複数選択では選択肢を1行に1つ、2つ以上入れます。</li>
+                <li><strong>「保存」</strong>→<strong>「回答画面をプレビュー」</strong>と進みます。</li>
+                <li>表示を確認し、<strong>「アンケート編集へ戻る」</strong>で下書きに戻ります。</li>
+              </ol>
+              <p class="tip">プレビューで入力した回答は保存されません。</p>
+              <div class="related"><a href="#survey-targets">アンケートの宛先を確認・保存する</a></div>
+            </div>
+          </details>
+          <details class="task" id="survey-targets" data-topic="survey_targets" open>
+            <summary><span>アンケートの宛先を確認・保存する</span><span class="responsibility">下書きの編集者</span></summary>
+            <div class="procedure">
+              <p class="conclusion">下書きで回答を依頼する人を選びます。</p>
+              <ol>
+                <li>作成・共同編集している下書きで<strong>「回答対象を設定」</strong>を開きます。</li>
+                <li><strong>「団体の全メンバー」</strong><strong>「ロールで選ぶ」</strong><strong>「パートで選ぶ」</strong><strong>「個別に選ぶ」</strong>から選びます。回答を依頼しない人は<strong>「対象から除外するメンバー（任意）」</strong>で指定します。</li>
+                <li><strong>「回答対象を保存」</strong>を押し、<strong>「回答対象者」</strong>を開いて人数と名前を確認します。</li>
+              </ol>
+              <p class="attention">保存だけではメールを送りません。Standard以上では公開時に、選択した在籍者でメール登録済みの人に送ります。メールがなくても対象者は画面で回答できます。</p>
+              <div class="related"><a href="#survey-create">アンケートを作成・公開する</a><a href="#survey-access">編集できるアンケートを確認する</a></div>
+            </div>
+          </details>
+          <details class="task" id="survey-access" data-topic="survey_access" open>
+            <summary><span>編集できるアンケートを確認する</span></summary>
+            <div class="procedure">
+              <p class="conclusion">編集・結果確認は、作成者か共同編集者として関わるアンケートが対象です。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「連絡・共有」</strong>→<strong>「アンケート」</strong>を開きます。</li>
+                <li><strong>「作成・共同編集しているアンケート」</strong>で題名と状態を確認します。</li>
+                <li>見つからないときは、団体名を確認して作成者に相談します。</li>
+              </ol>
+              <p class="tip">公開後は質問と回答対象を変更できません。</p>
+            </div>
+          </details>
+          <details class="task" id="survey-results" data-topic="survey_results" open>
+            <summary><span>回答者と集計結果を見る</span><span class="responsibility">作成者・共同編集者</span></summary>
+            <div class="procedure">
+              <p class="conclusion">作成者・共同編集者は公開後の回答状況を確認できます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「連絡・共有」</strong>→<strong>「アンケート」</strong>を開きます。</li>
+                <li><strong>「作成・共同編集しているアンケート」</strong>で<strong>「結果を見る」</strong>を押します。</li>
+                <li><strong>「回答対象者一覧」</strong>で対象を、<strong>「回答結果」</strong>で回答人数と集計を確認します。</li>
+              </ol>
+              <p class="tip">匿名式では名前と回答内容を結び付けて表示しません。アンケートを削除すると質問・回答・集計も消え、元に戻せません。</p>
+              <div class="related"><a href="#survey-remind">未回答者に再通知する</a></div>
+            </div>
+          </details>
+          <a class="back" href="#toc">目次へ戻る ↑</a>
+        </section>
+        <section class="chapter" id="mail" aria-labelledby="mail-title">
+          <h2 id="mail-title"><span>05</span>団員へのメール</h2>
+          <p class="chapter-intro">団員へのメールはStandard以上で使えます。Freeでは掲示板に掲載し、アンケートはメールなしで公開できます。送信数は受信を保証しません。</p>
+          <details class="task" id="mail-recipients" data-topic="mail_recipients" open>
+            <summary><span>団体のメールは誰に届く？</span></summary>
+            <div class="procedure">
+              <p class="conclusion">団体が宛先を選びます。団員本人がメール通知を切り替える設定はありません。退団・休団中の人には団員向けメールを送りません。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「マイページ」</strong>で団体名と<strong>「自分の登録情報」</strong>のメールアドレスを確認します。</li>
+                <li>掲示板・楽譜は送信時に選んだ人、出欠は選んだ未登録者が対象です。</li>
+                <li>アンケートは公開前に決めた回答対象者、再通知はその中の未回答者が対象です。宛先については送信した担当者に確認してください。</li>
+              </ol>
+              <p class="tip">メール未登録の人には届きません。宛先を絞っても、掲示板の本文は団員全員に見えます。</p>
+              <div class="related"><a href="#mail-plan">メールのボタンが出ないとき</a><a href="#mail-help">団体のメールが届かないとき</a></div>
+            </div>
+          </details>
+          <details class="task" id="mail-help" data-topic="mail_help" open>
+            <summary><span>団体のメールが届かないとき</span></summary>
+            <div class="procedure">
+              <p class="conclusion">通知メールが届かなくても、団体の画面で内容を確認できます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「マイページ」</strong>→<strong>「自分の登録情報」</strong>でメールアドレスを確認します。</li>
+                <li>迷惑メールと受信拒否設定を確認します。お知らせは<strong>「ホーム」</strong>、楽譜は<strong>「楽譜一覧」</strong>を開きます。</li>
+                <li>アンケートは<strong>「メニュー」</strong>の<strong>「連絡・共有」</strong>→<strong>「アンケート」</strong>で、回答依頼があるか確認します。</li>
+              </ol>
+              <p class="tip">見つからなければ団体名と通知の種類を管理者へ伝えます。招待の場合は、招待先のアドレスを管理者と確認してください。</p>
+              <div class="related"><a href="#invite-login">招待URLから参加する</a><a href="#home">掲示板と練習予定を見る</a><a href="#survey-answer">アンケートに回答する</a></div>
+            </div>
+          </details>
+          <details class="task" id="mail-plan" data-topic="mail_plan" open>
+            <summary><span>メールのボタンが出ないとき</span></summary>
+            <div class="procedure">
+              <p class="conclusion">団員へのメールはStandard以上で利用できます。Freeでは団体の画面で共有します。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「マイページ」</strong>で団体名を確認します。</li>
+                <li><strong>「自分の登録情報」</strong>で<strong>「利用できる管理機能」</strong>を確認します。</li>
+                <li>必要に応じて管理者にプランと権限を確認します。お知らせは<strong>「ホーム」</strong>、依頼は<strong>「アンケート」</strong>で確認できます。</li>
+              </ol>
+              <p class="tip">参加申請の受付通知や招待、パスワード再設定のメールは別です。</p>
+              <div class="related"><a href="#notice-post">Freeで掲示板に掲載する</a><a href="#survey-free">Freeでアンケートを公開する</a><a href="#access">操作ボタンが見つからないとき</a></div>
+            </div>
+          </details>
+          <details class="task" id="notice-mail" data-topic="notice_edit" open>
+            <summary><span>掲示板から団員にメールを送る</span><span class="responsibility">連絡板担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">Standard以上では、通知先を選んで保存するとメールが送られます。掲示板の本文は団員全員に見えます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「ホーム」</strong>の<strong>「掲示板」</strong>で<strong>「編集」</strong>を押します。空のときは<strong>「お知らせを編集」</strong>です。</li>
+                <li>本文を入力し、<strong>「通知先」</strong>で<strong>「全員」</strong><strong>「パート指定」</strong><strong>「個人指定」</strong>などを選びます。<strong>「通知するメンバー」</strong>で宛先を調整します。</li>
+                <li><strong>「実際のメール送信対象」</strong>の名前と人数を確認し、<strong>「保存」</strong>を押します。ホームで内容と通知送信数を確認します。</li>
+              </ol>
+              <p class="attention">掲載だけなら<strong>「送らない」</strong>を選びます。選択した在籍者でメール登録済みの人に送ります。中止は<strong>「練習予定一覧へ戻る」</strong>です。</p>
+              <div class="related"><a href="#notice-post">Freeで掲示板に掲載する</a><a href="#mail-plan">メールのボタンが出ないとき</a><a href="#mail-help">団体のメールが届かないとき</a></div>
+            </div>
+          </details>
+          <details class="task" id="notice-post" data-topic="notice_post" open>
+            <summary><span>Freeで掲示板に掲載する</span><span class="responsibility">Free・連絡板担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">Freeではメールを送らず、掲示板で全員に共有します。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「ホーム」</strong>の<strong>「掲示板」</strong>で<strong>「編集」</strong>を押します。空のときは<strong>「お知らせを編集」</strong>です。</li>
+                <li>本文を入力し、全員に公開してよい内容か確認します。</li>
+                <li><strong>「保存」</strong>を押し、ホームの掲示板に内容が出れば完了です。</li>
+              </ol>
+              <p class="tip">掲載をやめるときは<strong>「練習予定一覧へ戻る」</strong>を押します。団員へのメールはStandard以上で利用できます。</p>
+              <div class="related"><a href="#mail-plan">メールのボタンが出ないとき</a><a href="#home">掲示板と練習予定を見る</a></div>
+            </div>
+          </details>
+          <details class="task" id="score-mail" data-topic="score_notify" open>
+            <summary><span>楽譜の登録をメールで知らせる</span><span class="responsibility">楽譜担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">Standard以上の楽譜担当者が、公開中の曲を選んで通知できます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「楽譜一覧」</strong>を開き、曲が表示されたら<strong>「楽譜のアップロード通知」</strong>を押します。</li>
+                <li>公開中の曲と<strong>「通知先」</strong>を選びます。送らない人のチェックを外し、<strong>「実際のメール送信対象」</strong>の名前と人数を確認します。</li>
+                <li><strong>「通知を送信する」</strong>を押し、確認に進みます。一覧で送信数を確認します。</li>
+              </ol>
+              <p class="tip">中止は<strong>「楽譜一覧へ戻る」</strong>。曲が出ない場合は<strong>「表示中」</strong>と検索条件を確認します。選択した在籍者でメール登録済みの人に送ります。</p>
+              <div class="related"><a href="#score-upload">Standard・Premiumで新しい曲を登録する</a><a href="#mail-help">団体のメールが届かないとき</a></div>
+            </div>
+          </details>
+          <details class="task" id="attendance-mail" data-topic="attendance_notify" open>
+            <summary><span>出欠が未登録の人に通知する</span><span class="responsibility">練習担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">Standard以上では出欠が未登録の人を選んで通知できます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「練習予定」</strong>→<strong>「これから」</strong>で、該当日の<strong>「未登録者へ通知」</strong>を開きます。</li>
+                <li>名前を確認し、送らない人のチェックを外します。</li>
+                <li><strong>「選択した人へ送信」</strong>を押し、確認後に一覧で送信数を確認します。</li>
+              </ol>
+              <p class="tip">練習の編集権限と、メールを送れる未登録者がいる場合に表示されます。登録済みの人には送られません。</p>
+              <div class="related"><a href="#attendance">出欠を登録・変更する</a><a href="#access">操作ボタンが見つからないとき</a></div>
+            </div>
+          </details>
+          <details class="task" id="survey-remind" data-topic="survey_remind" open>
+            <summary><span>未回答者に再通知する</span><span class="responsibility">作成者・共同編集者</span></summary>
+            <div class="procedure">
+              <p class="conclusion">回答受付中のアンケートは、未回答者にまとめて再通知できます。</p>
+              <ol>
+                <li><strong>「アンケート」</strong>で作成・共同編集している題名の<strong>「結果を見る」</strong>→<strong>「回答対象者一覧」</strong>を開きます。</li>
+                <li><strong>「未回答」</strong>の人を確認し、<strong>「回答結果へ戻る」</strong>を押します。</li>
+                <li><strong>「未回答者へ再通知」</strong>を押し、確認後に再通知人数が出れば完了です。</li>
+              </ol>
+              <p class="attention">Standard以上で、受付中かつ配信できる未回答者がいる場合に表示されます。公開後は個別に宛先を変えられません。</p>
+              <div class="related"><a href="#survey-results">回答者と集計結果を見る</a><a href="#survey-access">編集できるアンケートを確認する</a></div>
+            </div>
+          </details>
+          <a class="back" href="#toc">目次へ戻る ↑</a>
+        </section>
+        <section class="chapter" id="management" aria-labelledby="management-title">
+          <h2 id="management-title"><span>06</span>団体を運営する</h2>
+          <p class="chapter-intro">ボタンが出るかどうかは、団体ごとに付与された権限で決まります。<a href="#access">操作ボタンが見つからないとき</a></p>
+          <details class="task" id="applicants" data-topic="applicants" open>
+            <summary><span>参加申請を確認・承認する</span><span class="responsibility">団員管理担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">参加申請は一覧で確認します。承認すると申請者に招待メールが送られます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>の<strong>「団体管理」</strong>→<strong>「入会希望者管理」</strong>で申請を確認します。</li>
+                <li>申請者の名前、メール、登録先団体を照合し、受け入れる場合に<strong>「承認」</strong>を押します。</li>
+                <li><strong>「承認済」</strong>と招待URLを確認します。参加は本人が招待先で確定します。</li>
+              </ol>
+              <p class="attention">承認後は本人が<strong>「参加する」</strong>または<strong>「登録して参加する」</strong>を押します。招待URLは本人だけに渡してください。</p>
+              <div class="related"><a href="#join-alert">参加申請の新着メールを受け取る</a><a href="#invite-issue">団員を招待する</a><a href="#invite-login">招待URLから参加する</a></div>
+            </div>
+          </details>
+          <details class="task" id="join-alert" data-topic="join_alert" open>
+            <summary><span>参加申請の新着メールを受け取る</span><span class="responsibility">団員管理担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">通知先を登録すると、新しい参加申請を受け付けた後に個別にメールを送ります。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「団体管理」</strong>→<strong>「入会希望者管理」</strong>を開きます。</li>
+                <li><strong>「参加申請のメール通知設定」</strong>で<strong>「参加申請の通知先」</strong>に1行ずつメールアドレスを入力します。</li>
+                <li><strong>「通知先を保存」</strong>を押し、登録したアドレスが表示されれば完了です。</li>
+              </ol>
+              <p class="tip">届かない場合はアドレスと迷惑メールを確認し、<strong>「入会希望者管理」</strong>の一覧を開きます。</p>
+              <div class="related"><a href="#applicants">参加申請を確認・承認する</a></div>
+            </div>
+          </details>
+          <details class="task" id="invite-issue" data-topic="invite_issue" open>
+            <summary><span>団員を招待する</span><span class="responsibility">団員管理担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">申請を経ずに招待するときは、1人ずつ招待URLを発行します。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「団体管理」</strong>→<strong>「入会希望者管理」</strong>で<strong>「メンバー招待」</strong>を押します。</li>
+                <li><strong>「招待コードを発行」</strong>を押し、<strong>「未使用」</strong>の行に招待URLが出たことを確認します。</li>
+                <li><strong>「コピー」</strong>を押して、招待する本人だけにURLを渡します。使用後は<strong>「使用済み」</strong>になります。</li>
+              </ol>
+              <p class="attention">発行だけではメールは届きません。申請の承認は<strong>「入会希望者管理へ戻る」</strong>から行います。</p>
+              <div class="related"><a href="#invite-login">招待URLから参加する</a></div>
+            </div>
+          </details>
+          <details class="task" id="access" data-topic="access" open>
+            <summary><span>操作ボタンが見つからないとき</span></summary>
+            <div class="procedure">
+              <p class="conclusion">使える操作は団体ごとに異なります。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「マイページ」</strong>を開き、団体名を確認します。</li>
+                <li><strong>「自分の登録情報」</strong>の<strong>「利用できる管理機能」</strong>を確認します。</li>
+                <li>必要な権限がなければ、その団体の管理者に依頼します。</li>
+              </ol>
+              <p class="tip">別の団体を開いていたら<strong>「メニュー」</strong>→<strong>「団体切替」</strong>で戻れます。</p>
+              <div class="related"><a href="#switch">利用する団体を切り替える</a></div>
+            </div>
+          </details>
+          <details class="task" id="permissions" data-topic="manage" open>
+            <summary><span>メンバーの権限を確認する</span><span class="responsibility">権限管理担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">団体ごとにメンバーの権限を確認できます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>の<strong>「団体管理」</strong>→<strong>「メンバー・権限管理」</strong>を開きます。</li>
+                <li>対象者の<strong>「編集」</strong>を押します。変更する場合は担当する項目だけを選びます。</li>
+                <li>変更時は<strong>「機能の編集権限」</strong>を確認して<strong>「保存」</strong>を押し、一覧で結果を確認します。</li>
+              </ol>
+              <p class="tip">休団は<strong>「管理・状態」</strong>の<strong>「有効」</strong>を外し<strong>「保存」</strong>。データが残り、再度チェックして保存すると再開できます。中止は<strong>「一覧へ戻る」</strong>です。</p>
+              <div class="related"><a href="#access">操作ボタンが見つからないとき</a></div>
+            </div>
+          </details>
+          <details class="task" id="management-tools" data-topic="settings" open>
+            <summary><span>団体の管理項目を探す</span><span class="responsibility">管理担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">担当する操作に応じてメニューの項目が変わります。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>を開き<strong>「団体管理」</strong>を探します。</li>
+                <li>表示されている担当項目を選びます。</li>
+                <li>団体名が違う場合は<strong>「団体切替」</strong>で選び直します。</li>
+              </ol>
+              <p class="tip">必要な項目が見つからない場合はオーナーに権限を確認してください。</p>
+              <div class="related"><a href="#access">操作ボタンが見つからないとき</a><a href="#permissions">メンバーの権限を確認する</a></div>
+            </div>
+          </details>
+          <details class="task" id="public" data-topic="public_profile" open>
+            <summary><span>公開ページと参加受付を設定する</span><span class="responsibility">HP編集担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">公開プロフィールの表示と参加申請の受付は別々に選べます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「団体管理」</strong>→<strong>「公開プロフィール」</strong>を開きます。</li>
+                <li><strong>「公開プロフィールを表示する」</strong><strong>「参加申請を受け付ける」</strong>と、動画の<strong>「公開HPに掲載する」</strong>を確認します。</li>
+                <li><strong>「保存前に確認する」</strong>を押します。内容が正しければ<strong>「この内容で保存する」</strong>を押し、公開時は<strong>「公開用Webページを開く」</strong>で確認します。</li>
+              </ol>
+              <p class="attention">修正は<strong>「編集に戻る」</strong>。個人の連絡先や会員限定の楽譜を公開欄に載せないでください。</p>
+              <div class="related"><a href="#video-edit">動画の登録と公開範囲を確認する</a><a href="#join">公開ページから参加申請する</a></div>
+            </div>
+          </details>
+          <details class="task" id="create-org" data-topic="organization_request" open>
+            <summary><span>団体を新しく作る</span><span class="responsibility">代表者</span></summary>
+            <div class="procedure">
+              <p class="conclusion">新しい団体は代表者のアカウントで作成します。</p>
+              <ol>
+                <li>ログイン画面の上部から<strong>「団体を作る」</strong>を開きます。スマホでは<strong>「メニュー」</strong>の中です。</li>
+                <li><strong>「ログインして団体を作成」</strong>か<strong>「アカウントを作成して進む」</strong>を選びます。</li>
+                <li>団体情報を入力して<strong>「作成する」</strong>を押し、新しい団体名を確認します。</li>
+              </ol>
+              <p class="tip">作成後は公開プロフィール、最初の練習、招待の順に進めます。公開や募集は準備が整ってからで構いません。</p>
+              <div class="related"><a href="#public">公開ページと参加受付を設定する</a><a href="#practice-add">練習予定を登録する</a><a href="#invite-issue">団員を招待する</a></div>
+            </div>
+          </details>
+          <details class="task" id="plan" data-topic="plan" open>
+            <summary><span>契約・プランを確認する</span><span class="responsibility">契約担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">団体の契約画面で利用できる機能を確認できます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>の<strong>「団体管理」</strong>を開きます。</li>
+                <li><strong>「契約・プラン」</strong>を押します。</li>
+                <li>団体名と現在のプラン、メール送信や保存容量の表示を確認します。</li>
+              </ol>
+              <p class="tip">執事は契約変更や支払いを実行しません。</p>
+            </div>
+          </details>
+          <a class="back" href="#toc">目次へ戻る ↑</a>
+        </section>
+        <section class="chapter" id="activities" aria-labelledby="activities-title">
+          <h2 id="activities-title"><span>07</span>掲示板・動画・日程調整</h2>
+          <details class="task" id="home" data-topic="home" open>
+            <summary><span>掲示板と練習予定を見る</span></summary>
+            <div class="procedure">
+              <p class="conclusion">団体からのお知らせはホームの掲示板で読めます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「ホーム」</strong>を開き、団体名を確認します。</li>
+                <li><strong>「掲示板」</strong>で最新の連絡を読みます。</li>
+                <li>練習日を探すにはカレンダーの<strong>「前月」</strong><strong>「翌月」</strong>で月を切り替えます。</li>
+              </ol>
+              <p class="tip">メールが届かないときも、まず掲示板と<strong>「練習予定」</strong>を確認してください。</p>
+            </div>
+          </details>
+          <details class="task" id="video" data-topic="videos" open>
+            <summary><span>動画を探して再生する</span></summary>
+            <div class="procedure">
+              <p class="conclusion">団員向けの動画は<strong>「動画」</strong>で探せます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「動画」</strong>を開きます。</li>
+                <li>タイトルか説明の一部を入力し、<strong>「検索」</strong>を押します。</li>
+                <li>見たい動画の画像を押し、再生を確認します。</li>
+              </ol>
+              <p class="tip">一覧にないときは検索語を消し、カテゴリを<strong>「すべて」</strong>に戻して検索します。</p>
+            </div>
+          </details>
+          <details class="task" id="video-edit" data-topic="video_edit" open>
+            <summary><span>動画の登録と公開範囲を確認する</span><span class="responsibility">動画担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">会員ページの表示と公開HPの掲載は別の設定です。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「動画」</strong>で<strong>「＋ 動画を追加」</strong>を押します。登録済みなら<strong>「編集」</strong>を押します。</li>
+                <li>タイトルとYouTubeのURLを入力し、<strong>「会員ページに表示する」</strong>を確認します。</li>
+                <li><strong>「保存」</strong>を押し、一覧の<strong>「表示中」</strong><strong>「非表示」</strong>を確認します。</li>
+              </ol>
+              <p class="tip">公開HPへの掲載は公開プロフィールの担当者と確認してください。掲載には関係者の許可が必要です。</p>
+              <div class="related"><a href="#public">公開ページと参加受付を設定する</a></div>
+            </div>
+          </details>
+          <details class="task" id="events" data-topic="events" open>
+            <summary><span>スケジュール調整に投票する</span></summary>
+            <div class="procedure">
+              <p class="conclusion">候補日への回答はスケジュール調整で行います。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「連絡・共有」</strong>→<strong>「スケジュール調整」</strong>を開きます。</li>
+                <li><strong>「投票中」</strong>の予定で各候補への回答を選びます。</li>
+                <li><strong>「投票をまとめて保存」</strong>を押して、表示された投票状況を確認します。</li>
+              </ol>
+              <p class="tip">締切や日程の確定後は担当者に確認します。</p>
+              <div class="related"><a href="#event-create">日程調整を作成・確定する</a><a href="#event-edit">日程調整の基本情報を直す</a></div>
+            </div>
+          </details>
+          <details class="task" id="event-create" data-topic="event_create" open>
+            <summary><span>日程調整を作成・確定する</span></summary>
+            <div class="procedure">
+              <p class="conclusion">候補日を登録してから投票を始めます。</p>
+              <ol>
+                <li><strong>「スケジュール調整」</strong>の<strong>「＋ 作成する」</strong>で予定と候補日を入力し<strong>「イベントを作成」</strong>を押します。</li>
+                <li>候補日を確認し<strong>「投票中にする」</strong>を押します。</li>
+                <li>回答が集まったら<strong>「最終日程を決める」</strong>で候補を選び、<strong>「確定する」</strong>を押して一覧の日時を確認します。</li>
+              </ol>
+            </div>
+          </details>
+          <details class="task" id="event-edit" data-topic="event_edit" open>
+            <summary><span>日程調整の基本情報を直す</span></summary>
+            <div class="procedure">
+              <p class="conclusion">登録済みの行事の基本情報は一覧から変更できます。</p>
+              <ol>
+                <li><strong>「スケジュール調整」</strong>で該当の行事の<strong>「詳細・管理を見る」</strong>→<strong>「イベント編集」</strong>を開きます。</li>
+                <li>行事名や投票締切を確認し、必要な項目を直して<strong>「保存」</strong>を押します。</li>
+                <li><strong>「イベントを更新しました」</strong>と出れば完了です。</li>
+              </ol>
+              <p class="tip">変更をやめるときは<strong>「戻る」</strong>を押します。</p>
+            </div>
+          </details>
+          <a class="back" href="#toc">目次へ戻る ↑</a>
+        </section>
+        <section class="chapter" id="more" aria-labelledby="more-title">
+          <h2 id="more-title"><span>08</span>登録情報とヘルプ</h2>
+          <details class="task" id="profile" data-topic="profile" open>
+            <summary><span>表示名・パスワードを変更する</span></summary>
+            <div class="procedure">
+              <p class="conclusion">自分の登録情報はマイページから変更できます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「マイページ」</strong>を開きます。</li>
+                <li>名前や表示言語は<strong>「プロフィール編集」</strong>から入力し、<strong>「更新」</strong>を押します。</li>
+                <li>パスワードは<strong>「パスワード変更」</strong>から入力し、<strong>「変更する」</strong>を押して完了表示を確認します。</li>
+              </ol>
+              <p class="tip">パスワードはこばら執事には入力しないでください。</p>
+              <div class="related"><a href="#password-reset">パスワードを再設定する</a></div>
+            </div>
+          </details>
+          <details class="task" id="member-list" data-topic="members" open>
+            <summary><span>メンバーの情報を見る</span></summary>
+            <div class="procedure">
+              <p class="conclusion">メンバー一覧は閲覧用です。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>の<strong>「連絡・共有」</strong>から<strong>「メンバー一覧」</strong>を開きます。</li>
+                <li>名前とパートを確認します。</li>
+                <li>訂正が必要なときは団体の管理者へ連絡します。</li>
+              </ol>
+            </div>
+          </details>
+          <details class="task" id="help" data-topic="general" open>
+            <summary><span>目的から手順を探す</span></summary>
+            <div class="procedure">
+              <p class="conclusion">操作が分からないときは、目的から手順を選べます。</p>
+              <ol>
+                <li>こばら執事の<strong>「操作から探す」</strong>を押します。</li>
+                <li>目的に近い項目を選び、最初の手順から確認します。</li>
+                <li><strong>「使い方ガイド」</strong>で詳しい手順も読めます。元の画面に戻るにはガイドのタブを閉じます。</li>
+              </ol>
+              <div class="related"><a href="#access">操作ボタンが見つからないとき</a></div>
+            </div>
+          </details>
+          <a class="back" href="#toc">目次へ戻る ↑</a>
+        </section>
         </div>
-        <div class="guide-note">はじめから全機能を使う必要はありません。まずは「団体紹介」「団員招待」「最初の練習予定」の3つだけで始められます。</div>
-        <p class="guide-back"><a href="#top">ページ上部へ戻る</a></p>
-      </section>
-
-      <section class="guide-section" id="create-org">
-        <span class="guide-label">FOR ORGANIZERS</span><h2>2. 団体を作る方：最初の30分</h2>
-        <p>団体を作る方は、最初に運営者アカウントでログインします。アカウントがない場合は、団体作成の途中で新規登録へ進めます。</p>
-        <ol class="step-list">
-          <li><strong>団体名を決めて、団体を作成します。</strong><br>まずは普段使っている正式名称で登録してください。</li>
-          <li><strong>公開ページの基本情報を入力します。</strong><br>団体の紹介文、募集状況、練習場所・頻度など、初めて知る人が判断する情報から整えます。</li>
-          <li><strong>最初の練習予定を登録します。</strong><br>日時、場所、必要なら曲目を入力します。ここで団員が出欠登録できるようになります。</li>
-          <li><strong>団員を招待します。</strong><br>最初は役員・パートリーダーから招待すると進めやすくなります。</li>
-        </ol>
-        <details><summary>最初に公開しなくても大丈夫ですか？</summary><div>大丈夫です。公開ページの掲載・参加申請の受付は、団体の準備が整ってから始められます。団員向けの運営を先に始めることもできます。</div></details>
-        <p class="guide-back"><a href="#top">ページ上部へ戻る</a></p>
-      </section>
-
-      <section class="guide-section" id="join">
-        <span class="guide-label">FOR MEMBERS</span><h2>3. 団員として参加する方</h2>
-        <p>団体への参加方法は、団体の運用により異なります。案内された方法を使ってください。</p>
-        <h3>公開ページから参加申請する場合</h3>
-        <ol class="step-list"><li><strong>参加したい団体の公開ページを開きます。</strong></li><li><strong>参加申請の案内から、必要事項を入力して送信します。</strong></li><li><strong>団体側の確認・承認後、案内に沿ってアカウント登録またはログインします。</strong></li></ol>
-        <h3>団体から招待された場合</h3>
-        <p>団体管理者から届いた案内に従ってください。すでに別の団体でEnsemble Portalを使っている場合でも、確認を経てから新しい団体に参加します。</p>
-        <div class="guide-note guide-warning">参加できない、または「すでに登録されています」と表示される場合は、新しいアカウントを作り直さず、団体管理者へ状況を連絡してください。</div>
-        <p class="guide-back"><a href="#top">ページ上部へ戻る</a></p>
-      </section>
-
-      <section class="guide-section" id="daily">
-        <span class="guide-label">DAILY ACTIVITY</span><h2>4. 日々の活動を管理する</h2>
-        <h3>お知らせ</h3><p>後から見返す必要がある決定事項・変更・資料案内を掲載します。</p>
-        <h3>練習予定を追加する</h3><p>練習予定を編集できる権限を持つ方が、団員へ日時・場所・曲目を共有するための手順です。</p>
-        <ol class="step-list"><li><strong>メニューから「練習予定」を開きます。</strong><br>一覧の右上にある「＋ 練習予定を追加」を選びます。</li><li><strong>日付・開始時刻・終了時刻・場所を入力します。</strong><br>登録済みの会場がある場合は選択できます。会場を選ばない場合は、場所名を直接入力します。</li><li><strong>必要な楽譜を選びます。</strong><br>一覧から曲を選ぶか、未登録の曲は補足欄に曲名や編成を入力します。</li><li><strong>「追加」を押します。</strong><br>一覧に戻り、日時・場所・選択した曲が正しいか確認します。</li></ol>
-        <h3>出欠を登録・変更する</h3><p>団員は練習予定の詳細から出欠を登録します。予定が変わった場合は、同じ画面で内容を更新してください。</p>
-        <h3>練習場所を繰り返し使う場合</h3><p>よく使う会場は「会場を管理」で登録しておくと、次回から選択するだけで名称・住所を使えます。部屋名や集合場所だけを変えたい場合は、練習予定の場所欄に補足します。</p>
-        <p class="guide-back"><a href="#top">ページ上部へ戻る</a></p>
-      </section>
-
-      <section class="guide-section" id="scores">
-        <span class="guide-label">SCORES</span><h2>5. 楽譜を管理する</h2>
-        <p>楽譜を編集できる権限を持つ方が、曲名ごとに必要なパート譜を登録する手順です。団員は登録済みのパート譜を一覧から確認・ダウンロードできます。</p>
-        <ol class="step-list"><li><strong>メニューから「楽譜一覧」を開きます。</strong><br>「楽譜アップロード」を選びます。</li><li><strong>曲名を入力します。</strong><br>同じ曲を複数回登録しないよう、登録済みの一覧を先に確認してください。</li><li><strong>パート名とファイルを登録します。</strong><br>必要なパートごとにPDFなどのファイルを選び、表示順を決めます。最初は最大5件までまとめて登録できます。</li><li><strong>「アップロード」を押します。</strong><br>楽譜一覧に戻り、曲名・パート名・ダウンロードできるファイルが正しいか確認します。</li></ol>
-        <div class="guide-note">差し替えや追加をした場合は、必要に応じて「楽譜のアップロード通知」またはお知らせで団員へ知らせてください。不要になったファイルや曲を削除する前には、過去の練習や団内の運用に影響しないか確認してください。</div>
-        <p class="guide-back"><a href="#top">ページ上部へ戻る</a></p>
-      </section>
-
-      <section class="guide-section" id="surveys">
-        <span class="guide-label">SURVEYS</span><h2>6. アンケートを作成・公開する</h2>
-        <p>アンケートは、作成者または共同編集者が下書きを作り、質問・回答対象を確認してから公開します。回答対象は、団体全員・ロール・パート・個別指定から選べます。</p>
-        <ol class="step-list"><li><strong>メニューの「その他」から「アンケート」を開きます。</strong><br>「＋ アンケートを作成」を選び、題名・説明・匿名設定・締切などを入力して「下書きを作成して質問を追加」を押します。</li><li><strong>質問を追加します。</strong><br>「＋ 質問を追加」から回答形式を選び、質問文と必要な選択肢を入力します。質問の並び順も確認します。</li><li><strong>「回答画面をプレビュー」で確認します。</strong><br>回答者に見える選択肢や日付入力を試せます。このプレビューで入力しても回答は保存されません。</li><li><strong>「回答対象を設定」で対象者を保存します。</strong><br>対象人数と、誰に依頼するかを確認します。</li><li><strong>「公開してメールを送信」を押します。</strong><br>公開後は質問と回答対象を変更できません。公開前に題名・設問・対象者・締切を確認してください。</li></ol>
-        <div class="guide-note guide-warning">公開済み・受付終了済みのアンケートも削除できますが、質問・回答・集計結果も同時に削除され、元に戻せません。削除する前に必要な結果を確認してください。</div>
-        <p class="guide-back"><a href="#top">ページ上部へ戻る</a></p>
-      </section>
-
-      <section class="guide-section" id="video">
-        <span class="guide-label">VIDEOS</span><h2>7. 演奏会・レッスン動画を整理する</h2>
-        <p>動画は、外部サービスにアップロード済みの動画URLを登録して、団体内で見やすく整理するための機能です。</p>
-        <ol class="step-list"><li><strong>動画一覧から動画を追加します。</strong><br>タイトル、説明、動画URLを入力します。</li><li><strong>カテゴリを選びます。</strong><br>「演奏会」「レッスン」など、団体で必要なカテゴリを作っておくと、あとから探しやすくなります。</li><li><strong>表示先を選びます。</strong><br>団員向けだけに表示する動画と、公開団体ページにも掲載する動画を使い分けます。</li></ol>
-        <div class="guide-note">公開ページに掲載する動画は、出演者・撮影者・著作権者との取り決めを確認してから設定してください。</div>
-        <p class="guide-back"><a href="#top">ページ上部へ戻る</a></p>
-      </section>
-
-      <section class="guide-section" id="events">
-        <span class="guide-label">EVENT PLANNING</span><h2>8. 演奏会や行事の日程を調整する</h2>
-        <p>演奏会、合宿、打ち上げなど、通常練習とは別に決めたい予定はイベント調整で管理します。</p>
-        <ol class="step-list"><li><strong>イベントを作成します。</strong><br>イベント名と候補日を登録します。時間が未定なら、日付だけで候補を作ることもできます。</li><li><strong>必要に応じて会場候補を追加します。</strong><br>候補日ごとに会場候補や補足を登録し、比較できるようにします。</li><li><strong>団員の回答を確認します。</strong><br>候補日ごとの状況を見て、日程と会場を決めます。</li><li><strong>確定します。</strong><br>確定した日時・会場・住所はイベント一覧で共有されます。</li></ol>
-        <p class="guide-back"><a href="#top">ページ上部へ戻る</a></p>
-      </section>
-
-      <section class="guide-section" id="public">
-        <span class="guide-label">PUBLIC PAGE</span><h2>9. 団体の公開ページを整える</h2>
-        <p>公開ページは、参加希望者や演奏会を知った方が団体を最初に知る場所です。団員しか見る必要がない情報は公開せず、団員ページに置きます。</p>
-        <div class="guide-grid"><article class="guide-card"><h3>掲載するとよい情報</h3><p>団体紹介、活動地域、練習頻度、募集状況、募集しているパート、参加希望者への案内。</p></article><article class="guide-card"><h3>公開を慎重にする情報</h3><p>団員の連絡先、詳細な出欠、限定配布の楽譜、公開許可のない写真・動画、会場の入室方法など。</p></article></div>
-        <h3>参加申請を受け付ける</h3><p>団体が新規参加者を受け入れる場合は、公開ページから参加申請を受け付けられます。募集停止中は、受付を止めた状態にできます。</p>
-        <p class="guide-back"><a href="#top">ページ上部へ戻る</a></p>
-      </section>
-
-      <section class="guide-section" id="management">
-        <span class="guide-label">SAFE MANAGEMENT</span><h2>10. 団体を安全に運営する</h2>
-        <h3>役割に応じて編集権限を分ける</h3><p>すべての管理を一人で抱え込む必要はありません。運営者は、予定・楽譜・お知らせなどを担当者へ分け、必要な範囲だけ編集できるようにします。</p>
-        <h3>退団・休団時の扱い</h3><p>活動に参加しない方は、団体の運用に合わせて利用状態を見直します。別の団体へ参加する場合も、本人の確認なしに団体へ追加されることはありません。</p>
-        <h3>メールが届かない場合</h3><p>迷惑メールフォルダ、受信拒否設定、登録したメールアドレスを確認してください。解決しない場合は、団体管理者に連絡し、どの画面で何が起きたかを伝えてください。</p>
-        <details><summary>パスワードを忘れた場合</summary><div>ログイン画面のパスワード変更・再設定の案内を利用してください。ログインできない状態で新しいアカウントを作る前に、登録済みメールアドレスで再設定できるか確認します。</div></details>
-        <p class="guide-back"><a href="#top">ページ上部へ戻る</a></p>
-      </section>
-    </div></main>
+      </div>
+      <nav class="end" aria-label="Ensemble Portalを開く">
+        <a href="https://music.kobaracreative.com/">Ensemble Portalを開く ↗</a>
+        <a href="https://music.kobaracreative.com/members/request/tenant/">団体を作る ↗</a>
+        <a href="#top">ページ上部へ ↑</a>
+      </nav>
+    </main>
     <div id="site-footer"></div>
   </div>
   <script src="assets/layout.js"></script>
+  <script>
+    // Without JavaScript every procedure stays expanded, including when printed.
+    (() => {
+      const tasks = document.querySelectorAll('details.task');
+      const target = () => document.getElementById(location.hash.slice(1));
+      const reveal = () => {
+        const item = target();
+        if (!item) return;
+        if (item.matches('details.task')) item.open = true;
+        if (item.matches('.chapter')) item.querySelector('.task').open = true;
+        item.scrollIntoView({block: 'start', behavior: 'instant'});
+      };
+      tasks.forEach(task => { task.open = false; });
+      window.addEventListener('hashchange', reveal);
+      window.addEventListener('pageshow', reveal);
+      document.addEventListener('click', event => {
+        const link = event.target.closest('a[href^="#"]');
+        if (link && link.hash === location.hash) reveal();
+      });
+      let opened;
+      window.addEventListener('beforeprint', () => {
+        opened = Array.from(tasks, task => task.open);
+        tasks.forEach(task => { task.open = true; });
+      });
+      window.addEventListener('afterprint', () => {
+        if (opened) tasks.forEach((task, i) => { task.open = opened[i]; });
+      });
+      reveal();
+    })();
+  </script>
 </body>
 </html>
