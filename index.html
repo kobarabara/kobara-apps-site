@@ -16,105 +16,58 @@
   <meta property="og:url" content="https://apps.kobaracreative.com/">
 
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/home.css">
 </head>
 
 <body data-page="index.html">
   <div class="site-shell">
     <div id="site-header"></div>
 
-    <main class="site-main">
-      <div class="container">
-
-        <section class="section site-main-with-side">
-          <div class="main-column">
-            <section class="section">
-              <span class="eyebrow">Small tools for everyday life</span>
-              <h1 class="section-title">日程調整/会議調整から団体運営まで、もっと簡単に。</h1>
-              <p class="section-lead">
-                Kobara Apps は、ログイン不要の日程調整・会議調整アプリや、
-                オーケストラやアンサンブルなど音楽団体向けの練習予定管理・出欠確認・PDF共有をまとめて支えるWebアプリを提供しています。
-              </p>
-            </section>
-
-            <section class="section">
-              <div class="apps-grid">
-                <article class="app-card">
-                  <h3>📅 Kobara Arrange</h3>
-                  <p>
-                    ログイン不要で使える、日程調整＋会議調整ツールです。
-                    候補日を共有したり、会議の役割決めやタイムテーブル整理ができます。
-                  </p>
-                  <ul class="app-points">
-                    <li>🗓 候補日をまとめて登録</li>
-                    <li>🙋 参加者が投票・回答</li>
-                    <li>🎤 進行役・議事録・発表者を自動決定</li>
-                    <li>⏰ 会議のタイムテーブルも整理</li>
-                  </ul>
-                  <div class="card-actions">
-                   <a class="btn btn-primary" href="https://schedule-engine-kobarabara-412f5655eb4f.herokuapp.com/">Kobara Arrangeを開く</a>
-                  </div>
-                </article>
-
-                <article class="app-card">
-                  <h3>🎻 Ensemble Portal</h3>
-                  <p>
-                    団体やグループで使う情報をまとめて整理できるポータルです。
-                    お知らせや予定の管理に使えます。
-                  </p>
-                  <ul class="app-points">
-                    <li>📢 掲示板機能</li>
-                    <li>📅 練習予定の共有</li>
-                    <li>✅ 出欠確認・出欠登録</li>
-                    <li>📄 PDFファイルの共有など</li>
-                  </ul>
-                <div class="card-actions">
-                  <a class="btn btn-primary" href="portal.html">
-                    紹介ページを見る
-                  </a>
-
-                  <a class="btn btn-secondary" href="guide-portal.html">
-                    使い方ガイドを見る
-                  </a>
-
-                  <a class="btn btn-secondary" href="https://music.kobaracreative.com/">
-                    Ensemble Portalを開く
-                  </a>
-                </div>
-                </article>
-              </div>
-            </section>
-          </div>
-
-          <aside class="site-side-column">
-            <div class="site-side-ad-wrap" id="site-side-ads">
-              <div class="site-side-placeholder">
-                <span class="ad-slot-label">SITE_DESKTOP_SIDE_30</span>
-                <div class="site-side-placeholder__body">30％のplaceholder</div>
+    <main class="container">
+      <section aria-labelledby="apps-title">
+        <h1 id="apps-title">アプリを選ぶ</h1>
+        <div class="catalog">
+          <article class="product arrange">
+            <div class="heading">
+              <img src="assets/arrange.svg" alt="" width="160" height="128">
+              <div>
+                <p>日程・会議の調整</p>
+                <h2>Kobara Arrange</h2>
               </div>
             </div>
-          </aside>
-        </section>
+            <div class="details">
+              <p>候補日を共有して、みんなの都合を確認。<br>ログイン不要で会議の役割も決められます。</p>
+              <a class="launch" href="https://schedule-engine-kobarabara-412f5655eb4f.herokuapp.com/">Kobara Arrange を開く</a>
+            </div>
+          </article>
 
-        <section class="section">
-
-          <div class="site-footer-ads">
-            <div class="site-footer-ads__large" id="site-footer-100">
-              <div class="site-footer-placeholder">
-                <span class="ad-slot-label">SITE_FOOTER_100</span>
-                <div class="site-footer-placeholder__body">100％のplaceholder</div>
+          <article class="product ensemble">
+            <div class="heading">
+              <img src="assets/ensemble.svg" alt="" width="160" height="128">
+              <div>
+                <p>音楽団体の運営</p>
+                <h2>Ensemble Portal</h2>
               </div>
             </div>
-
-            <div class="site-footer-ads__medium" id="site-footer-50">
-              <div class="site-footer-placeholder">
-                <span class="ad-slot-label">SITE_FOOTER_50</span>
-                <div class="site-footer-placeholder__body">50％のplaceholder</div>
+            <div class="details">
+              <p>楽団の練習予定をまとめて、出欠を確認。<br>お知らせや楽譜の PDF も共有できます。</p>
+              <a class="launch" href="https://music.kobaracreative.com/">Ensemble Portal を開く</a>
+              <div class="resources">
+                <a href="portal.html">アプリ紹介</a>
+                <a href="guide-portal.html">使い方ガイド</a>
               </div>
             </div>
-          </div>
-        </section>
+          </article>
+        </div>
+      </section>
 
-      </div>
+      <!-- ブログ追加時はここに独立した section を置き、blog/ の記事にリンクする。 -->
+
+      <aside class="promotions" aria-label="広告">
+        <div id="site-side-ads"></div>
+        <div id="site-footer-100"></div>
+        <div id="site-footer-50"></div>
+      </aside>
     </main>
 
     <div id="site-footer"></div>
