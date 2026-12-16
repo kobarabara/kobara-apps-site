@@ -28,6 +28,7 @@ test("one random ID per 30 days, no query or referrer, privacy signals honored",
   open();
   for (const origin of ["https://music.kobaracreative.com", "https://schedule-engine-kobarabara-412f5655eb4f.herokuapp.com", "https://example.com"])
     click({target: {closest: () => ({origin})}});
+  click({target: {closest: () => new URL("https://schedule-engine-kobarabara-412f5655eb4f.herokuapp.com/guide/")}});
   time += 86400000;
   open();
   open({globalPrivacyControl: true});

@@ -226,7 +226,7 @@
     document.addEventListener("click", (e) => {
       const link = e.target.closest?.("a[href]");
       if (link?.origin === "https://music.kobaracreative.com") send("portal");
-      if (link?.origin === "https://schedule-engine-kobarabara-412f5655eb4f.herokuapp.com") send("scheduler");
+      if (link?.origin === "https://schedule-engine-kobarabara-412f5655eb4f.herokuapp.com" && link.pathname !== "/guide/") send("scheduler");
     }, true);
   }
 
