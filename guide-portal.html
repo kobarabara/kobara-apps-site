@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ensemble Portal 使い方ガイド｜団員・管理者向け手順書</title>
-  <meta name="description" content="参加申請や招待後のログイン、出欠登録、パート譜の取得、アンケート、団員へのメールの手順を、実際のボタン名と完了の目印で確認できます。">
+  <meta name="description" content="参加申請、招待後のログイン、出欠、楽譜、アンケート、団員へのメールや団体HPの操作手順を掲載。団体プランの料金・機能と個人向けサポーターの違いも確認できます。">
   <link rel="canonical" href="https://apps.kobaracreative.com/guide-portal.html">
   <link rel="stylesheet" href="assets/site.css">
   <style>
@@ -100,6 +100,38 @@
     .related { margin:10px 0 -6px; gap:0 20px; }
     .back { font-size:.9rem; }
     .end { padding-top:16px; border-top:1px solid #dcd3c5; }
+    .plan-sheet {
+      margin:12px 0; padding:18px 22px; border:1px solid #dedfdc;
+      background:var(--paper); border-radius:var(--round);
+    }
+    .plan-sheet h3, .profile-use h3 { margin:0 0 6px; color:var(--teal); font-size:1.07rem; line-height:1.5; }
+    .plan-sheet p + p, .profile-use p + p { margin-top:8px; }
+    .plan-sheet .aside-text { font-size:.93rem; color:var(--muted); }
+    .plan-sheet ol { padding-left:1.4em; }
+    .plan-sheet li { margin-top:8px; }
+    .plan-sheet li::marker { color:var(--teal); font-weight:700; }
+    .profile-use { margin-top:16px; padding-top:14px; border-top:1px solid var(--hair); }
+    .hp-tier-list { margin:12px 0; }
+    .hp-tier-list dt { margin:14px 0 3px; color:var(--ink); font-weight:700; }
+    .hp-tier-list dd { margin:0; line-height:1.75; }
+    .hp-role { margin-top:12px; }
+    .plan-grid {
+      table-layout:fixed; width:100%; border-spacing:0; margin:14px 0;
+      font-variant-numeric:tabular-nums; line-height:1.55;
+    }
+    .plan-grid caption { text-align:left; font-size:.92rem; padding-bottom:8px; color:var(--muted); }
+    .plan-grid th, .plan-grid td { padding:9px 5px; border-bottom:1px solid var(--hair); text-align:center; }
+    .plan-grid th:first-child { text-align:left; width:26%; padding-left:10px; }
+    .plan-grid thead th { background:#183e60; color:white; }
+    .plan-grid thead th:first-child { border-radius:9px 0 0; }
+    .plan-grid thead th:last-child { border-radius:0 9px 0 0; }
+    .plan-grid tbody th { background:#f1f5f9; }
+    .plan-grid tbody td + td { border-left:1px solid var(--hair); }
+    .plan-grid tbody tr:first-child td { color:var(--teal); font-weight:700; }
+    .plan-grid tbody tr:first-child th { background:#e6f4ee; }
+    .plan-sheet .plan-note { margin-top:12px; padding-top:12px; border-top:1px solid var(--hair); }
+    .plan-sheet .related { margin-top:6px; }
+    .plan-sheet:target { border-color:var(--teal); }
     @media (max-width:930px) {
       .book { grid-template-columns:1fr; gap:24px; }
       .contents { position:static; max-height:none; }
@@ -141,6 +173,12 @@
       .procedure :is(.tip,.attention) { padding:10px; }
       .related { gap:0 14px; }
       .end { flex-direction:column; gap:0; }
+      .plan-sheet { padding:14px; }
+      .plan-grid { font-size:.91rem; }
+      .plan-grid th, .plan-grid td { padding:8px 3px; }
+      .plan-grid th:first-child { padding-left:5px; }
+      .plan-sheet .plan-grid { width:calc(100% + 12px); margin-inline:-6px; }
+      .plan-grid thead th { font-size:.96em; }
     }
     @media (max-width:370px) {
       .shortcut { gap:0 10px; font-size:.81rem; }
@@ -148,12 +186,16 @@
       .quick a::after { display:none; }
       .contents div { grid-template-columns:1fr; }
       .staff { width:31%; }
+      .plan-grid { font-size:.84rem; }
+      .plan-grid th, .plan-grid td { padding-inline:2px; }
+      .plan-grid th:first-child { padding-left:3px; }
     }
     @media print {
       .site-header, .site-footer, .shortcut, .back, .end, .contents, .start, .staff, .related { display:none; }
       .book { display:block; }
       .guide { width:100%; margin:0; }
-      .task { break-inside:avoid; }
+      .task, .plan-sheet { break-inside:avoid; }
+      .plan-grid thead th { background:white; color:var(--ink); border-top:1px solid var(--hair); }
       .intro, .intro .product { background:white; color:var(--ink); }
     }
   </style>
@@ -186,7 +228,7 @@
         </svg>
       </header>
       <nav class="shortcut" aria-label="よく使うリンク">
-        <a href="#toc">目次</a><a href="#access">ボタンがない</a>
+        <a href="#toc">目次</a><a href="#plan-comparison">料金</a><a href="#access">ボタンがない</a>
         <a href="https://music.kobaracreative.com/accounts/login/">ログイン画面へ ↗</a>
       </nav>
       <div class="start" id="toc">
@@ -231,9 +273,17 @@
               <a href="#surveys">アンケートに答える・作る</a>
               <a href="#mail">団員へのメール</a>
               <a href="#management">団体を運営する</a>
-              <a href="#activities">掲示板・動画・日程調整</a>
+              <a href="#activities">掲示板・活動アルバム・動画・日程調整</a>
               <a href="#more">登録情報とヘルプ</a>
+              <a href="#plan-comparison">料金と機能を比べる</a>
+              <a href="#supporter">個人のサポーター特典</a>
           </div>
+          <a href="#public">団体HPを作る・共有する</a>
+          <a href="#hp-top">HPに写真・GIF・動画を載せる</a>
+          <a href="#hp-concert">演奏会を案内する</a>
+          <a href="#hp-archive">公演を共有・記録する</a>
+          <a href="#album">演奏会や練習風景を振り返る</a>
+          <a href="#album-add">活動記録を追加・公開する</a>
           <a href="#create-org">団体を新しく作る</a>
           <a href="#help">こばら執事を使う</a>
         </nav>
@@ -399,7 +449,7 @@
                 <li>別の団体なら<strong>「メニュー」</strong>→<strong>「団体切替」</strong>で戻ります。上限が分からなければ団体の楽譜担当者に確認します。</li>
               </ol>
               <p class="tip">Standard・Premiumは曲数制限がなく、初回は1曲5件まで。登録後も追加できます。どのプランにも容量の上限があります。</p>
-              <div class="related"><a href="#score-upload-free">Freeで新しい曲を登録する</a><a href="#score-upload">Standard・Premiumで新しい曲を登録する</a></div>
+              <div class="related"><a href="#score-upload-free">Freeで新しい曲を登録する</a><a href="#score-upload">Standard・Premiumで新しい曲を登録する</a><a href="#plan-comparison">プラン別の保存容量</a></div>
             </div>
           </details>
           <details class="task" id="score-upload-free" data-topic="score_edit_free" open>
@@ -621,7 +671,7 @@
                 <li>必要に応じて管理者にプランと権限を確認します。お知らせは<strong>「ホーム」</strong>、依頼は<strong>「アンケート」</strong>で確認できます。</li>
               </ol>
               <p class="tip">参加申請の受付通知や招待、パスワード再設定のメールは別です。</p>
-              <div class="related"><a href="#notice-post">Freeで掲示板に掲載する</a><a href="#survey-free">Freeでアンケートを公開する</a><a href="#access">操作ボタンが見つからないとき</a></div>
+              <div class="related"><a href="#notice-post">Freeで掲示板に掲載する</a><a href="#survey-free">Freeでアンケートを公開する</a><a href="#plan-comparison">料金と機能を比べる</a><a href="#access">操作ボタンが見つからないとき</a></div>
             </div>
           </details>
           <details class="task" id="notice-mail" data-topic="notice_edit" open>
@@ -756,7 +806,22 @@
                 <li>変更時は<strong>「機能の編集権限」</strong>を確認して<strong>「保存」</strong>を押し、一覧で結果を確認します。</li>
               </ol>
               <p class="tip">休団は<strong>「管理・状態」</strong>の<strong>「有効」</strong>を外し<strong>「保存」</strong>。データが残り、再度チェックして保存すると再開できます。中止は<strong>「一覧へ戻る」</strong>です。</p>
-              <div class="related"><a href="#member-departure">退団を確定する</a><a href="#access">操作ボタンが見つからないとき</a></div>
+              <p class="hp-role"><strong>HPを任せるとき</strong>　<a href="#hp-permissions">「HP」を付ける手順</a>を確認します。「権限管理」や「動画」だけではHPを編集できません。</p>
+              <div class="related"><a href="#public">HPの公開手順</a><a href="#member-departure">退団を確定する</a><a href="#access">操作ボタンが見つからないとき</a></div>
+            </div>
+          </details>
+          <details class="task" id="hp-permissions" data-topic="hp_grant" open>
+            <summary><span>団員にHP編集を任せる</span><span class="responsibility">権限管理担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">オーナー・管理者はそのまま編集できます。ほかの団員には、団体ごとにHP編集権限を付けます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「団体管理」</strong>→<strong>「メンバー・権限管理」</strong>で、任せる団員の<strong>「編集」</strong>を押します。</li>
+                <li><strong>「機能の編集権限」</strong>の<strong>「HP」</strong>を選んで<strong>「保存」</strong>を押します。担当を外すときはチェックを外して保存します。</li>
+                <li>一覧で本人の<strong>「HP」</strong>を確認します。担当者が<strong>「団体管理」</strong>から<strong>「公開プロフィール」</strong>を開ければ完了です。</li>
+              </ol>
+              <p class="tip">自分への付与は別の権限管理者に依頼します。オーナー・管理者を団員に変更した後も任せる場合は、保存後にもう一度<strong>「編集」</strong>を開いて付与します。</p>
+              <p class="hp-role">権限を付ける前に団体名と対象者を確認してください。変更をやめるときは<strong>「一覧へ戻る」</strong>を押します。</p>
+              <div class="related"><a href="#permissions">権限の確認</a><a href="#public">HPを公開する</a><a href="#access">ボタンが見つからないとき</a></div>
             </div>
           </details>
           <details class="task" id="member-departure" data-topic="departure" open>
@@ -792,11 +857,85 @@
               <p class="conclusion">公開プロフィールの表示と参加申請の受付は別々に選べます。</p>
               <ol>
                 <li><strong>「メニュー」</strong>→<strong>「団体管理」</strong>→<strong>「公開プロフィール」</strong>を開きます。</li>
-                <li><strong>「公開プロフィールを表示する」</strong><strong>「参加申請を受け付ける」</strong>と、動画の<strong>「公開HPに掲載する」</strong>を確認します。</li>
-                <li><strong>「保存前に確認する」</strong>を押します。内容が正しければ<strong>「この内容で保存する」</strong>を押し、公開時は<strong>「公開用Webページを開く」</strong>で確認します。</li>
+                <li>HPを公開するには<strong>「公開プロフィールを表示する」</strong>を選びます。募集する場合は<strong>「ユーザーからの参加申請を受け付ける」</strong>も選びます。</li>
+                <li><strong>「募集中パート」</strong>や<strong>「募集条件」</strong>を入力します。公開する地域や練習頻度も確認します。</li>
+                <li><strong>「保存前に確認する」</strong>で内容を確認し、<strong>「この内容で保存する」</strong>を押します。公開後は<strong>「公開用Webページを開く」</strong>で<strong>「参加申請」</strong>か<strong>「受付休止」</strong>を確認します。</li>
               </ol>
-              <p class="attention">修正は<strong>「編集に戻る」</strong>。個人の連絡先や会員限定の楽譜を公開欄に載せないでください。</p>
-              <div class="related"><a href="#video-edit">動画の登録と公開範囲を確認する</a><a href="#join">公開ページから参加申請する</a></div>
+              <p class="attention">編集できるのはオーナー・管理者・HP編集権限を付与された団員です。修正は<strong>「編集に戻る」</strong>。個人の連絡先や会員限定の楽譜は載せないでください。</p>
+              <div class="profile-use">
+                <h3>団体名・ロゴとページ内リンク</h3>
+                <p>上からロゴと団体名、トップの素材、ページ内リンクの順です。素材を設定していない場合は空き枠を出しません。ページ内リンクは内容のある項目だけに付きます。</p>
+                <p>「団体紹介」や見学案内はStandard以上の機能です。指導者は<strong>「＋ プロフィールを追加」</strong>、見学案内や団費は<strong>「＋ 自由記載欄を追加」</strong>から入力します。「住所」を入力すると地図も公開されます。</p>
+              </div>
+              <div class="profile-use">
+                <h3>募集ページを共有する</h3>
+                <p>公開ページの団体名とロゴを確認します。ロゴを登録していない場合は団体名の頭文字が出ます。別の団体を探すときは<strong>「団体一覧」</strong>で戻ります。</p>
+                <p>募集内容を入力して受付中にすると<strong>「団員募集」</strong>に、受付を止めると<strong>「活動情報」</strong>に表示されます。募集だけを休むときは、参加申請のチェックだけを外して保存します。</p>
+                <p>公開ページ上部の<strong>「URLコピー」</strong>を押し、<strong>「URLをコピーしました」</strong>と出たら、案内文に貼り付けます。コピーできないときは、公開ページのアドレスをブラウザーからコピーしてください。</p>
+                <p>編集項目が見つからないときは<strong>「マイページ」</strong>の<strong>「利用できる管理機能」</strong>に<strong>「HP編集」</strong>があるか確認し、なければ団体の管理者に連絡します。</p>
+              </div>
+              <div class="related"><a href="#hp-top">トップの素材</a><a href="#hp-concert">演奏会</a><a href="#hp-archive">公演URLと記録</a><a href="#video-edit">公開動画</a><a href="#join">参加申請</a><a href="#hp-permissions">HP編集を任せる</a><a href="#plan-comparison">料金と機能を比べる</a></div>
+            </div>
+          </details>
+          <details class="task" id="hp-top" data-topic="hp_top" open>
+            <summary><span>HPのトップに写真・GIF・動画を載せる</span><span class="responsibility">HP編集担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">スーパープレミアム（契約名 Premium）では、団体名とページ内リンクの間に1種類の素材を表示できます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「団体管理」</strong>→<strong>「公開プロフィール」</strong>で<strong>「HPのトップ」</strong>を探します。</li>
+                <li><strong>「トップの表示」</strong>を選び、<strong>「トップの素材」</strong>の<strong>「ファイルを選ぶ」</strong>で写真を一度に5枚まで、またはGIFかショート動画を1点選びます。</li>
+                <li><strong>「保存前に確認する」</strong>で写真の順番や再生を確認し、<strong>「この内容で保存する」</strong>を押します。</li>
+                <li>公開中なら<strong>「公開用Webページを開く」</strong>で、団体名の下に素材が出たら完了です。</li>
+              </ol>
+              <p class="tip">写真・GIFは各5MB、動画は15MBまで。GIF・動画は30秒以内です。<strong>「表示しない」</strong>で素材を残せます。選び直すときは<strong>「編集に戻る」</strong>を押します。動画の処理が混み合うと、空きができるまで待機します。<strong>「待機をやめる」</strong>を押しても、選んだ動画は残ります。</p>
+              <div class="profile-use">
+                <h3>選べる素材と注意点</h3>
+                <p><strong>「写真のスライドショー」</strong>　JPEG・PNG・WebP。写真が2枚以上なら順番に切り替わります。見本の<strong>「前へ」「後へ」</strong>で順番を変え、不要な写真は<strong>「選択を外す」</strong>で除きます。ボタンが出ない端末では写真を選び直してください。</p>
+                <p><strong>「アニメーションGIF」</strong>　動くGIFを選びます。180コマまでで、大きい場合は解像度を下げてください。「停止」で静止画に戻ります。端末の動きを減らす設定が有効なら「再生」で始まります。</p>
+                <p><strong>「ショート動画」</strong>　MP4・MOV（H.264またはHEVC、フルHD・毎秒60フレームまで）を使います。見る人が再生を押すまで音は出ません。</p>
+                <p>関係者の許可を得た素材だけを選んでください。「写真・動画の説明」は公開されます。選び直して保存すると、以前の素材はすべて入れ替わります。</p>
+                <p>一時的に隠す場合は「トップの表示」で<strong>「表示しない」</strong>を選びます。削除する場合だけ<strong>「保存済みのトップ素材を削除する」</strong>を選んで確認・保存します。</p>
+              </div>
+              <div class="related"><a href="#public">公開と受付に戻る</a><a href="#hp-permissions">HP編集権限を確認する</a><a href="#plan-comparison">プランの違い</a></div>
+            </div>
+          </details>
+          <details class="task" id="hp-concert" data-topic="hp_concert" open>
+            <summary><span>次回の演奏会を案内する</span><span class="responsibility">HP編集担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">新規団体はStandardから公演を掲載できます。Standardは次回の1件です。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「団体管理」</strong>→<strong>「公開プロフィール」</strong>の<strong>「演奏会情報」</strong>を開きます。</li>
+                <li><strong>「登録した演奏会を表示」</strong>を選び、<strong>「＋ 演奏会を追加」</strong>を押します。すでに欄があればその内容を編集します。</li>
+                <li><strong>「演奏会名」</strong>、日時、<strong>「会場名」</strong>を入力し、<strong>「この演奏会を公開する」</strong>を選びます。</li>
+                <li><strong>「保存前に確認する」</strong>→<strong>「この内容で保存する」</strong>を押し、公開ページの<strong>「演奏会」</strong>を確認します。</li>
+              </ol>
+              <p class="tip">未定なら<strong>「次回公演は未定と表示」</strong>、掲載をやめる場合は<strong>「非表示」</strong>を選んで保存します。</p>
+              <div class="profile-use">
+                <h3>掲載できる内容</h3>
+                <p>新規団体のStandardでは「＋ 演奏会を追加」は1件目だけに出ます。開催日の翌日に掲載は終わります。次の公演は元の欄を書き換えます。</p>
+                <p>スーパープレミアムでは、複数公演のチラシ、曲目、チケット情報を掲載できます。<strong>「申込み・詳細ページURL」</strong>を入力すると<strong>「詳細・申込み」</strong>から外部サイトへ移動できます。</p>
+              </div>
+              <div class="related"><a href="#hp-archive">公演ごとに共有する</a><a href="#public">公開設定に戻る</a></div>
+            </div>
+          </details>
+          <details class="task" id="hp-archive" data-topic="hp_archive" open>
+            <summary><span>公演URLを共有し、年別の公演記録に残す</span><span class="responsibility">HP編集担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">スーパープレミアム（契約名 Premium）で、公開した公演ごとにURLを共有できます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「団体管理」</strong>→<strong>「公開プロフィール」</strong>の<strong>「演奏会情報」</strong>で、公開する公演の開催日を入力します。</li>
+                <li>記録に残す場合は<strong>「終了後は年別の公演記録に残す」</strong>を選び、必要なら公開中の動画を選びます。</li>
+                <li><strong>「保存前に確認する」</strong>→<strong>「この内容で保存する」</strong>→<strong>「公開用Webページを開く」</strong>と進みます。</li>
+                <li>対象の公演で<strong>「公演URLコピー」</strong>を押し、<strong>「URLをコピーしました」</strong>と出たら案内文に貼り付けます。</li>
+              </ol>
+              <p class="tip">開催日の翌日に<strong>「公演記録」</strong>へ移ります。公演を非公開にすると、共有した公演URLも開けなくなります。</p>
+              <div class="profile-use">
+                <h3>公演ごとのURLと動画</h3>
+                <p>団体全体は「URLコピー」、その公演だけなら「公演URLコピー」を使います。コピーできなければ<strong>「公演ページを開く」</strong>を押し、ブラウザーでアドレスをコピーします。</p>
+                <p>録画は先に「公開プロフィール」の「動画」で対象の<strong>「公開HPに掲載する」</strong>を選んで確認・保存してください。もう一度「演奏会情報」を開くと、公演記録に添える動画として選べます。</p>
+                <p>新規団体の開催日を過ぎた公演は、記録に残す設定を選んだものだけを掲載します。会員ページの動画が自動で公開されることはありません。</p>
+              </div>
+              <div class="related"><a href="#album-add">公演に写真や感想を添える</a><a href="#hp-concert">公演の掲載に戻る</a><a href="#video-edit">動画の登録</a><a href="#hp-top">トップの素材</a></div>
             </div>
           </details>
           <details class="task" id="create-org" data-topic="organization_request" open>
@@ -821,13 +960,19 @@
                 <li><strong>「契約・プラン」</strong>を押します。</li>
                 <li>団体名と現在のプラン、メール送信や保存容量の表示を確認します。</li>
               </ol>
-              <p class="tip">執事は契約変更や支払いを実行しません。</p>
+              <p class="tip"><strong>「契約・プラン」</strong>が見つからないときは、団体名を確認し、オーナーに<strong>「権限管理」</strong>の有無を確認してください。執事は契約変更や支払いを実行しません。</p>
+              <div class="profile-use">
+                <h3>プランを下げる前に</h3>
+                <p>HPが公開中なら、契約画面の「プランを下げる前に」で<strong>「StandardでのHPを見る」</strong>または<strong>「FreeでのHPを見る」</strong>を押します。変更先に応じてリンクが出ます。見本を開いても契約は変わりません。</p>
+                <p>変更の適用日に対象の掲載が止まります。保存した内容は残ります。再契約後はHP編集担当者が「公開プロフィール」で掲載再開の対象を選び、「保存前に確認する」から確認して保存します。</p>
+              </div>
+              <div class="related"><a href="#plan-comparison">料金と機能を比べる</a><a href="#supporter">個人のサポーター特典</a><a href="#permissions">権限を確認する</a></div>
             </div>
           </details>
           <a class="back" href="#toc">目次へ戻る ↑</a>
         </section>
         <section class="chapter" id="activities" aria-labelledby="activities-title">
-          <h2 id="activities-title"><span>07</span>掲示板・動画・日程調整</h2>
+          <h2 id="activities-title"><span>07</span>掲示板・活動アルバム・動画・日程調整</h2>
           <details class="task" id="home" data-topic="home" open>
             <summary><span>掲示板と練習予定を見る</span></summary>
             <div class="procedure">
@@ -838,6 +983,76 @@
                 <li>練習日を探すにはカレンダーの<strong>「前月」</strong><strong>「翌月」</strong>で月を切り替えます。</li>
               </ol>
               <p class="tip">メールが届かないときも、まず掲示板と<strong>「練習予定」</strong>を確認してください。</p>
+            </div>
+          </details>
+          <details class="task" id="album" data-topic="album" open>
+            <summary><span>演奏会や練習風景を振り返る</span><span class="responsibility">団員</span></summary>
+            <div class="procedure">
+              <p class="conclusion">スーパープレミアムの団員は、団体の記録を年と種類で探せます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「日常の確認」</strong>→<strong>「活動アルバム」</strong>を開きます。</li>
+                <li>記録があれば<strong>「年」</strong>と<strong>「種類」</strong>を選び、<strong>「絞り込む」</strong>を押します。</li>
+                <li>記録を開き、写真を押すと拡大できます。<strong>「閉じる」</strong>→<strong>「活動アルバムに戻る」</strong>で一覧に戻ります。</li>
+              </ol>
+              <p class="tip"><strong>「団員限定」</strong>はその団体の在籍者だけ、<strong>「HP公開中」</strong>は団体HPを訪れた方も閲覧できます。見つからないときは<strong>「絞り込みを解除」</strong>を押します。</p>
+              <div class="profile-use">
+                <h3>団員限定と一般公開の違い</h3>
+                <p><strong>「活動アルバム」</strong>はスーパープレミアム（契約名 Premium）の機能です。個人向けサポーターの契約では利用できません。一般の方は団体HPの<strong>「活動アルバム」</strong>→<strong>「すべての記録を見る」</strong>で、公開済みの記録だけを読めます。公開した記録がないときはHPに項目が出ません。</p>
+              </div>
+              <div class="related"><a href="#album-add">記録を追加する</a><a href="#hp-plans">プランを確認する</a></div>
+            </div>
+          </details>
+          <details class="task" id="album-add" data-topic="album_add" open>
+            <summary><span>活動記録を団員限定で保存する</span><span class="responsibility">HP編集担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">スーパープレミアムのHP編集担当者が記録を追加します。最初は団員限定です。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「日常の確認」</strong>→<strong>「活動アルバム」</strong>で<strong>「＋ 記録を追加」</strong>を押します。</li>
+                <li><strong>「演奏会」</strong>か<strong>「練習風景」</strong>を選び、<strong>「活動日」</strong><strong>「タイトル」</strong>を入力します。</li>
+                <li><strong>「振り返り」</strong><strong>「写真を追加」</strong><strong>「団体の動画」</strong>のうち1つ以上を入力・選択します。</li>
+                <li><strong>「団員限定で保存」</strong>を押し、記録に<strong>「団員限定」</strong>と出たら完了です。</li>
+              </ol>
+              <p class="tip">写真は1枚5MB、計5枚までです。<strong>「＋ 記録を追加」</strong>が出ないときは、オーナーまたは管理者にHP編集権限を確認してください。</p>
+              <div class="profile-use">
+                <h3>演奏会の公演記録とつなぐ</h3>
+                <p>種類を<strong>「演奏会」</strong>にして<strong>「関連する公演記録」</strong>を選ぶと、開催日と空欄のタイトルが入ります。公演記録の候補は、この団体のHPで公開中の年別の公演記録です。練習風景だけの記録も作れます。写真はJPEG・PNG・WebPで、先頭の1枚が表紙です。写真は団体の保存容量に含まれます。</p>
+              </div>
+              <div class="related"><a href="#hp-archive">年別の公演記録</a><a href="#album-publish">HPに公開する</a><a href="#hp-permissions">HP編集を任せる</a></div>
+            </div>
+          </details>
+          <details class="task" id="album-publish" data-topic="album_publish" open>
+            <summary><span>選んだ活動記録を団体HPに公開する</span><span class="responsibility">HP編集担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">団体HPを公開したうえで、公開許可を得た記録だけを1件ずつ掲載します。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「日常の確認」</strong>→<strong>「活動アルバム」</strong>で団員限定の記録を開きます。</li>
+                <li><strong>「HP公開を確認」</strong>を押し、文章・写真・動画を確認します。</li>
+                <li>関係者の許可を確認したらチェックを入れ、<strong>「HPに公開する」</strong>を押します。</li>
+                <li><strong>「HP公開中」</strong>と表示されたら<strong>「公開ページを見る」</strong>で確認します。</li>
+              </ol>
+              <p class="tip">確認画面で中止するときは<strong>「公開せずに戻る」</strong>を押します。団員専用の動画があるときは<strong>「編集」</strong>で動画を外してから再度確認します。</p>
+              <div class="profile-use">
+                <h3>公開のボタンが見つからないとき</h3>
+                <p>オーナー・管理者・HP編集権限のある団員が公開できます。<strong>「団体管理」</strong>→<strong>「公開プロフィール」</strong>で、団体HPの公開状態とプラン変更後の掲載再開を確認します。氏名、練習場所、楽譜などが写った写真や、関係者の許可がない動画は公開しないでください。</p>
+              </div>
+              <div class="related"><a href="#public">団体HPの設定</a><a href="#video-edit">動画の設定</a><a href="#album-manage">公開をやめる</a></div>
+            </div>
+          </details>
+          <details class="task" id="album-manage" data-topic="album_manage" open>
+            <summary><span>活動記録を団員限定に戻す・編集する・削除する</span><span class="responsibility">HP編集担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">団員限定に戻すと団体HPから消え、団員は引き続き閲覧できます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「日常の確認」</strong>→<strong>「活動アルバム」</strong>で対象の記録を開きます。</li>
+                <li>HPでの公開だけをやめる場合は<strong>「団員限定に戻す」</strong>を押し、<strong>「団員限定」</strong>の表示を確認します。</li>
+                <li>内容を直す場合は<strong>「編集」</strong>→<strong>「団員限定で保存」</strong>を押します。HPにも載せるときは、もう一度公開の確認をします。</li>
+              </ol>
+              <p class="tip">記録と添付写真を消す場合だけ<strong>「削除」</strong>→<strong>「記録を削除する」</strong>を押します。取り消せません。関連付けた公演記録や元の動画は残ります。</p>
+              <div class="profile-use">
+                <h3>公開範囲を変更するとき</h3>
+                <p>公演の掲載をやめても、別に公開した活動記録は残ります。両方を非公開にする場合は活動記録も<strong>「団員限定に戻す」</strong>を押してください。団体HP全体を非公開にすると活動記録は団員限定に戻ります。プランを下げると団員も閲覧できなくなり、再契約後は団員限定で再開します。</p>
+              </div>
+              <div class="related"><a href="#album">一覧の見方</a><a href="#album-publish">もう一度公開する</a></div>
             </div>
           </details>
           <details class="task" id="video" data-topic="videos" open>
@@ -861,7 +1076,7 @@
                 <li>タイトルとYouTubeのURLを入力し、<strong>「会員ページに表示する」</strong>を確認します。</li>
                 <li><strong>「保存」</strong>を押し、一覧の<strong>「表示中」</strong><strong>「非表示」</strong>を確認します。</li>
               </ol>
-              <p class="tip">公開HPへの掲載は公開プロフィールの担当者と確認してください。掲載には関係者の許可が必要です。</p>
+              <p class="tip">公開には関係者の許可が必要です。HP掲載用の動画でURLを変えられない場合は、HP編集担当者に掲載解除を依頼してください。</p>
               <div class="related"><a href="#public">公開ページと参加受付を設定する</a></div>
             </div>
           </details>
@@ -938,9 +1153,67 @@
                 <li>目的に近い項目を選び、最初の手順から確認します。</li>
                 <li><strong>「使い方ガイド」</strong>で詳しい手順も読めます。元の画面に戻るにはガイドのタブを閉じます。</li>
               </ol>
-              <div class="related"><a href="#access">操作ボタンが見つからないとき</a></div>
+              <div class="related"><a href="#assistant-plans">手順案内とAI相談の違い</a><a href="#access">操作ボタンが見つからないとき</a></div>
             </div>
           </details>
+          <a class="back" href="#toc">目次へ戻る ↑</a>
+        </section>
+        <section class="chapter" id="plan-comparison" aria-labelledby="plan-comparison-title">
+          <h2 id="plan-comparison-title"><span>09</span>料金と機能を比べる</h2>
+          <p class="chapter-intro">団体で契約するプランは3種類です。自分だけ広告を消してAIに相談したい方は<a href="#supporter">個人向けサポーター</a>をご覧ください。</p>
+          <div class="plan-sheet">
+            <h3>団体で使う機能</h3>
+            <p>団員募集は<strong>Free</strong>から。見学案内と団員へのメールは<strong>Standard</strong>、演奏の紹介や団員全員のAI相談は<strong>スーパープレミアム（契約名 Premium）</strong>で使えます。</p>
+            <table class="plan-grid">
+              <caption>1団体あたりの月額（税込）と主な機能</caption>
+              <thead>
+                <tr><th scope="col">団体契約</th><th scope="col">Free</th><th scope="col">Standard</th><th scope="col">Premium</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">月額</th><td>0円</td><td>500円</td><td>1,000円</td></tr>
+                <tr><th scope="row">保存容量</th><td>300MB</td><td>5GB</td><td>20GB</td></tr>
+                <tr><th scope="row">楽譜</th><td>3曲まで</td><td colspan="2">曲数制限なし</td></tr>
+                <tr><th scope="row">1曲の<br>パート譜</th><td>合計<br>3件まで</td><td colspan="2">初回5件まで<br>登録後も追加可</td></tr>
+                <tr><th scope="row">団員への<br>メール</th><td>送信不可</td><td colspan="2">担当者が送信可</td></tr>
+                <tr><th scope="row">広告</th><td>あり</td><td colspan="2">なし</td></tr>
+                <tr><th scope="row">活動<br>アルバム</th><td colspan="2">なし</td><td>団員限定・<br>HP公開</td></tr>
+                <tr><th scope="row">AI相談</th><td colspan="2">サポーター本人</td><td>団員全員</td></tr>
+              </tbody>
+            </table>
+            <p><strong>全プラン共通</strong>　団員管理、練習予定、出欠、掲示板、アンケートを使えます。</p>
+            <div class="profile-use" id="hp-plans">
+              <h3>団体HPに何を載せたいですか？</h3>
+              <dl class="hp-tier-list">
+                <dt>Free　団員を募集する</dt><dd>団体名・ロゴ・参加申請・団体一覧・URLコピー・団員募集。募集パート、活動地域、練習頻度や募集条件を伝えられます。</dd>
+                <dt>Standard　見学につなげる</dt><dd>Freeの内容に、団体紹介、写真付きの指導者紹介、住所と地図、自由記載欄、次回公演1件の公演名・日時・会場名を追加します。</dd>
+                <dt>スーパープレミアム　演奏を届ける</dt><dd>Standardの内容に、<strong>トップの写真スライド・GIF・ショート動画のいずれか</strong>、複数公演のチラシ・曲目・チケット情報・外部の申込先、演奏動画、公演ごとのURL、年別の公演記録、団員限定とHP公開を選べる活動アルバムを追加します。</dd>
+              </dl>
+              <p class="aside-text">区分変更前からある団体は、従来の公開・編集範囲を維持します。新しいトップ素材、公演ごとのURLと年別の公演記録、活動アルバムは、既存団体もスーパープレミアム限定です。</p>
+              <div class="related"><a href="#hp-top">トップの素材</a><a href="#hp-concert">次回公演</a><a href="#hp-archive">公演記録</a><a href="#album">活動アルバム</a></div>
+            </div>
+            <p class="aside-text">Freeの3曲には非表示の曲も含みます。全プランで保存容量に上限があります。</p>
+            <p class="aside-text">Freeでも参加申請の受付通知、招待、パスワード再設定のメールは使えます。団員へのお知らせやアンケートは画面で共有します。</p>
+            <div class="related"><a href="#plan">現在の契約を確認する</a><a href="#public">団体HPを作る</a><a href="#score-limits">楽譜の上限</a><a href="#mail-plan">メールを送れないとき</a></div>
+          </div>
+          <div class="plan-sheet" id="assistant-plans">
+            <h3>こばら執事の手順案内とAI相談</h3>
+            <p><strong>「この画面の使い方」「操作から探す」</strong>はどのプランでも無料です。AIにつながらないときも、ここから手順を読めます。</p>
+            <p>自分の言葉で質問するには、ログイン後に<strong>「こばら執事に相談する」</strong>を開きます。Premiumの団員と、個人でサポーターに加入中の方が対象です。執事の案内に出る「応援プラン」はサポーターのことです。</p>
+            <div class="related"><a href="#help">手順を探す</a><a href="#supporter">サポーターの確認方法</a></div>
+          </div>
+          <div class="plan-sheet" id="supporter">
+            <h3>個人向けサポーター（Supporter）</h3>
+            <p><strong>月額300円（税込）で本人の広告を非表示にし、AIに相談できます。</strong>同じアカウントで所属するすべての団体に適用されます。</p>
+            <p>団体HPの掲載範囲、他の団員の特典、メール送信、楽譜の上限、保存容量は変わりません。</p>
+            <ol>
+              <li><strong>「メニュー」→「マイページ」</strong>を開き、下の<strong>「サポーター」</strong>を探します。</li>
+              <li>加入を希望する場合は<strong>「サポーター加入（広告を非表示）」</strong>を押します。申込み画面で月額を確認してから手続きを進めます。</li>
+              <li>手続き後、<strong>「マイページ」</strong>の<strong>「状態」</strong>が<strong>「加入中」</strong>になれば完了です。</li>
+            </ol>
+            <p class="plan-note">新規の加入ボタンは、募集を有効にしたFree団体で表示されます。加入済みで<strong>「支払い・解約を管理する」</strong>があれば、そこから確認できます。状態が変わらないときは、再申込みの前にログイン中のアカウントを確認してください。</p>
+            <div class="related"><a href="#plan-comparison">団体プランの比較へ</a><a href="#assistant-plans">AI相談の対象を確認する</a></div>
+          </div>
+          <p class="chapter-intro">Ensemble Portalはβ版です。有料の団体プランとサポーターは毎月自動更新されます。解約手続き後も契約期間の終了日まで使えます。<a href="tokushoho.html">料金・支払い・解約条件を確認する</a></p>
           <a class="back" href="#toc">目次へ戻る ↑</a>
         </section>
         </div>
@@ -963,7 +1236,8 @@
         const item = target();
         if (!item) return;
         if (item.matches('details.task')) item.open = true;
-        if (item.matches('.chapter')) item.querySelector('.task').open = true;
+        const firstTask = item.matches('.chapter') && item.querySelector('.task');
+        if (firstTask) firstTask.open = true;
         item.scrollIntoView({block: 'start', behavior: 'instant'});
       };
       tasks.forEach(task => { task.open = false; });

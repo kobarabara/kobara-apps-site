@@ -63,7 +63,7 @@
       : `<div class="site-ad-placeholder">広告</div>`;
 
     return `
-      <a href="${linkUrl}" target="_blank" rel="noopener noreferrer" class="site-ad-card ${sizeClass}">
+      <a data-ad-view="${escapeHtml(ad.impression_url || "")}" href="${linkUrl}" target="_blank" rel="noopener noreferrer" class="site-ad-card ${sizeClass}">
         <div class="site-ad-card__media">
           ${imageHtml}
         </div>
@@ -126,9 +126,81 @@
       renderSideAds(sideAds);
       renderFooter50(footer50Ads);
       renderFooter100(footer100Ads);
+      (() => {
+        if (!("IntersectionObserver" in window) || navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
+        const timers = new Map();
+        const observer = new IntersectionObserver(entries => {
+          for (const {target, intersectionRatio} of entries) {
+            clearTimeout(timers.get(target));
+            timers.delete(target);
+            if (intersectionRatio < 0.5 || document.hidden) continue;
+            timers.set(target, setTimeout(() => {
+              if (!document.hidden && target.isConnected) {
+                observer.unobserve(target);
+                fetch(target.dataset.adView, {method: "POST", mode: "no-cors", credentials: "omit",
+                  referrerPolicy: "no-referrer", keepalive: true}).catch(() => {});
+                target.removeAttribute("data-ad-view");
+              }
+              timers.delete(target);
+            }, 1000));
+          }
+        }, {threshold: 0.5});
+        function observe() {
+          timers.forEach(clearTimeout);
+          timers.clear();
+          observer.disconnect();
+          if (!document.hidden) {
+            document.querySelectorAll("a[data-ad-view]").forEach(el => {
+              if (el.dataset.adView) observer.observe(el);
+            });
+          }
+        }
+        document.addEventListener("visibilitychange", observe);
+        observe();
+      })();
+
     } catch (error) {
       console.error("site ads load failed", error);
     }
+  }
+
+  // The browser ID stays on this site and is never put in outbound links.
+  function countVisit() {
+    if (!currentPage || navigator.globalPrivacyControl || navigator.doNotTrack === "1"
+        || /bot|crawler|spider/i.test(navigator.userAgent)) return;
+
+    const key = "kobara.site.visit";
+    function send(event) {
+      try {
+        let saved;
+        try { saved = JSON.parse(localStorage.getItem(key)); } catch { /* recreate */ }
+        const now = Date.now();
+        const lifetime = 30 * 86400000;
+        if (!saved || !(saved.expires > now && saved.expires <= now + lifetime)
+            || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(saved.id)) {
+          saved = { id: crypto.randomUUID(), expires: now + lifetime };
+          localStorage.setItem(key, JSON.stringify(saved));
+        }
+        fetch(new URL("/public/site-visits/", ADS_API_URL), {
+          method: "POST", keepalive: true, credentials: "omit", referrerPolicy: "no-referrer",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ visitor: saved.id, page: currentPage, event })
+        }).catch(() => {});
+      } catch { /* Storage or reporting unavailable; navigation still works. */ }
+    }
+
+    send("view");
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest?.("a[href]");
+      if (link?.origin === "https://music.kobaracreative.com") send("portal");
+      if (link?.origin === "https://schedule-engine-kobarabara-412f5655eb4f.herokuapp.com") send("scheduler");
+    }, true);
+  }
+
+  if (document.prerendering) {
+    document.addEventListener("prerenderingchange", countVisit, { once: true });
+  } else {
+    countVisit();
   }
 
   loadSiteAds();
