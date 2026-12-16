@@ -63,7 +63,7 @@
       : `<div class="site-ad-placeholder">広告</div>`;
 
     return `
-      <a href="${linkUrl}" target="_blank" rel="noopener noreferrer" class="site-ad-card ${sizeClass}">
+      <a data-ad-view="${escapeHtml(ad.impression_url || "")}" href="${linkUrl}" target="_blank" rel="noopener noreferrer" class="site-ad-card ${sizeClass}">
         <div class="site-ad-card__media">
           ${imageHtml}
         </div>
@@ -126,6 +126,39 @@
       renderSideAds(sideAds);
       renderFooter50(footer50Ads);
       renderFooter100(footer100Ads);
+      (() => {
+        if (!("IntersectionObserver" in window) || navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
+        const timers = new Map();
+        const observer = new IntersectionObserver(entries => {
+          for (const {target, intersectionRatio} of entries) {
+            clearTimeout(timers.get(target));
+            timers.delete(target);
+            if (intersectionRatio < 0.5 || document.hidden) continue;
+            timers.set(target, setTimeout(() => {
+              if (!document.hidden && target.isConnected) {
+                observer.unobserve(target);
+                fetch(target.dataset.adView, {method: "POST", mode: "no-cors", credentials: "omit",
+                  referrerPolicy: "no-referrer", keepalive: true}).catch(() => {});
+                target.removeAttribute("data-ad-view");
+              }
+              timers.delete(target);
+            }, 1000));
+          }
+        }, {threshold: 0.5});
+        function observe() {
+          timers.forEach(clearTimeout);
+          timers.clear();
+          observer.disconnect();
+          if (!document.hidden) {
+            document.querySelectorAll("a[data-ad-view]").forEach(el => {
+              if (el.dataset.adView) observer.observe(el);
+            });
+          }
+        }
+        document.addEventListener("visibilitychange", observe);
+        observe();
+      })();
+
     } catch (error) {
       console.error("site ads load failed", error);
     }
