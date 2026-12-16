@@ -72,6 +72,7 @@
             <a href="tokushoho.html">特定商取引法に基づく表記</a>
             <a href="contact.html">お問い合わせ</a>
           </div>
+          <img src="/assets/k-miyabara-signature.webp" width="720" height="360" alt="K. Miyabara｜Kobara Apps 開発者" loading="lazy" decoding="async" style="display:block;width:min(100%,8.5rem);height:auto;margin:.4rem auto 0;filter:brightness(1.09);mix-blend-mode:multiply;">
           <div>© Kobara Apps</div>
         </div>
       </footer>

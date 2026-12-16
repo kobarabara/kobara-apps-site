@@ -16,14 +16,13 @@
     article header img { width: 100%; height: auto; margin-top: 1.6rem; border-radius: 20px; box-shadow: 0 8px 30px #dc9a4c33; }
     article header p { font-size: clamp(13px, 4vw, 16px); color: #087769; font-weight: bold; margin: 0 0 1rem; }
     article h1 { text-align: center; margin: 0; font-size: clamp(1.12rem, 6vw, 2.2rem); letter-spacing: 0; text-wrap: balance; }
+    article header .article-author { margin: .7rem 0 0; color: #6b4254; font-size: .875rem; font-weight: 500; }
+    article header .article-author::before, article header .article-author::after { content: none; }
     article h1::before, article h1::after { content: none; }
     article h1 span { display: block; font-size: max(.59em, 14px); color: #07685e; margin-top: .6rem; }
     article h2 { font-size: 1.25rem; margin: 2.5rem 0 .75rem; line-height: 1.6; }
     article a { color: #07685e; text-underline-offset: .2em; }
     blockquote { margin: 1rem 0; background: linear-gradient(110deg, #fff1cd, #e1f8f1); border-left: 4px solid #f5af29; border-radius: 0 14px 14px 0; padding: 1rem 1.25rem; }
-    .author-signature { margin: 2rem 0 0; color: #6b163a; }
-    .author-signature img { display: block; width: min(100%, 18rem); height: auto; border-radius: 12px; }
-    .author-signature figcaption { margin-top: .4rem; font-size: .875rem; line-height: 1.5; }
     article footer { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .75rem 2rem; font-weight: bold; }
   </style>
 </head>
@@ -35,6 +34,7 @@
         <header>
           <p>Kobara Apps ブログ　／　楽団運営</p>
           <h1>「今度の練習、何処だっけ？」<span>Ensemble Portalで練習の連絡をまとめる</span></h1>
+          <p class="article-author">著者：K. Miyabara</p>
           <img src="assets/ensemble-cellist.webp?v=white" width="1774" style="max-width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain;" alt="白いチェロケースを背負い、スマホを手に第1練習室と第3練習室の前で首をかしげるチェリスト">
         </header>
         <p>日曜の朝、楽器を背負って市民会館に着いたところで、ふと足が止まります。いつもの第1練習室に向かいかけたけれど、今日は部屋が変わったような……。</p>
@@ -55,10 +55,6 @@
         <p>団体プランがStandard以上なら、練習の編集権限を持つ担当者は「未登録者へ通知」から、まだ返事のない人を選んでメールを送れます。口頭で返事をもらった人は、送信前にチェックを外しておけます。</p>
         <p>次の合奏で、まずは一つだけ団内で決めてみませんか。<strong>「家を出る前に、練習予定で部屋を確認しよう」</strong>。市民会館に着いたら、そのまま2階へ。音出しの時間を少し長く取れそうです。</p>
 
-        <figure class="author-signature">
-          <img src="assets/k-miyabara-signature.webp" width="720" height="360" loading="lazy" decoding="async" alt="">
-          <figcaption>K. Miyabara｜Kobara Apps 開発者</figcaption>
-        </figure>
         <footer>
           <a href="guide-portal.html#daily">練習予定と出欠の使い方を見る</a>
           <a href="https://music.kobaracreative.com/">Ensemble Portalを開く →</a>
@@ -67,6 +63,6 @@
     </main>
     <div id="site-footer"></div>
   </div>
-  <script src="assets/layout.js?v=back-73d4877"></script>
+  <script src="assets/layout.js?v=footer-author-1"></script>
 </body>
 </html>
