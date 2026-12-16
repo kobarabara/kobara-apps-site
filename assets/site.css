@@ -575,3 +575,28 @@ textarea {
     padding: 14px;
   }
 }
+/* Keep the credit centered and the signature at the end of the same row. */
+.footer-author-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: .45rem;
+}
+.footer-credit { grid-column: 2; font-size: clamp(.7rem, 3.5vw, .95rem); text-align: center; }
+.footer-signature {
+  grid-column: 3;
+  justify-self: end;
+  display: block;
+  width: min(100%, 8.5rem);
+  height: auto;
+  aspect-ratio: 3.35;
+  object-fit: cover;
+  object-position: center 36%;
+  filter: brightness(1.09);
+  mix-blend-mode: multiply;
+}
+@media (max-width: 42rem) {
+  .footer-author-row { grid-template-columns: minmax(0, 1fr) clamp(2.85rem, 16vw, 5.2rem); }
+  .footer-credit { grid-column: 1; }
+  .footer-signature { grid-column: 2; }
+}
