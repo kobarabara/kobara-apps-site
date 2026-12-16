@@ -10,6 +10,17 @@
     return `<a href="${href}"${isActive}>${label}</a>`;
   }
 
+  function inSitePage(value) {
+    if (!value) return null;
+    try {
+      const url = new URL(value);
+      const knownPage = /^\/(?:index|guide-portal|schedule|contact|privacy|terms|tokushoho)(?:\.html)?\/?$/.test(url.pathname);
+      return url.origin === location.origin && (url.pathname === "/" || knownPage) ? url : null;
+    } catch {
+      return null;
+    }
+  }
+
   if (headerTarget) {
     headerTarget.innerHTML = `
       <header class="site-header">
@@ -20,13 +31,34 @@
               <div class="brand-sub">日常でちょっと便利なWebアプリの入口サイト</div>
             </a>
             <nav class="site-nav">
-              ${navLink("index.html", "Home")}
+              ${currentPage && currentPage !== "index.html"
+                ? '<a href="/" data-site-back><span aria-hidden="true">←</span> 戻る</a>'
+                : navLink("index.html", "Home")}
               ${navLink("contact.html", "お問い合わせ")}
             </nav>
           </div>
         </div>
       </header>
     `;
+  }
+
+  const backLink = headerTarget?.querySelector("[data-site-back]");
+  if (backLink) {
+    const from = inSitePage(document.referrer);
+    if (from && from.pathname !== location.pathname) {
+      backLink.href = from.href;
+    }
+    backLink.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+          event.ctrlKey || event.shiftKey || event.altKey) return;
+      const nav = window.navigation;
+      const current = nav?.currentEntry;
+      const previous = current && nav.entries()[current.index - 1];
+      const destination = inSitePage(previous?.url);
+      if (!nav?.canGoBack || !destination || destination.href === location.href) return;
+      event.preventDefault();
+      nav.back().finished.catch(() => location.assign(backLink.href));
+    });
   }
 
   if (footerTarget) {
