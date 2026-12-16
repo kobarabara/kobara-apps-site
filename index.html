@@ -28,7 +28,7 @@
     <div id="site-header"></div>
 
     <main class="container">
-      <section aria-labelledby="apps-title">
+      <section class="app-selection" aria-labelledby="apps-title">
         <h1 id="apps-title">アプリを選ぶ</h1>
         <div class="catalog">
           <article class="product arrange">
@@ -62,20 +62,21 @@
             </div>
           </article>
         </div>
+        <aside id="site-side-ads" class="site-side-column" aria-label="広告"></aside>
       </section>
 
       <!-- ブログ追加時はここに独立した section を置き、blog/ の記事にリンクする。 -->
 
-      <aside class="promotions" aria-label="広告">
-        <div id="site-side-ads"></div>
-        <div id="site-footer-100"></div>
-        <div id="site-footer-50"></div>
+      <details class="kobara-home-install">
+        <summary>ホーム画面に追加</summary>
+        <p><a href="/">Kobara Appsの起動ページ</a>をブラウザで開いてから追加してください。</p>
+        <ul><li>iPhone：Safariの「共有」→「ホーム画面に追加」→「ウェブアプリとして開く」が表示されたらオン → 右上の「追加」。</li><li>Android：Chromeのメニューから「ホーム画面に追加」または「アプリをインストール」を選びます。</li></ul>
+      </details>
+
+      <aside class="site-footer-ads" aria-label="広告">
+        <div id="site-footer-100" class="site-footer-ads__large"></div>
+        <div id="site-footer-50" class="site-footer-ads__medium"></div>
       </aside>
-<details class="kobara-home-install">
-  <summary>ホーム画面に追加</summary>
-  <p><a href="/">Kobara Appsの起動ページ</a>をブラウザで開いてから追加してください。</p>
-  <ul><li>iPhone：Safariの「共有」→「ホーム画面に追加」→「ウェブアプリとして開く」が表示されたらオン → 右上の「追加」。</li><li>Android：Chromeのメニューから「ホーム画面に追加」または「アプリをインストール」を選びます。</li></ul>
-</details>
     </main>
 
     <div id="site-footer"></div>

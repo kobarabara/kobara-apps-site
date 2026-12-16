@@ -128,12 +128,32 @@ h1::after { transform: rotate(27deg); }
   border-left: 1px solid #cedad8;
   margin: 0 14px 0 -14px;
 }
-.promotions > div:not(:empty) { margin-top: 24px; }
-#site-side-ads:not(:empty) { width: 30%; }
+.site-side-column:empty,
+.site-footer-ads > div:empty,
+.site-footer-ads:not(:has(.site-ad-card)) { display: none; }
+.site-footer-ads { margin-top: 24px; }
+.site-ad-card { overflow-wrap: anywhere; }
+
+@media (min-width: 981px) {
+  main.container:has(#site-side-ads:not(:empty)) { --container: 1260px; }
+  .app-selection:has(.site-side-column:not(:empty)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 30%;
+    column-gap: 22px;
+  }
+  .app-selection h1 { grid-column: 1 / -1; }
+  .site-side-column:not(:empty) { display: grid; gap: 16px; }
+  .catalog { container-type: inline-size; }
+}
+@container (max-width: 870px) {
+  .heading h2 {
+    font-size: clamp(20px, 3cqw, 26px);
+  }
+  .details { padding: 20px 5%; font-size: clamp(13px, 2.05cqw, 16px); }
+}
 .site-footer { margin-top: 62px; border-top: 1px solid #e3e3de; text-align: center; }
 .footer-links { justify-content: center; }
 @media (max-width: 980px) {
-  #site-side-ads { display: none; }
   .details { padding: 20px 5%; font-size: 14px; }
 }
 @media (max-width: 740px) {
