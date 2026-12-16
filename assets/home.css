@@ -1,7 +1,13 @@
 /* トップページ専用 */
 body {
   --container: 980px;
-  background: #faf9f5;
+  background:
+    radial-gradient(ellipse at 6% 12%, #ffebd6, transparent 42%),
+    radial-gradient(ellipse at 96% 18%, #d9f7f2, transparent 45%),
+    #fffdf8;
+  background-repeat: no-repeat;
+  background-size: 100% 860px;
+  background-color: #fffdf8;
   color: #162e50;
   font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", sans-serif;
 }
@@ -39,14 +45,27 @@ h1 {
 h1::before, h1::after {
   content: "";
   display: inline-block;
-  height: .65em;
-  width: 4px;
-  border-radius: 3px;
-  background: #f6ae47;
-  margin: 0 .65em;
-  transform: rotate(-27deg);
+  width: 1.15em;
+  height: 1.15em;
+  margin: 0 .45em;
+  vertical-align: -.17em;
+  background: url("sparkle.svg") center / contain no-repeat;
 }
-h1::after { transform: rotate(27deg); }
+h1::before { transform: scaleX(-1); }
+.brand::after, .blog h2::before, article h2::before, article header p::before, article header p::after {
+  content: "";
+  display: inline-block;
+  width: 1.35em;
+  height: 1.35em;
+  vertical-align: -.28em;
+  background: url("sparkle.svg") center / contain no-repeat;
+  margin-right: .45em;
+}
+.brand::after { width: .95em; margin: 0; }
+article header p::after { margin: 0 0 0 .45em; transform: scaleX(-1); }
+@media (max-width: 380px) {
+  .brand::after { display: none; }
+}
 .catalog {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
@@ -174,3 +193,25 @@ h1::after { transform: rotate(27deg); }
   .site-footer { margin-top: 30px; padding: 22px 0; font-size: 12px; }
   .footer-links { gap: 8px 16px; }
 }
+
+.blog { max-width: 42rem; margin: 2rem auto 1.5rem; }
+.blog h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+.blog a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 16px;
+  background: white;
+  color: #07685e;
+  font-weight: bold;
+  text-decoration: none;
+}
+.blog img { width: 36%; height: auto; border-radius: 10px; }
+.blog a { box-shadow: 0 5px 24px #9b72341a; border: 1px solid #f7dfad; }
+@media (max-width: 600px) {
+  .blog { max-width: 480px; }
+  .blog a { flex-direction: column; align-items: start; }
+  .blog img { width: 100%; }
+}
+.blog a:hover { text-decoration: underline; text-underline-offset: 4px; }
