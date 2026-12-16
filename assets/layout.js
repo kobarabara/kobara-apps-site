@@ -131,5 +131,44 @@
     }
   }
 
+  // The browser ID stays on this site and is never put in outbound links.
+  function countVisit() {
+    if (!currentPage || navigator.globalPrivacyControl || navigator.doNotTrack === "1"
+        || /bot|crawler|spider/i.test(navigator.userAgent)) return;
+
+    const key = "kobara.site.visit";
+    function send(event) {
+      try {
+        let saved;
+        try { saved = JSON.parse(localStorage.getItem(key)); } catch { /* recreate */ }
+        const now = Date.now();
+        const lifetime = 30 * 86400000;
+        if (!saved || !(saved.expires > now && saved.expires <= now + lifetime)
+            || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(saved.id)) {
+          saved = { id: crypto.randomUUID(), expires: now + lifetime };
+          localStorage.setItem(key, JSON.stringify(saved));
+        }
+        fetch(new URL("/public/site-visits/", ADS_API_URL), {
+          method: "POST", keepalive: true, credentials: "omit", referrerPolicy: "no-referrer",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ visitor: saved.id, page: currentPage, event })
+        }).catch(() => {});
+      } catch { /* Storage or reporting unavailable; navigation still works. */ }
+    }
+
+    send("view");
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest?.("a[href]");
+      if (link?.origin === "https://music.kobaracreative.com") send("portal");
+      if (link?.origin === "https://schedule-engine-kobarabara-412f5655eb4f.herokuapp.com") send("scheduler");
+    }, true);
+  }
+
+  if (document.prerendering) {
+    document.addEventListener("prerenderingchange", countVisit, { once: true });
+  } else {
+    countVisit();
+  }
+
   loadSiteAds();
 })();
