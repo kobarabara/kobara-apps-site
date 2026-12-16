@@ -15,7 +15,8 @@
     try {
       const url = new URL(value);
       const knownPage = /^\/(?:index|guide-portal|schedule|contact|privacy|terms|tokushoho)(?:\.html)?\/?$/.test(url.pathname);
-      return url.origin === location.origin && (url.pathname === "/" || knownPage) ? url : null;
+      const knownArticle = /^\/blog\/ensemble-portal(?:\.html)?\/?$/.test(url.pathname);
+      return url.origin === location.origin && (url.pathname === "/" || knownPage || knownArticle) ? url : null;
     } catch {
       return null;
     }

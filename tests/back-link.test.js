@@ -52,3 +52,21 @@ test("go back to a known site page or use its link on older browsers", () => {
   assert.equal(olderBrowser.href, from);
   assert.deepEqual(olderBrowser.click(), {backs: 0, prevented: false});
 });
+
+test("the new nested article has a root fallback when opened from a shortcut", () => {
+  const article = load({path: "/blog/ensemble-portal.html"});
+  assert.match(article.html, /href="\/" data-site-back/);
+  assert.equal(article.href, "/");
+  assert.deepEqual(article.click(), {backs: 0, prevented: false});
+});
+
+test("return to the new article from the guide on modern and older browsers", () => {
+  const from = "https://apps.kobaracreative.com/blog/ensemble-portal.html";
+  const current = "/guide-portal.html#daily";
+  const modern = load({path: current, from, previous: from});
+  assert.equal(modern.href, from);
+  assert.deepEqual(modern.click(), {backs: 1, prevented: true});
+  const older = load({path: current, from});
+  assert.equal(older.href, from);
+  assert.deepEqual(older.click(), {backs: 0, prevented: false});
+});
