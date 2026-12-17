@@ -1,0 +1,14 @@
+article { max-width: 42rem; margin: 2rem auto; line-height: 1.95; }
+article header { text-align: center; margin-bottom: 1.75rem; }
+article header img { width: 100%; height: auto; margin-top: 1.6rem; border-radius: 20px; box-shadow: 0 8px 30px #dc9a4c33; }
+article header p { font-size: clamp(13px, 4vw, 16px); color: #087769; font-weight: bold; margin: 0 0 1rem; }
+article h1 { text-align: center; margin: 0; font-size: clamp(1.12rem, 6vw, 2.2rem); letter-spacing: 0; text-wrap: balance; }
+article h1::before, article h1::after { content: none; }
+article h1 span { display: block; font-size: max(.59em, 14px); color: #07685e; margin-top: .6rem; }
+article h2 { font-size: 1.25rem; margin: 2.5rem 0 .75rem; line-height: 1.6; }
+article a { color: #07685e; text-underline-offset: .2em; }
+blockquote { margin: 1rem 0; background: linear-gradient(110deg, #fff1cd, #e1f8f1); border-left: 4px solid #f5af29; border-radius: 0 14px 14px 0; padding: 1rem 1.25rem; }
+article footer { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .75rem 2rem; font-weight: bold; }
+article header p a { color: inherit; }
+article.arrange-story :is(header p:first-child, h1 span, a) { color: #255bc1; }
+article footer a:last-child { flex-basis: 100%; }

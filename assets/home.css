@@ -196,7 +196,7 @@ article header p::after { margin: 0 0 0 .45em; transform: scaleX(-1); }
 
 .blog { max-width: 42rem; margin: 2rem auto 1.5rem; }
 .blog h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
-.blog a {
+.blog > a {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -208,10 +208,15 @@ article header p::after { margin: 0 0 0 .45em; transform: scaleX(-1); }
   text-decoration: none;
 }
 .blog img { width: 36%; height: auto; border-radius: 10px; }
-.blog a { box-shadow: 0 5px 24px #9b72341a; border: 1px solid #f7dfad; }
+.blog > a { box-shadow: 0 5px 24px #9b72341a; border: 1px solid #f7dfad; }
 @media (max-width: 600px) {
   .blog { max-width: 480px; }
-  .blog a { flex-direction: column; align-items: start; }
+  .blog > a { flex-direction: column; align-items: start; }
   .blog img { width: 100%; }
 }
-.blog a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.blog > a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.blog-heading { display: flex; align-items: baseline; justify-content: space-between; }
+.blog-heading a { color: #255bc1; font-size: .9rem; padding: .6rem 0; text-underline-offset: 4px; }
+.blog > a + a { margin-top: 1.25rem; }
+.blog > .arrange-link { color: #255bc1; }
+.blog small { display: block; margin-bottom: .4rem; color: #52657f; }
