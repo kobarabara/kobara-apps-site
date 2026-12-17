@@ -47,7 +47,7 @@
 
             <div id="form-status" class="form-status"></div>
 
-            <form id="contact-form" class="contact-form">
+            <form data-contact-pulse="1" id="contact-form" class="contact-form">
               <div class="form-group">
                 <label for="inquiry-type">お問い合わせ種別</label>
                 <select id="inquiry-type" name="inquiry_type" required>
@@ -86,10 +86,28 @@
   </div>
 
   <script src="assets/layout-footer-center.js?v=measurement1"></script>
+  <script src="assets/form-guide.js" defer></script>
   <script>
     const form = document.getElementById("contact-form");
     const submitButton = document.getElementById("submit-button");
     const statusBox = document.getElementById("form-status");
+
+    let attempt;
+    function measure(done) {
+      try {
+        if (!attempt || navigator.globalPrivacyControl || navigator.doNotTrack === "1" ||
+            localStorage.getItem("kobara.site.exclude") === "1") return;
+        fetch("https://platform-control-kobara-fe1c9e302fdc.herokuapp.com/public/contact-issue/", {
+          method: "POST", mode: "no-cors", credentials: "omit", keepalive: true, referrerPolicy: "origin",
+          body: JSON.stringify({...attempt, done})
+        }).catch(() => {});
+      } catch { /* Statistics must not block contact submissions. */ }
+    }
+    form.addEventListener("contact-blocked", e => {
+      if (attempt || !window.crypto?.randomUUID) return;
+      attempt = {ticket: crypto.randomUUID(), reason: e.detail};
+      measure(false);
+    });
 
     function showStatus(message, type) {
       statusBox.textContent = message;
@@ -126,6 +144,8 @@
         const result = await res.json();
 
         if (result.ok) {
+          measure(true);
+          attempt = null;
           form.reset();
           showStatus("お問い合わせを受け付けました。内容を確認のうえ、必要に応じてご返信いたします。", "is-success");
         } else {
