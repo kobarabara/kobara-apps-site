@@ -78,3 +78,63 @@ for (const asset of ["layout.js", "layout-footer-center.js"]) {
     assert.deepEqual(visit([life], { doNotTrack: "1" }), []);
   });
 }
+
+test("exclude this browser across tabs, keep previews out of visits, and resume", () => {
+  const storage = new Map(), events = [];
+  let click;
+  function run(hostname = "apps.kobaracreative.com") {
+    vm.runInNewContext(script, {
+      location: {hostname}, navigator: {}, crypto: require("node:crypto"), URL,
+      localStorage: {getItem: k => storage.get(k), setItem: (k,v) => storage.set(k,v)},
+      document: {body:{dataset:{page:"index.html"}}, getElementById:()=>null,
+        addEventListener: (name, handler) => { if(name==="click") click=handler; }},
+      fetch: async (url, options) => {
+        if (url.pathname === "/public/site-visits/") events.push(JSON.parse(options.body).event);
+        return { ok:true, json:async()=>({}) };
+      }
+    });
+  }
+  run("localhost");
+  run("preview.pages.dev");
+  assert.equal(storage.size, 0);
+  run();
+  storage.set("kobara.site.exclude", "1");
+  click({target:{closest:()=>new URL("https://music.kobaracreative.com/")}});
+  run();
+  assert.deepEqual(events, ["view"]);
+  storage.delete("kobara.site.exclude");
+  run();
+  assert.deepEqual(events, ["view", "view"]);
+});
+
+test("only visible time and real scroll count, once each", () => {
+  let visible, scroll, timer;
+  const events = [];
+  const document = {body:{dataset:{page:"index.html"}}, getElementById:()=>null,
+    documentElement:{scrollHeight:1000}, hidden:true,
+    addEventListener(name, cb) { if (name==="visibilitychange") visible=cb; },
+    removeEventListener() {}};
+  const window = {innerHeight:500, scrollY:0,
+    addEventListener(name, cb) {if(name==="scroll") scroll=cb;},
+    removeEventListener() {scroll=null;}};
+  const storage = new Map();
+  vm.runInNewContext(script, {
+    window,document,navigator:{},URL,crypto:require("node:crypto"),
+    setTimeout(cb,ms){assert.equal(ms,30000);timer=cb;return 1;},
+    clearTimeout(){timer=null;},
+    localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
+    fetch:async (url,opts)=>{
+      if(url.pathname==="/public/site-visits/") events.push([JSON.parse(opts.body).event,url.searchParams.get("id_state")]);
+      return {ok:true,json:async()=>({})};
+    }
+  });
+  assert.equal(timer,null);
+  document.hidden=false;visible();
+  window.scrollY=249;scroll();
+  window.scrollY=250;scroll();
+  assert.equal(scroll,null);
+  document.hidden=true;visible();
+  assert.equal(timer,null);
+  document.hidden=false;visible();timer();
+  assert.deepEqual(events,[["view","new"],["scrolled",null],["stayed",null]]);
+});

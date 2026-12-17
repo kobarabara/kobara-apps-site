@@ -220,3 +220,14 @@ article header p::after { margin: 0 0 0 .45em; transform: scaleX(-1); }
 .blog > a + a { margin-top: 1.25rem; }
 .blog > .arrange-link { color: #255bc1; }
 .blog small { display: block; margin-bottom: .4rem; color: #52657f; }
+
+#measurement-settings{box-sizing:border-box;width:min(92vw,540px);max-height:88dvh;padding:22px;border:none;border-radius:18px;color:#183631;background:white;line-height:1.6}
+#measurement-settings::backdrop{background:#102e3c88}
+#measurement-settings h2{font-size:21px;margin:0}
+#measurement-settings h3{font-size:18px;margin:20px 0 4px}
+#measurement-settings p{font-size:14px;margin:10px 0}
+#measurement-settings button{min-height:48px;font:inherit;font-weight:bold;border:1px solid #186056;background:#fff;color:#186056;border-radius:12px;width:100%;cursor:pointer}
+#measurement-settings #measurement-toggle{background:#135948;color:white}
+#measurement-settings #measurement-status{font-weight:bold;font-size:16px}
+#measurement-settings button:disabled{opacity:.6}
+#measurement-settings li{margin:5px 0}

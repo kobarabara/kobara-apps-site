@@ -16,7 +16,7 @@
   <meta property="og:url" content="https://apps.kobaracreative.com/">
 
   <link rel="stylesheet" href="assets/site-footer-center.css">
-  <link rel="stylesheet" href="assets/home.css?v=blog-3">
+  <link rel="stylesheet" href="assets/home.css?v=measurement1">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/home-screen/icon-180.png">
   <link rel="manifest" href="/assets/home-screen/app.webmanifest">
   <meta name="apple-mobile-web-app-title" content="Kobara Apps">
@@ -95,6 +95,17 @@
     <div id="site-footer"></div>
   </div>
 
-  <script src="assets/layout-footer-center.js"></script>
+  <dialog id="measurement-settings" aria-labelledby="measurement-heading">
+    <h2 id="measurement-heading">紹介HPの計測設定</h2>
+    <p id="measurement-status" role="status"></p>
+    <button id="measurement-toggle" type="button"></button>
+    <p>このブラウザの今後の訪問・リンク利用を除外します。別の端末やブラウザでは個別に設定してください。サイトデータを消去すると解除されます。</p>
+    <h3>トップページの計測テスト</h3>
+    <p>起動リンクを確認し、管理画面にテスト信号を送ります。訪問数やクリック数には入りません。アプリの起動や登録は行いません。</p>
+    <button type="button" id="measurement-test">リンクと受信を確認</button>
+    <ul id="measurement-result" aria-live="polite"></ul>
+    <form method="dialog"><button type="submit">閉じる</button></form>
+  </dialog>
+  <script src="assets/layout-footer-center.js?v=measurement1"></script>
 </body>
 </html>

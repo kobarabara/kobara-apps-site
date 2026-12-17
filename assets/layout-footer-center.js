@@ -200,9 +200,106 @@
     }
   }
 
+  const exclusionKey = "kobara.site.exclude";
+  const settingsMode = typeof location !== "undefined" && location.hash === "#measurement";
+  function excluded() {
+    try { return localStorage.getItem(exclusionKey) === "1"; }
+    catch { return false; }
+  }
+  function destination(link) {
+    if (!link || link.closest?.("[hidden]")) return null;
+    if (link.origin === "https://kobara-life-c296cae35f1f.herokuapp.com"
+        && !/^\/guide(?:\/|$)/.test(link.pathname)) return "life";
+    if (link.origin === "https://music.kobaracreative.com") return "portal";
+    if (link.origin === "https://schedule-engine-kobarabara-412f5655eb4f.herokuapp.com"
+        && !/^\/guide(?:\/|$)/.test(link.pathname)) return "scheduler";
+    return null;
+  }
+  function transmit(endpoint, visitor, event, signal) {
+    return fetch(endpoint, {
+      method: "POST", keepalive: true, credentials: "omit", referrerPolicy: "no-referrer", signal,
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ visitor, page: currentPage, event })
+    });
+  }
+
+  function showSettings() {
+    const dialog = document.getElementById("measurement-settings");
+    if (!dialog) return;
+    const toggle = document.getElementById("measurement-toggle");
+    const status = document.getElementById("measurement-status");
+    const test = document.getElementById("measurement-test");
+    const results = document.getElementById("measurement-result");
+    function refresh() {
+      const off = excluded();
+      status.textContent = off ? "このブラウザは除外中です" : "このブラウザは除外未設定です";
+      toggle.textContent = off ? "除外を解除する" : "このブラウザを集計から除外";
+    }
+    toggle.onclick = () => {
+      try {
+        const off = excluded();
+        if (off) localStorage.removeItem(exclusionKey);
+        else localStorage.setItem(exclusionKey, "1");
+        if (excluded() === off) throw new Error();
+        refresh();
+      } catch {
+        status.textContent = "保存できません。ブラウザのサイトデータ設定を確認してください。";
+      }
+    };
+    test.onclick = async () => {
+      test.disabled = true;
+      results.replaceChildren();
+      const links = new Set(Array.from(document.links, destination));
+      const checks = [[links.has("life") ? "view_life" : "view", "ページ閲覧"],
+        ["life", "Kobara Life"], ["portal", "Ensemble Portal"], ["scheduler", "Kobara Arrange"]];
+      await Promise.all(checks.map(async ([event, label]) => {
+        const item = document.createElement("li");
+        results.append(item);
+        if (!event.startsWith("view") && !links.has(event)) {
+          item.textContent = label + "　リンクなし";
+          return;
+        }
+        item.textContent = label + "　確認中";
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 8000);
+        try {
+          const result = await transmit(new URL("/public/site-visits/", ADS_API_URL),
+            "diagnostic", event, controller.signal);
+          if (!result.ok || await result.text() !== event) throw new Error();
+          item.textContent = label + "　受信成功";
+        } catch {
+          item.textContent = label + "　受信を確認できず";
+        } finally { clearTimeout(timer); }
+      }));
+      test.disabled = false;
+    };
+    refresh();
+    dialog.showModal();
+  }
+
+  function trackReading(send) {
+    let timer;
+    function visible() {
+      clearTimeout(timer);
+      if (!document.hidden) timer = setTimeout(() => {
+        if (!document.hidden) send("stayed");
+        document.removeEventListener("visibilitychange", visible);
+      }, 30000);
+    }
+    function scroll() {
+      if (document.hidden || window.scrollY <= 0 ||
+          window.scrollY + window.innerHeight < document.documentElement.scrollHeight * 0.75) return;
+      window.removeEventListener("scroll", scroll);
+      send("scrolled");
+    }
+    document.addEventListener("visibilitychange", visible);
+    window.addEventListener("scroll", scroll, {passive:true});
+    visible();
+  }
+
   // The browser ID stays on this site and is never put in outbound links.
   function countVisit() {
-    if (!currentPage || navigator.globalPrivacyControl || navigator.doNotTrack === "1"
+    if (!currentPage || excluded() || navigator.globalPrivacyControl || navigator.doNotTrack === "1"
         || /bot|crawler|spider/i.test(navigator.userAgent)) return;
 
     const key = "kobara.site.visit";
@@ -232,12 +329,14 @@
 
     function send(event) {
       try {
-        let saved;
+        if (excluded()) return;
+        let saved, fresh = false;
         try { saved = JSON.parse(localStorage.getItem(key)); } catch { /* recreate */ }
         const now = Date.now();
         const lifetime = 30 * 86400000;
         if (!saved || !(saved.expires > now && saved.expires <= now + lifetime)
             || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(saved.id)) {
+          fresh = true;
           saved = { id: crypto.randomUUID(), expires: now + lifetime };
           localStorage.setItem(key, JSON.stringify(saved));
         }
@@ -247,31 +346,31 @@
           endpoint.searchParams.set("source", sourceGroup());
           endpoint.searchParams.set("device", deviceGroup());
         }
-        fetch(endpoint, {
-          method: "POST", keepalive: true, credentials: "omit", referrerPolicy: "no-referrer",
-          headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify({ visitor: saved.id, page: currentPage, event })
-        }).catch(() => {});
+        if (event.startsWith("view") && typeof window !== "undefined" && window.addEventListener) {
+          endpoint.searchParams.set("id_state", fresh ? "new" : "known");
+        }
+        transmit(endpoint, saved.id, event).catch(() => {});
       } catch { /* Storage or reporting unavailable; navigation still works. */ }
     }
 
-    // Before Life is listed there is no denominator for its click-through rate.
-    const isLife = link => link?.origin === "https://kobara-life-c296cae35f1f.herokuapp.com"
-      && !/^\/guide(?:\/|$)/.test(link.pathname) && !link.closest?.("[hidden]");
-    send(Array.from(document.links || []).some(isLife) ? "view_life" : "view");
-    document.addEventListener("click", (e) => {
-      const link = e.target.closest?.("a[href]");
-      if (isLife(link)) send("life");
-      if (link?.origin === "https://music.kobaracreative.com") send("portal");
-      if (link?.origin === "https://schedule-engine-kobarabara-412f5655eb4f.herokuapp.com" && link.pathname !== "/guide/") send("scheduler");
+    send(Array.from(document.links || []).some(link => destination(link) === "life") ? "view_life" : "view");
+    if (typeof window !== "undefined" && window.addEventListener) trackReading(send);
+    document.addEventListener("click", e => {
+      const event = destination(e.target.closest?.("a[href]"));
+      if (event) send(event);
     }, true);
   }
 
+  if (settingsMode) {
+    showSettings();
+    return;
+  }
+  if (typeof location !== "undefined" && location.hostname !== "apps.kobaracreative.com") return;
   if (document.prerendering) {
     document.addEventListener("prerenderingchange", countVisit, { once: true });
   } else {
     countVisit();
   }
 
-  loadSiteAds();
+  if (!excluded()) loadSiteAds();
 })();
