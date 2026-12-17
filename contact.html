@@ -14,6 +14,7 @@
   <meta property="og:url" content="https://apps.kobaracreative.com/contact.html">
 
   <link rel="stylesheet" href="assets/site-footer-center.css">
+  <link rel="stylesheet" href="assets/form-guide.css?v=2">
 </head>
 
 <body data-page="contact.html">
@@ -45,9 +46,9 @@
               <a href="mailto:contact@kobaracreative.com">contact@kobaracreative.com</a>
             </p>
 
-            <div id="form-status" class="form-status"></div>
+            <div id="form-status" class="form-status" role="status"></div>
 
-            <form data-contact-pulse="1" id="contact-form" class="contact-form">
+            <form data-contact-pulse="1" data-input-flow="contact" id="contact-form" class="contact-form">
               <div class="form-group">
                 <label for="inquiry-type">お問い合わせ種別</label>
                 <select id="inquiry-type" name="inquiry_type" required>
@@ -86,26 +87,36 @@
   </div>
 
   <script src="assets/layout-footer-center.js?v=measurement1"></script>
-  <script src="assets/form-guide.js" defer></script>
+  <script src="assets/form-guide.js?v=2" defer></script>
   <script>
     const form = document.getElementById("contact-form");
     const submitButton = document.getElementById("submit-button");
     const statusBox = document.getElementById("form-status");
 
     let attempt;
+    let notices = Promise.resolve();
+    function excluded() {
+      if (location.origin !== "https://apps.kobaracreative.com" ||
+          navigator.globalPrivacyControl || navigator.doNotTrack === "1") return true;
+      try { return localStorage.getItem("kobara.site.exclude") === "1"; }
+      catch { return true; }
+    }
     function measure(done) {
-      try {
-        if (!attempt || navigator.globalPrivacyControl || navigator.doNotTrack === "1" ||
-            localStorage.getItem("kobara.site.exclude") === "1") return;
-        fetch("https://platform-control-kobara-fe1c9e302fdc.herokuapp.com/public/contact-issue/", {
-          method: "POST", mode: "no-cors", credentials: "omit", keepalive: true, referrerPolicy: "origin",
-          body: JSON.stringify({...attempt, done})
-        }).catch(() => {});
-      } catch { /* Statistics must not block contact submissions. */ }
+      if (!attempt || excluded()) return;
+      // The worker request and the status message never wait for these counts.
+      const body = JSON.stringify({ticket: attempt.ticket, reason: attempt.reason, done});
+      notices = notices.then(() => {
+        if (excluded()) return;
+        return fetch("https://platform-control-kobara-fe1c9e302fdc.herokuapp.com/public/contact-issue/", {
+          method: "POST", mode: "cors", credentials: "omit", keepalive: true, referrerPolicy: "no-referrer",
+          headers: {"Content-Type": "text/plain"}, body
+        });
+      }).catch(() => {});
     }
     form.addEventListener("contact-blocked", e => {
-      if (attempt || !window.crypto?.randomUUID) return;
-      attempt = {ticket: crypto.randomUUID(), reason: e.detail};
+      if (excluded() || !window.crypto?.randomUUID || !["required", "email", "other"].includes(e.detail)) return;
+      if (attempt && Date.now() - attempt.opened < 24 * 60 * 60 * 1000) return;
+      attempt = {ticket: crypto.randomUUID(), reason: e.detail, opened: Date.now()};
       measure(false);
     });
 
@@ -143,7 +154,7 @@
 
         const result = await res.json();
 
-        if (result.ok) {
+        if (res.ok && result.ok === true) {
           measure(true);
           attempt = null;
           form.reset();

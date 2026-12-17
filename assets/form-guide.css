@@ -1,0 +1,23 @@
+.input-help-message {
+    display: block;
+    grid-column: 1 / -1;
+    min-width: 0;
+    max-width: 100%;
+    margin: .25rem 0 0;
+    color: #a12e20;
+    font-size: .84rem;
+    font-weight: 600;
+    line-height: 1.45;
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+form [data-input-problem] {
+    border-color: #bf4228;
+    outline: 2px solid #bf4228;
+    outline-offset: 1px;
+    scroll-margin-block: 7rem;
+}
+@media (forced-colors: active) {
+    form [data-input-problem] { outline-color: Highlight; }
+}
