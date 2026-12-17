@@ -17,7 +17,8 @@ test("one random ID per 30 days, no query or referrer, privacy signals honored",
         if (url.pathname === "/public/site-visits/") {
           assert.equal(opts.credentials, "omit");
           assert.equal(opts.referrerPolicy, "no-referrer");
-          events.push(JSON.parse(opts.body));
+          assert.deepEqual(Object.keys(JSON.parse(opts.body)), ["visitor", "page", "event"]);
+          events.push({...JSON.parse(opts.body), ...Object.fromEntries(url.searchParams)});
         }
         return {ok: true, json: async () => ({})};
       }
@@ -58,7 +59,9 @@ for (const asset of ["layout.js", "layout-footer-center.js"]) {
           addEventListener: (_, fn) => { click = fn; } },
         localStorage: { getItem: () => null, setItem() {} },
         fetch: async (url, opts) => {
-          if (url.pathname === "/public/site-visits/") events.push(JSON.parse(opts.body));
+          if (url.pathname !== "/public/site-visits/") return {ok: true, json: async () => ({})};
+          assert.deepEqual(Object.keys(JSON.parse(opts.body)), ["visitor", "page", "event"]);
+          events.push({...JSON.parse(opts.body), ...Object.fromEntries(url.searchParams)});
           return { ok: true, json: async () => ({}) };
         }
       });

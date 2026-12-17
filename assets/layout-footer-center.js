@@ -241,11 +241,16 @@
           saved = { id: crypto.randomUUID(), expires: now + lifetime };
           localStorage.setItem(key, JSON.stringify(saved));
         }
-        fetch(new URL("/public/site-visits/", ADS_API_URL), {
+        // Keep the event body compatible with the previous collector during rollout.
+        const endpoint = new URL("/public/site-visits/", ADS_API_URL);
+        if (event.startsWith("view")) {
+          endpoint.searchParams.set("source", sourceGroup());
+          endpoint.searchParams.set("device", deviceGroup());
+        }
+        fetch(endpoint, {
           method: "POST", keepalive: true, credentials: "omit", referrerPolicy: "no-referrer",
           headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify({ visitor: saved.id, page: currentPage, event,
-            ...(event.startsWith("view") ? { source: sourceGroup(), device: deviceGroup() } : {}) })
+          body: JSON.stringify({ visitor: saved.id, page: currentPage, event })
         }).catch(() => {});
       } catch { /* Storage or reporting unavailable; navigation still works. */ }
     }
