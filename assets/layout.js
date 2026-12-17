@@ -225,9 +225,13 @@
       } catch { /* Storage or reporting unavailable; navigation still works. */ }
     }
 
-    send("view");
+    // Before Life is listed there is no denominator for its click-through rate.
+    const isLife = link => link?.origin === "https://kobara-life-c296cae35f1f.herokuapp.com"
+      && !/^\/guide(?:\/|$)/.test(link.pathname) && !link.closest?.("[hidden]");
+    send(Array.from(document.links || []).some(isLife) ? "view_life" : "view");
     document.addEventListener("click", (e) => {
       const link = e.target.closest?.("a[href]");
+      if (isLife(link)) send("life");
       if (link?.origin === "https://music.kobaracreative.com") send("portal");
       if (link?.origin === "https://schedule-engine-kobarabara-412f5655eb4f.herokuapp.com" && link.pathname !== "/guide/") send("scheduler");
     }, true);

@@ -38,3 +38,36 @@ test("one random ID per 30 days, no query or referrer, privacy signals honored",
   assert.equal(events[0].visitor, events[3].visitor);
   assert.notEqual(events[0].visitor, events[4].visitor);
 });
+
+for (const asset of ["layout.js", "layout-footer-center.js"]) {
+  test(asset + " counts Life links only on listed pages without leaking query strings", () => {
+    const origin = "https://kobara-life-c296cae35f1f.herokuapp.com";
+    const life = new URL(origin + "/?private=1");
+    const other = [new URL(origin + ".example.org/"), new URL(origin + "/guide/"),
+      new URL(origin + "/guide/help/"), { origin, pathname: "/", closest: () => ({}) }];
+    function visit(links, navigator = {}) {
+      const events = [];
+      let click;
+      vm.runInNewContext(fs.readFileSync("assets/" + asset, "utf8"), {
+        navigator, crypto: require("node:crypto"), URL,
+        document: { links, body: { dataset: { page: "index.html" } }, getElementById: () => null,
+          addEventListener: (_, fn) => { click = fn; } },
+        localStorage: { getItem: () => null, setItem() {} },
+        fetch: async (url, opts) => {
+          if (url.pathname === "/public/site-visits/") events.push(JSON.parse(opts.body));
+          return { ok: true, json: async () => ({}) };
+        }
+      });
+      for (const link of links) click?.({target: { closest: () => link }});
+      for (const data of events) {
+        assert.deepEqual(Object.keys(data), ["visitor", "page", "event"]);
+        assert.equal(data.page, "index.html");
+      }
+      return events.map(e => e.event);
+    }
+    assert.deepEqual(visit(other), ["view"]);
+    assert.deepEqual(visit([...other, life]), ["view_life", "life"]);
+    assert.deepEqual(visit([life], { globalPrivacyControl: true }), []);
+    assert.deepEqual(visit([life], { doNotTrack: "1" }), []);
+  });
+}
