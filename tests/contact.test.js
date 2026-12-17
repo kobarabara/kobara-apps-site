@@ -93,3 +93,18 @@ test("measurement failure does not cause duplicate sends or a false error", asyn
   assert.equal(p.fields["submit-button"].disabled, false);
   assert.ok(p.fields["form-status"].className.includes("is-success"));
 });
+
+test("overlapping submissions send once and a failed request can be retried", async () => {
+  const options = { fail: true };
+  const p = page(options);
+  await Promise.all([p.submit(), p.submit()]);
+  assert.equal(p.worker.length, 1);
+  assert.equal(p.fields["submit-button"].disabled, false);
+  assert.ok(!p.fields.reset);
+
+  options.fail = false;
+  await Promise.all([p.submit(), p.submit()]);
+  assert.equal(p.worker.length, 2);
+  assert.ok(p.fields.reset);
+  assert.equal(p.fields["submit-button"].disabled, false);
+});

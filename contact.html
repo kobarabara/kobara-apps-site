@@ -132,6 +132,7 @@
 
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
+      if (submitButton.disabled) return;
       clearStatus();
       submitButton.disabled = true;
       submitButton.textContent = "送信中...";
