@@ -7,10 +7,10 @@ const script = fs.readFileSync("assets/layout.js", "utf8");
 test("one random ID per 30 days, no query or referrer, privacy signals honored", () => {
   const events = [];
   let saved, click, time = 0;
-  function open(navigator = {}) {
+  function open(navigator = {}, referrer = "") {
     vm.runInNewContext(script, {
       navigator, crypto: require("node:crypto"), URL, Date: { now: () => time },
-      document: { body: { dataset: { page: "index.html" } }, getElementById: () => null,
+      document: { referrer, body: { dataset: { page: "index.html" } }, getElementById: () => null,
         addEventListener: (_, fn) => { click = fn; } },
       localStorage: { getItem: () => saved, setItem: (_, value) => { saved = value; } },
       fetch: async (url, opts) => {
@@ -23,7 +23,7 @@ test("one random ID per 30 days, no query or referrer, privacy signals honored",
       }
     });
   }
-  open();
+  open({userAgent: "iPad"}, "https://www.google.co.jp/search?q=private");
   time = 29 * 86400000;
   open();
   for (const origin of ["https://music.kobaracreative.com", "https://schedule-engine-kobarabara-412f5655eb4f.herokuapp.com", "https://example.com"])
@@ -34,7 +34,11 @@ test("one random ID per 30 days, no query or referrer, privacy signals honored",
   open({globalPrivacyControl: true});
   open({doNotTrack: "1"});
   assert.deepEqual(events.map(e => e.event), ["view", "view", "portal", "scheduler", "view"]);
-  assert.deepEqual(Object.keys(events[0]), ["visitor","page","event"]);
+  assert.deepEqual(Object.keys(events[0]), ["visitor","page","event","source","device"]);
+  assert.equal(events[0].source, "google");
+  assert.equal(events[0].device, "tablet");
+  assert.equal(events[1].source, "direct");
+  assert.equal(JSON.stringify(events).includes("private"), false);
   assert.equal(events[0].visitor, events[3].visitor);
   assert.notEqual(events[0].visitor, events[4].visitor);
 });
@@ -60,7 +64,7 @@ for (const asset of ["layout.js", "layout-footer-center.js"]) {
       });
       for (const link of links) click?.({target: { closest: () => link }});
       for (const data of events) {
-        assert.deepEqual(Object.keys(data), ["visitor", "page", "event"]);
+        assert.deepEqual(Object.keys(data), data.event.startsWith("view") ? ["visitor", "page", "event", "source", "device"] : ["visitor", "page", "event"]);
         assert.equal(data.page, "index.html");
       }
       return events.map(e => e.event);

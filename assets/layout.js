@@ -206,6 +206,30 @@
         || /bot|crawler|spider/i.test(navigator.userAgent)) return;
 
     const key = "kobara.site.visit";
+    function sourceGroup() {
+      if (!document.referrer) return "direct";
+      try {
+        const host = new URL(document.referrer).hostname;
+        if (host === "apps.kobaracreative.com") return "internal";
+        const groups = {
+          google: ["google.com", "google.co.jp"], yahoo: ["yahoo.co.jp", "yahoo.com"],
+          bing: ["bing.com"], x: ["t.co", "x.com", "twitter.com"],
+          instagram: ["instagram.com"], facebook: ["facebook.com", "fb.com"]
+        };
+        for (const [name, domains] of Object.entries(groups)) {
+          if (domains.some(domain => host === domain || host.endsWith("." + domain))) return name;
+        }
+        return "other";
+      } catch { return "direct"; }
+    }
+
+    function deviceGroup() {
+      const ua = navigator.userAgent || "";
+      if (/iPad|Tablet|Android(?!.*Mobile)/i.test(ua)
+          || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "tablet";
+      return /Mobile|iPhone|Android/i.test(ua) ? "phone" : "desktop";
+    }
+
     function send(event) {
       try {
         let saved;
@@ -220,7 +244,8 @@
         fetch(new URL("/public/site-visits/", ADS_API_URL), {
           method: "POST", keepalive: true, credentials: "omit", referrerPolicy: "no-referrer",
           headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify({ visitor: saved.id, page: currentPage, event })
+          body: JSON.stringify({ visitor: saved.id, page: currentPage, event,
+            ...(event.startsWith("view") ? { source: sourceGroup(), device: deviceGroup() } : {}) })
         }).catch(() => {});
       } catch { /* Storage or reporting unavailable; navigation still works. */ }
     }
