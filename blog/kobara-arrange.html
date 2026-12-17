@@ -36,7 +36,7 @@
   </script>
   <link rel="stylesheet" href="assets/site-footer-center.css">
   <link rel="stylesheet" href="assets/home.css?v=blog-2">
-  <link rel="stylesheet" href="assets/article.css">
+  <link rel="stylesheet" href="assets/article.css?v=reactions">
 </head>
 <body data-page="blog/kobara-arrange.html">
   <div class="site-shell">
@@ -88,6 +88,12 @@
         <p>「もう着いたよ。花屋さんの上だよね？」</p>
         <p>あのひとこと、書いておいてよかった。私もそろそろ、乾杯しに行ってきます！</p>
 
+        <div class="reactions" role="group" aria-label="記事へのリアクション" hidden>
+          <button type="button" value="good" aria-pressed="false">👍 Good <b></b></button>
+          <button type="button" value="bad" aria-pressed="false">👎 Bad</button>
+          <div role="status"></div>
+        </div>
+
         <footer>
           <a href="https://schedule-engine-kobarabara-412f5655eb4f.herokuapp.com/guide/">日程調整の使い方を見る</a>
           <a href="https://schedule-engine-kobarabara-412f5655eb4f.herokuapp.com/">Kobara Arrangeを開く →</a>
@@ -98,5 +104,6 @@
     <div id="site-footer"></div>
   </div>
   <script src="assets/layout-footer-center.js?v=blog-list"></script>
+  <script src="assets/reactions.js"></script>
 </body>
 </html>

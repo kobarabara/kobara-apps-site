@@ -36,7 +36,7 @@
   </script>
   <link rel="stylesheet" href="assets/site-footer-center.css">
   <link rel="stylesheet" href="assets/home.css?v=blog-2">
-  <link rel="stylesheet" href="assets/article.css">
+  <link rel="stylesheet" href="assets/article.css?v=reactions">
 </head>
 <body data-page="blog/ensemble-portal.html">
   <div class="site-shell">
@@ -66,6 +66,12 @@
         <p>団体プランがStandard以上なら、練習の編集権限を持つ担当者は「未登録者へ通知」から、まだ返事のない人を選んでメールを送れます。口頭で返事をもらった人は、送信前にチェックを外しておけます。</p>
         <p>次の合奏で、まずは一つだけ団内で決めてみませんか。<strong>「家を出る前に、練習予定で部屋を確認しよう」</strong>。市民会館に着いたら、そのまま2階へ。音出しの時間を少し長く取れそうです。</p>
 
+        <div class="reactions" role="group" aria-label="記事へのリアクション" hidden>
+          <button type="button" value="good" aria-pressed="false">👍 Good <b></b></button>
+          <button type="button" value="bad" aria-pressed="false">👎 Bad</button>
+          <div role="status"></div>
+        </div>
+
         <footer>
           <a href="guide-portal.html#daily">練習予定と出欠の使い方を見る</a>
           <a href="https://music.kobaracreative.com/">Ensemble Portalを開く →</a>
@@ -76,5 +82,6 @@
     <div id="site-footer"></div>
   </div>
   <script src="assets/layout-footer-center.js?v=blog-list"></script>
+  <script src="assets/reactions.js"></script>
 </body>
 </html>

@@ -12,3 +12,21 @@ article footer { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .75rem 2
 article header p a { color: inherit; }
 article.arrange-story :is(header p:first-child, h1 span, a) { color: #255bc1; }
 article footer a:last-child { flex-basis: 100%; }
+
+.reactions { text-align: center; margin: 1.8rem 0; }
+.reactions button {
+  margin: 4px;
+  padding: 10px 14px;
+  min-height: 46px;
+  border-radius: 28px;
+  font: bold 15px sans-serif;
+  cursor: pointer;
+  background: white;
+  color: #36516b;
+  border: 1px solid #c2d5e0;
+}
+.reactions button[value="good"] { color: #136859; border-color: #75c9b9; }
+.reactions button[aria-pressed="true"] { background: #395678; color: white; }
+.reactions button[value="good"][aria-pressed="true"] { background: #087769; }
+.reactions button:disabled { cursor: wait; }
+.reactions [role="status"] { font-size: .875rem; }
