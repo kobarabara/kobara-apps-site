@@ -93,33 +93,6 @@
     const submitButton = document.getElementById("submit-button");
     const statusBox = document.getElementById("form-status");
 
-    let attempt;
-    let notices = Promise.resolve();
-    function excluded() {
-      if (location.origin !== "https://apps.kobaracreative.com" ||
-          navigator.globalPrivacyControl || navigator.doNotTrack === "1") return true;
-      try { return localStorage.getItem("kobara.site.exclude") === "1"; }
-      catch { return true; }
-    }
-    function measure(done) {
-      if (!attempt || excluded()) return;
-      // The worker request and the status message never wait for these counts.
-      const body = JSON.stringify({ticket: attempt.ticket, reason: attempt.reason, done});
-      notices = notices.then(() => {
-        if (excluded()) return;
-        return fetch("https://platform-control-kobara-fe1c9e302fdc.herokuapp.com/public/contact-issue/", {
-          method: "POST", mode: "cors", credentials: "omit", keepalive: true, referrerPolicy: "no-referrer",
-          headers: {"Content-Type": "text/plain"}, body
-        });
-      }).catch(() => {});
-    }
-    form.addEventListener("contact-blocked", e => {
-      if (excluded() || !window.crypto?.randomUUID || !["required", "email", "other"].includes(e.detail)) return;
-      if (attempt && Date.now() - attempt.opened < 24 * 60 * 60 * 1000) return;
-      attempt = {ticket: crypto.randomUUID(), reason: e.detail, opened: Date.now()};
-      measure(false);
-    });
-
     function showStatus(message, type) {
       statusBox.textContent = message;
       statusBox.className = "form-status " + type;
@@ -156,8 +129,6 @@
         const result = await res.json();
 
         if (res.ok && result.ok === true) {
-          measure(true);
-          attempt = null;
           form.reset();
           showStatus("お問い合わせを受け付けました。内容を確認のうえ、必要に応じてご返信いたします。", "is-success");
         } else {

@@ -35,41 +35,30 @@ function page(options = {}) {
   });
   return {
     fields, events, worker,
-    blocked: reason => handlers["contact-blocked"]({ detail: reason }),
+    blocked: reason => handlers["contact-blocked"]?.({ detail: reason }),
     submit: async () => { await handlers.submit({ preventDefault() {} }); await flush(); }
   };
 }
 
-test("only the first reason is sent and only an accepted request recovers", async () => {
+test("no issue reports for blocked, failed, retried or successful submissions", async () => {
   const options = { fail: true };
   const p = page(options);
-  p.blocked("invalid");
-  p.blocked("email");
-  p.blocked("required");
+  for (const reason of ["email", "required", "other"]) p.blocked(reason);
   await p.submit();
-  assert.equal(p.events.length, 1);
+  assert.equal(p.events.length, 0);
   assert.ok(p.fields["form-status"].className.includes("is-error"));
   assert.ok(!p.fields.reset);
   options.fail = false;
   await p.submit();
-  assert.equal(p.events.length, 2);
-  const [blocked, done] = p.events.map(event => JSON.parse(event.body));
-  assert.deepEqual(Object.keys(blocked).sort(), ["done", "reason", "ticket"]);
-  assert.match(blocked.ticket, /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/);
-  assert.equal(blocked.reason, "email");
-  assert.equal(blocked.done, false);
-  assert.deepEqual(done, { ...blocked, done: true });
+  assert.equal(p.events.length, 0);
   assert.ok(p.fields.reset);
-  for (const request of p.events) {
-    assert.equal(request.credentials, "omit");
-    assert.equal(request.referrerPolicy, "no-referrer");
-    assert.equal(request.headers["Content-Type"], "text/plain");
-    for (const field of ["name", "email", "message"]) {
-      assert.ok(!request.body.includes(p.worker[0][field]));
-    }
+  assert.equal(p.worker.length, 2);
+  for (const body of p.worker) {
+    assert.deepEqual(body, {
+      inquiry_type: "general", name: "Fictional User", email: "example@example.invalid",
+      message: "Never send this message to analytics"
+    });
   }
-  await p.submit();
-  assert.equal(p.events.length, 2);
 });
 
 test("privacy signals and previews suppress measurement without blocking contact", async () => {
@@ -84,13 +73,14 @@ test("privacy signals and previews suppress measurement without blocking contact
   }
 });
 
-test("measurement failure does not cause duplicate sends or a false error", async () => {
+test("contact works without any measurement endpoint", async () => {
   const p = page({ offline: true });
   p.blocked("required");
   await p.submit();
   assert.equal(p.worker.length, 1);
   assert.ok(p.fields.reset);
   assert.equal(p.fields["submit-button"].disabled, false);
+  assert.equal(p.events.length, 0);
   assert.ok(p.fields["form-status"].className.includes("is-success"));
 });
 
