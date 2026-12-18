@@ -117,6 +117,8 @@
         message: document.getElementById("message").value.trim()
       };
 
+      const inputs = form.querySelectorAll("input:enabled, textarea:enabled, select:enabled");
+      for (const input of inputs) input.disabled = true;
       try {
         const res = await fetch("https://mute-bird-798d.komiyabara.workers.dev/", {
           method: "POST",
@@ -137,6 +139,7 @@
       } catch (err) {
         showStatus("通信エラーが発生しました。時間をおいて再度お試しください。", "is-error");
       } finally {
+        for (const input of inputs) input.disabled = false;
         submitButton.disabled = false;
         submitButton.textContent = "送信する";
       }

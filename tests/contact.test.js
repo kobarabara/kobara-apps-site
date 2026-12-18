@@ -13,7 +13,9 @@ const flush = () => new Promise(resolve => setImmediate(resolve));
 function page(options = {}) {
   const events = [], handlers = {}, worker = [];
   const fields = {
-    "contact-form": { addEventListener(name, fn) { handlers[name] = fn; }, reset() { fields.reset = true; } },
+    "contact-form": {
+      querySelectorAll() { return [fields["inquiry-type"], fields.name, fields.email, fields.message]; },
+      addEventListener(name, fn) { handlers[name] = fn; }, reset() { fields.reset = true; } },
     "submit-button": {}, "form-status": {}, "inquiry-type": { value: "general" },
     name: { value: "Fictional User" }, email: { value: "example@example.invalid" },
     message: { value: "Never send this message to analytics" }
@@ -97,4 +99,16 @@ test("overlapping submissions send once and a failed request can be retried", as
   assert.equal(p.worker.length, 2);
   assert.ok(p.fields.reset);
   assert.equal(p.fields["submit-button"].disabled, false);
+});
+
+test("lock pending fields and restore after both failure and success", async () => {
+  for (const fail of [true, false]) {
+    const p = page({ fail });
+    const controls = ["inquiry-type", "name", "email", "message"].map(key => p.fields[key]);
+    const pending = p.submit();
+    assert.ok(controls.every(el => el.disabled));
+    await pending;
+    assert.ok(controls.every(el => !el.disabled));
+    assert.equal(Boolean(p.fields.reset), !fail);
+  }
 });
