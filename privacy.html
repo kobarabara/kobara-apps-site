@@ -54,6 +54,28 @@
       padding-left: 1.2em;
     }
 
+    .legal-card #youtube {
+      scroll-margin-top: 1.5rem;
+      text-wrap: balance;
+    }
+
+    .legal-card #youtube ~ :is(p, ul) {
+      overflow-wrap: anywhere;
+    }
+
+    .legal-card #youtube + p + ul strong {
+      display: block;
+      margin-bottom: .2rem;
+    }
+
+    .legal-card #youtube + p + ul li + li {
+      margin-top: .8rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
     .legal-back {
       margin-bottom: 18px;
     }
@@ -131,6 +153,17 @@
               本サービスでは、運営上必要な範囲で外部サービスを利用する場合があります。
               その場合、当該外部サービスの仕様に基づき情報が処理されることがあります。
             </p>
+
+            <h3 id="youtube">Ensemble Portal の<wbr>YouTube動画共有</h3>
+            <p>この機能は、YouTube APIサービス（YouTube Data API v3と埋め込みプレーヤー）を利用します。<a href="terms.html#youtube">サービスの利用条件</a>、<a href="https://www.youtube.com/t/terms">YouTube利用規約</a>と<a href="https://policies.google.com/privacy">Googleプライバシーポリシー</a>もご確認ください。</p>
+            <ul>
+              <li><strong>動画を登録したとき</strong>団体が入力した動画のURL・動画ID、タイトル、説明、カテゴリ、表示順、公開設定などを、一覧表示と共有の管理に使用します。動画ファイルはYouTubeにあり、Portalはダウンロードしません。</li>
+              <li><strong>公開・再生の可否を調べるとき</strong>HP掲載の確認や公開ページの表示時、再生枠を開くときなどに、Portalのサーバーが動画IDをGoogleに送り、公開範囲、埋め込みの可否、子ども向けの指定を確認します。この照会には閲覧者の氏名、メールアドレス、IPアドレスやCookieを含めません。取得した判定結果はその場の表示や掲載判断に使い、データベースに保存しません。</li>
+              <li><strong>「同意して読み込む」を押したとき</strong>埋め込み可能な場合はプライバシー強化モードでYouTubeのプレーヤーを読み込みます。再生前から動画ID、IPアドレス、端末・ブラウザー情報、参照元のサイトなどがGoogleに送信されます。再生などの操作に応じ、追加の情報が送信され、Cookieなどの端末内の情報が保存・参照される場合があります。</li>
+              <li><strong>同意しないとき</strong>「閉じる」で戻れます。動画を開くたびに確認します。「YouTubeで見る」などの外部リンクを開いた後は、移動先の規約やプライバシーポリシーが適用されます。</li>
+            </ul>
+            <p>Portalでは、YouTube動画を掲載対象にしているページを、公開ページの訪問者識別用Cookieを使った集計から除外します。個人を識別しない全体の閲覧回数や団体の利用日の集計は続けます。</p>
+            <p>HP掲載の解除と団員向けの非表示は別の設定です。動画情報の修正・削除は団体の担当者に依頼できます。Portalで登録を削除しても、YouTube上の動画や既に共有されたURLは残ります。必要に応じて投稿者に公開範囲の変更も依頼してください。取扱いに関するご相談は<a href="contact.html">お問い合わせ</a>へお寄せください。</p>
 
             <h2>6. 改定</h2>
             <p>

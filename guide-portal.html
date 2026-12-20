@@ -248,6 +248,7 @@
             <h2>管理者・担当の方</h2>
             <div class="quick">
               <a href="#applicants">参加申請を承認</a>
+              <a href="#invite-copy">招待の再送・CC・BCC</a>
               <a href="#invite-issue">団員を招待</a>
               <a href="#practice-add">練習を追加</a>
               <a href="#score-limits">楽譜の上限と登録</a>
@@ -279,7 +280,8 @@
               <a href="#supporter">個人のサポーター特典</a>
           </div>
           <a href="#public">団体HPを作る・共有する</a>
-          <a href="#hp-top">HPに写真・GIF・動画を載せる</a>
+          <a href="#hp-top">HPのトップに写真・GIF・動画を載せる</a>
+          <a href="#hp-video">HPにYouTube動画を載せる</a>
           <a href="#hp-concert">演奏会を案内する</a>
           <a href="#hp-archive">公演を共有・記録する</a>
           <a href="#album">演奏会や練習風景を振り返る</a>
@@ -747,27 +749,42 @@
           <details class="task" id="applicants" data-topic="applicants" open>
             <summary><span>参加申請を確認・承認する</span><span class="responsibility">団員管理担当</span></summary>
             <div class="procedure">
-              <p class="conclusion">参加申請は一覧で確認します。承認すると申請者に招待メールが送られます。</p>
+              <p class="conclusion"><strong>「承認」</strong>で申請者に招待メールを送ります。参加はご本人の手続きで完了します。</p>
               <ol>
-                <li><strong>「メニュー」</strong>の<strong>「団体管理」</strong>→<strong>「入会希望者管理」</strong>で申請を確認します。</li>
-                <li>申請者の名前、メール、登録先団体を照合し、受け入れる場合に<strong>「承認」</strong>を押します。</li>
-                <li><strong>「承認済」</strong>と招待URLを確認します。参加は本人が招待先で確定します。</li>
+                <li><strong>「メニュー」</strong>→<strong>「団体管理」</strong>→<strong>「入会希望者管理」</strong>を開きます。</li>
+                <li><strong>「入会申請」</strong>で団体名と申請者を確認します。控えが必要な場合だけ、先に<strong>「CC・BCCを追加」</strong>を開きます。</li>
+                <li><strong>「承認」</strong>を押し、送信結果と<strong>「承認済み・入会手続き待ち」</strong>を確認します。本人の手続きが済むと<strong>「入会済み」</strong>になります。</li>
               </ol>
-              <p class="attention">承認後は本人が<strong>「参加する」</strong>または<strong>「登録して参加する」</strong>を押します。招待URLは本人だけに渡してください。</p>
-              <div class="related"><a href="#join-alert">参加申請の新着メールを受け取る</a><a href="#invite-issue">団員を招待する</a><a href="#invite-login">招待URLから参加する</a></div>
+              <p class="attention">送信できなかったときは、申請者のメールアドレスを確認し、同じ申請欄から招待メールを送り直します。</p>
+              <div class="related"><a href="#invite-copy">CC・BCCの追加と再送</a><a href="#join-alert">申請の新着通知と担当者設定</a><a href="#invite-login">招待URLから参加する</a></div>
+            </div>
+          </details>
+          <details class="task" id="invite-copy" data-topic="invite_copy" open>
+            <summary><span>承認・再送メールにCC・BCCを追加する</span><span class="responsibility">団員管理担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">申請者ごとに今回の1通だけ、役割を問わず在籍団員を選べます。権限は変わりません。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「団体管理」</strong>→<strong>「入会希望者管理」</strong>を開きます。</li>
+                <li>対象の申請者の<strong>「CC・BCCを追加」</strong>を開きます。<strong>「団員名・パートで検索」</strong>で絞り込み、団員ごとに<strong>「CC」</strong>か<strong>「BCC」</strong>を選びます。</li>
+                <li>選んだ人を確認します。やり直すときは<strong>「選択を解除」</strong>を押します。追加が不要なら空欄のまま進めます。</li>
+                <li>初回は<strong>「承認」</strong>、承認後は<strong>「招待メールを再送」</strong>（未発行なら<strong>「招待メールを送信」</strong>）を押し、送信結果を確認します。再送時もその都度選びます。</li>
+              </ol>
+              <p class="attention">CCのアドレスは全員に見え、BCCのアドレスは他の受信者に見えません。どちらにも申請者のアドレスと本人専用の参加リンクが届きます。控えを受け取った方は開かず、転送もしないでください。</p>
+              <p class="tip">本文に個人名は入りません。再送直後は5分待って一覧を開き直します。入会済みの方には再送できません。招待メールの操作が表示されない場合は団員管理担当に依頼してください。</p>
+              <div class="related"><a href="#applicants">申請を承認する</a><a href="#join-alert">新着通知と担当者設定</a></div>
             </div>
           </details>
           <details class="task" id="join-alert" data-topic="join_alert" open>
             <summary><span>参加申請の新着メールを受け取る</span><span class="responsibility">団員管理担当</span></summary>
             <div class="procedure">
-              <p class="conclusion">通知先を登録すると、新しい参加申請を受け付けた後に個別にメールを送ります。</p>
+              <p class="conclusion"><strong>「入会申請の担当者設定」</strong>では、新着通知と申請の承認・却下をまとめて設定します。</p>
               <ol>
                 <li><strong>「メニュー」</strong>→<strong>「団体管理」</strong>→<strong>「入会希望者管理」</strong>を開きます。</li>
-                <li><strong>「参加申請のメール通知設定」</strong>で<strong>「参加申請の通知先」</strong>に1行ずつメールアドレスを入力します。</li>
-                <li><strong>「通知先を保存」</strong>を押し、登録したアドレスが表示されれば完了です。</li>
+                <li>一覧の下の<strong>「入会申請の担当者設定」</strong>で担当する団員を選びます。登録先と別のアドレスで通知を受ける場合だけ<strong>「Other（通知先だけ変更）」</strong>に入力します。</li>
+                <li><strong>「通知・権限を保存」</strong>を押し、保存のメッセージを確認します。</li>
               </ol>
-              <p class="tip">届かない場合はアドレスと迷惑メールを確認し、<strong>「入会希望者管理」</strong>の一覧を開きます。</p>
-              <div class="related"><a href="#applicants">参加申請を確認・承認する</a></div>
+              <p class="attention">今回の招待メールの控えだけを送りたい場合は、担当者設定を変更せず、申請者の<strong>「CC・BCCを追加」</strong>を使います。</p>
+              <div class="related"><a href="#invite-copy">CC・BCCの追加と再送</a><a href="#applicants">参加申請を確認・承認する</a></div>
             </div>
           </details>
           <details class="task" id="invite-issue" data-topic="invite_issue" open>
@@ -874,7 +891,7 @@
                 <p>公開ページ上部の<strong>「URLコピー」</strong>を押し、<strong>「URLをコピーしました」</strong>と出たら、案内文に貼り付けます。コピーできないときは、公開ページのアドレスをブラウザーからコピーしてください。</p>
                 <p>編集項目が見つからないときは<strong>「マイページ」</strong>の<strong>「利用できる管理機能」</strong>に<strong>「HP編集」</strong>があるか確認し、なければ団体の管理者に連絡します。</p>
               </div>
-              <div class="related"><a href="#hp-top">トップの素材</a><a href="#hp-concert">演奏会</a><a href="#hp-archive">公演URLと記録</a><a href="#video-edit">公開動画</a><a href="#join">参加申請</a><a href="#hp-permissions">HP編集を任せる</a><a href="#plan-comparison">料金と機能を比べる</a></div>
+              <div class="related"><a href="#hp-top">トップの素材</a><a href="#hp-concert">演奏会</a><a href="#hp-archive">公演URLと記録</a><a href="#hp-video">公開動画</a><a href="#join">参加申請</a><a href="#hp-permissions">HP編集を任せる</a><a href="#plan-comparison">料金と機能を比べる</a></div>
             </div>
           </details>
           <details class="task" id="hp-top" data-topic="hp_top" open>
@@ -918,6 +935,22 @@
               <div class="related"><a href="#hp-archive">公演ごとに共有する</a><a href="#public">公開設定に戻る</a></div>
             </div>
           </details>
+          <details class="task" id="hp-video" data-topic="hp_video" open>
+            <summary><span>YouTube動画を公開HPに載せる・外す</span><span class="responsibility">HP編集担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">YouTubeで<strong>「公開」</strong>と確認できた動画だけを団体HPに載せられます。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「団体管理」</strong>→<strong>「公開プロフィール」</strong>で<strong>「動画」</strong>を探します。</li>
+                <li>登録済みの動画で<strong>「公開HPに掲載する」</strong>を選びます。新たに載せるときは動画と紹介文の公開許可を確認してチェックを入れます。</li>
+                <li><strong>「保存前に確認する」</strong>で公開内容を読み、<strong>「この内容で保存する」</strong>を押します。</li>
+                <li><strong>「公開用Webページを開く」</strong>で動画の掲載を確認します。外すときは<strong>「公開HPに掲載する」</strong>のチェックを外し、もう一度確認・保存します。</li>
+              </ol>
+              <p class="tip">限定公開・非公開・公開状態を確認できない動画は表示されません。会員ページを非表示にしてもHPの掲載は止まりません。</p>
+              <p class="tip">掲載できるのは、スーパープレミアムまたは従来の動画掲載権を持つ団体です。「動画」がない場合はプランとHP編集権限を確認します。公開プロフィールの表示もオンにしてください。</p>
+              <p class="attention">一時的な確認エラーの解消後やYouTubeで「公開」に戻したときに再表示される場合があります。掲載をやめるときは必ずチェックを外して保存します。公演記録や公開アルバムの関連動画も確認してください。</p>
+              <div class="related"><a href="#video-edit">動画を登録する</a><a href="#hp-permissions">HP編集権限</a><a href="#hp-archive">公演記録に添える</a><a href="#hp-top">トップの素材</a></div>
+            </div>
+          </details>
           <details class="task" id="hp-archive" data-topic="hp_archive" open>
             <summary><span>公演URLを共有し、年別の公演記録に残す</span><span class="responsibility">HP編集担当</span></summary>
             <div class="procedure">
@@ -932,7 +965,7 @@
               <div class="profile-use">
                 <h3>公演ごとのURLと動画</h3>
                 <p>団体全体は「URLコピー」、その公演だけなら「公演URLコピー」を使います。コピーできなければ<strong>「公演ページを開く」</strong>を押し、ブラウザーでアドレスをコピーします。</p>
-                <p>録画は先に「公開プロフィール」の「動画」で対象の<strong>「公開HPに掲載する」</strong>を選んで確認・保存してください。もう一度「演奏会情報」を開くと、公演記録に添える動画として選べます。</p>
+                <p>録画は先に<a href="#hp-video">公開HPに掲載する手順</a>で公開許可を確認し、保存してください。もう一度「演奏会情報」を開くと、公演記録に添える動画として選べます。</p>
                 <p>新規団体の開催日を過ぎた公演は、記録に残す設定を選んだものだけを掲載します。会員ページの動画が自動で公開されることはありません。</p>
               </div>
               <div class="related"><a href="#album-add">公演に写真や感想を添える</a><a href="#hp-concert">公演の掲載に戻る</a><a href="#video-edit">動画の登録</a><a href="#hp-top">トップの素材</a></div>
@@ -1058,26 +1091,47 @@
           <details class="task" id="video" data-topic="videos" open>
             <summary><span>動画を探して再生する</span></summary>
             <div class="procedure">
-              <p class="conclusion">団員向けの動画は<strong>「動画」</strong>で探せます。</p>
+              <p class="conclusion">Freeを含む全プランで、団員向けの動画を探せます。</p>
               <ol>
                 <li><strong>「メニュー」</strong>→<strong>「動画」</strong>を開きます。</li>
                 <li>タイトルか説明の一部を入力し、<strong>「検索」</strong>を押します。</li>
-                <li>見たい動画の画像を押し、再生を確認します。</li>
+                <li><strong>「YouTube動画を開く」</strong>を押し、説明を読みます。同意する場合は<strong>「同意して読み込む」</strong>を押します。</li>
+                <li>YouTubeの再生ボタンを押し、映像が始まれば完了です。<strong>「閉じる」</strong>で元の画面に戻れます。</li>
               </ol>
-              <p class="tip">一覧にないときは検索語を消し、カテゴリを<strong>「すべて」</strong>に戻して検索します。</p>
+              <p class="tip">再生枠が出ないときは<strong>「YouTubeで見る」</strong>があれば開きます。一覧にないときは検索語を消し、<strong>「すべてのカテゴリ」</strong>に戻して検索します。</p>
+              <p class="attention">同意後は、再生前でも端末情報などがGoogleに送られる場合があります。YouTube内の広告は有料プランでも表示される場合があります。</p>
+              <p class="tip">子ども向けの動画や埋め込みできるか確認できない動画は、YouTubeでご覧ください。リンクも出ない場合は画面を更新し、団体の担当者にご確認ください。</p>
+              <div class="related"><a href="#video-edit">動画を登録する</a><a href="privacy.html#youtube">動画を開くときの情報送信</a></div>
             </div>
           </details>
           <details class="task" id="video-edit" data-topic="video_edit" open>
             <summary><span>動画の登録と公開範囲を確認する</span><span class="responsibility">動画担当</span></summary>
             <div class="procedure">
-              <p class="conclusion">会員ページの表示と公開HPの掲載は別の設定です。</p>
+              <p class="conclusion">会員ページの表示と公開HPの掲載は別々に設定します。</p>
               <ol>
                 <li><strong>「メニュー」</strong>→<strong>「動画」</strong>で<strong>「＋ 動画を追加」</strong>を押します。登録済みなら<strong>「編集」</strong>を押します。</li>
-                <li>タイトルとYouTubeのURLを入力し、<strong>「会員ページに表示する」</strong>を確認します。</li>
-                <li><strong>「保存」</strong>を押し、一覧の<strong>「表示中」</strong><strong>「非表示」</strong>を確認します。</li>
+                <li>タイトルとYouTubeのURLを入力し、団員に見せる場合は<strong>「会員ページに表示する」</strong>をオンにします。</li>
+                <li>新規登録や別の動画への差し替えでは、権利と出演者の許可を確認してチェックを入れます。</li>
+                <li><strong>「保存」</strong>を押し、一覧の<strong>「表示中」</strong>か<strong>「非表示」</strong>でタイトルを確認します。</li>
               </ol>
-              <p class="tip">公開には関係者の許可が必要です。HP掲載用の動画でURLを変えられない場合は、HP編集担当者に掲載解除を依頼してください。</p>
-              <div class="related"><a href="#public">公開ページと参加受付を設定する</a></div>
+              <p class="attention">限定公開でも、URLを知る人は団体外や退団後に視聴・再共有できます。外部に知られて困る動画は登録しないでください。</p>
+              <p class="tip">第三者の動画は正規の投稿元を確認し、無断転載の疑いがあるものは避けます。自団体の動画は楽曲・編曲の権利、出演者や未成年者の保護者の許可、観客の映り込みを確認します。</p>
+              <p class="tip">追加や編集ができない場合は管理者に動画の編集権限を確認します。HP掲載中でURLを変えられないときは、HP編集担当に掲載解除を依頼します。別の動画に差し替えると掲載は止まります。</p>
+              <div class="related"><a href="#video-remove">動画の登録を削除する</a><a href="#hp-video">公開HPへの掲載と解除</a><a href="terms.html#youtube">動画共有の利用条件</a></div>
+            </div>
+          </details>
+          <details class="task" id="video-remove" data-topic="video_remove" open>
+            <summary><span>動画の登録を削除する</span><span class="responsibility">動画編集担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">削除すると団体の一覧や関連する掲載から動画が外れます。YouTubeの元動画は残ります。</p>
+              <ol>
+                <li><strong>「メニュー」</strong> → <strong>「動画」</strong>で対象の<strong>「編集」</strong>を開きます。非表示の動画は<strong>「非表示」</strong>で探します。</li>
+                <li>タイトルを確認し、編集画面の下にある<strong>「削除」</strong>を押します。</li>
+                <li><strong>「この動画を削除しますか？」</strong>で確定し、一覧から対象の動画が消えたら完了です。</li>
+              </ol>
+              <p class="attention">削除は取り消せません。団員の一覧から隠したいだけなら<strong>「会員ページに表示する」</strong>をオフにして<strong>「保存」</strong>を押します。HPの掲載は別に解除します。</p>
+              <p class="tip">追加中は削除ボタンがありません。登録をやめる場合は保存せず、下の<strong>「戻る」</strong>を押します。HP掲載中で削除できない場合はHP編集担当者に掲載解除を依頼し、解除後に編集画面を開き直します。「編集」がない場合は団体の管理者に相談してください。</p>
+              <div class="related"><a href="#video-edit">動画の登録と表示範囲</a><a href="#hp-video">HPへの掲載と解除</a><a href="#help">こばら執事を開く</a></div>
             </div>
           </details>
           <details class="task" id="events" data-topic="events" open>
@@ -1149,7 +1203,8 @@
             <div class="procedure">
               <p class="conclusion">操作が分からないときは、目的から手順を選べます。</p>
               <ol>
-                <li>こばら執事の<strong>「操作から探す」</strong>を押します。</li>
+                <li>ページ下部の<strong>「こばら執事に聞く」</strong>を押します。団体内の画面では<strong>「メニュー」</strong>からも開けます。</li>
+                <li>今の画面を知るには<strong>「この画面の使い方」</strong>、別の操作を探すには<strong>「操作から探す」</strong>を押します。</li>
                 <li>目的に近い項目を選び、最初の手順から確認します。</li>
                 <li><strong>「使い方ガイド」</strong>で詳しい手順も読めます。元の画面に戻るにはガイドのタブを閉じます。</li>
               </ol>
@@ -1160,7 +1215,7 @@
         </section>
         <section class="chapter" id="plan-comparison" aria-labelledby="plan-comparison-title">
           <h2 id="plan-comparison-title"><span>09</span>料金と機能を比べる</h2>
-          <p class="chapter-intro">団体で契約するプランは3種類です。自分だけ広告を消してAIに相談したい方は<a href="#supporter">個人向けサポーター</a>をご覧ください。</p>
+          <p class="chapter-intro">団体で契約するプランは3種類です。自分だけPortalの広告を消してAIに相談したい方は<a href="#supporter">個人向けサポーター</a>をご覧ください。</p>
           <div class="plan-sheet">
             <h3>団体で使う機能</h3>
             <p>団員募集は<strong>Free</strong>から。見学案内と団員へのメールは<strong>Standard</strong>、演奏の紹介や団員全員のAI相談は<strong>スーパープレミアム（契約名 Premium）</strong>で使えます。</p>
@@ -1175,12 +1230,13 @@
                 <tr><th scope="row">楽譜</th><td>3曲まで</td><td colspan="2">曲数制限なし</td></tr>
                 <tr><th scope="row">1曲の<br>パート譜</th><td>合計<br>3件まで</td><td colspan="2">初回5件まで<br>登録後も追加可</td></tr>
                 <tr><th scope="row">団員への<br>メール</th><td>送信不可</td><td colspan="2">担当者が送信可</td></tr>
-                <tr><th scope="row">広告</th><td>あり</td><td colspan="2">なし</td></tr>
+                <tr><th scope="row">Portalの<br>広告</th><td>あり</td><td colspan="2">なし</td></tr>
                 <tr><th scope="row">活動<br>アルバム</th><td colspan="2">なし</td><td>団員限定・<br>HP公開</td></tr>
                 <tr><th scope="row">AI相談</th><td colspan="2">サポーター本人</td><td>団員全員</td></tr>
               </tbody>
             </table>
-            <p><strong>全プラン共通</strong>　団員管理、練習予定、出欠、掲示板、アンケートを使えます。</p>
+            <p><strong>全プラン共通</strong>　団員管理、練習予定、出欠、掲示板、アンケート、<a href="#video">団員向けのYouTube動画共有</a>を使えます。</p>
+            <p class="aside-text">動画一覧と再生画面にはPortal独自の広告を表示しません。YouTube内の広告は、プランやサポーター加入にかかわらず表示される場合があります。</p>
             <div class="profile-use" id="hp-plans">
               <h3>団体HPに何を載せたいですか？</h3>
               <dl class="hp-tier-list">
@@ -1189,7 +1245,7 @@
                 <dt>スーパープレミアム　演奏を届ける</dt><dd>Standardの内容に、<strong>トップの写真スライド・GIF・ショート動画のいずれか</strong>、複数公演のチラシ・曲目・チケット情報・外部の申込先、演奏動画、公演ごとのURL、年別の公演記録、団員限定とHP公開を選べる活動アルバムを追加します。</dd>
               </dl>
               <p class="aside-text">区分変更前からある団体は、従来の公開・編集範囲を維持します。新しいトップ素材、公演ごとのURLと年別の公演記録、活動アルバムは、既存団体もスーパープレミアム限定です。</p>
-              <div class="related"><a href="#hp-top">トップの素材</a><a href="#hp-concert">次回公演</a><a href="#hp-archive">公演記録</a><a href="#album">活動アルバム</a></div>
+              <div class="related"><a href="#hp-top">トップの素材</a><a href="#hp-concert">次回公演</a><a href="#hp-video">公開動画</a><a href="#hp-archive">公演記録</a><a href="#album">活動アルバム</a></div>
             </div>
             <p class="aside-text">Freeの3曲には非表示の曲も含みます。全プランで保存容量に上限があります。</p>
             <p class="aside-text">Freeでも参加申請の受付通知、招待、パスワード再設定のメールは使えます。団員へのお知らせやアンケートは画面で共有します。</p>
@@ -1203,7 +1259,7 @@
           </div>
           <div class="plan-sheet" id="supporter">
             <h3>個人向けサポーター（Supporter）</h3>
-            <p><strong>月額300円（税込）で本人の広告を非表示にし、AIに相談できます。</strong>同じアカウントで所属するすべての団体に適用されます。</p>
+            <p><strong>月額300円（税込）で本人のPortal独自の広告を非表示にし、AIに相談できます。</strong>同じアカウントで所属するすべての団体に適用されます。</p>
             <p>団体HPの掲載範囲、他の団員の特典、メール送信、楽譜の上限、保存容量は変わりません。</p>
             <ol>
               <li><strong>「メニュー」→「マイページ」</strong>を開き、下の<strong>「サポーター」</strong>を探します。</li>
