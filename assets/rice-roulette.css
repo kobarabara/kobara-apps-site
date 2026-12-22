@@ -1,0 +1,79 @@
+main.rice{color:#20375a;font:17px/1.95 "Noto Sans CJK JP",sans-serif}
+ .rice a{color:#106b61;text-decoration:none}
+.rice a.btn{color:white}
+main.rice{max-width:820px;margin:auto;padding:40px 16px}
+.rice article{background:white;padding:5%;border-radius:22px;box-shadow:0 5px 30px #92602712}
+.rice article header,.rice article footer{text-align:center}
+.rice small{color:#13786e;font-size:14px;font-weight:bold;letter-spacing:.04em;display:block}
+.rice h1{font-size:clamp(23px,4vw,34px);line-height:1.5;margin:14px 0 30px;text-wrap:balance}
+.rice .art{border-radius:15px}
+.rice p{margin:1.3em auto;max-width:36em}
+.rice h2{font-size:1.36em;line-height:1.6;border-left:5px solid #ffa347;padding-left:14px;margin:2.4em 0 1.2em}
+.rice figure{margin:20px 0;text-align:center}
+.rice img{width:100%;height:auto;border-radius:12px;display:block}
+.rice figcaption{font-size:13px;color:#527274}
+.rice .quote{font-size:1.2em;font-weight:700;color:#9d4630;text-align:center;line-height:1.7;margin:1.7em auto}
+.rice article footer{margin-top:45px;font-size:15px}
+.rice .btn{display:block;background:#08685e;padding:14px;color:white;border-radius:40px;width:fit-content;margin:0 auto 14px;padding-inline:30px;font-weight:bold}
+.rice .links{display:grid;gap:14px;margin-top:18px}
+.rice .links a{display:flex;align-items:center;gap:16px;padding:12px;border:1px solid #efdebf;border-radius:14px;font-weight:bold;font-size:15px;line-height:1.6;color:#233959}
+.rice .links img{width:34%;flex-shrink:0}
+.rice a:hover{text-decoration:underline}
+@media(max-width:600px){main.rice{font-size:16px}
+main.rice{padding:14px 8px}
+.rice article{padding:24px 15px}
+.rice h2{font-size:19px}
+.rice .links a{flex-direction:column;align-items:start}
+.rice .links img{width:100%}
+.rice p br{display:none}
+.rice small{font-size:12px}
+.rice #browse button{padding:7px 10px}
+}
+.rice .map,.rice .last{max-width:540px;margin:auto}
+.rice .duo{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:22px}
+.rice .duo p{margin:12px 0}
+.rice .menu,.rice aside,.rice .chat,.rice .result,.rice .jam{padding:18px 22px;background:#fff6e6;border-radius:16px}
+.rice .menu div{display:flex;justify-content:space-between;border-bottom:1px dotted #e6c99a;padding:5px 0;font-weight:bold;font-size:15px}
+.rice i{font-style:normal;color:#8e533a;font-size:13px;font-weight:400}
+.rice .chat{background:#edf8f6}
+.rice .chat p{display:flex;gap:12px;color:#14685a;font-size:15px;margin:10px auto;align-items:baseline;font-weight:bold}
+.rice .chat span{flex:1;background:white;border-radius:0 14px 14px;padding:6px 12px;color:#263554;font-weight:400}
+.rice .result{margin:12px 0}
+.rice .result b{color:#09685d;display:block}
+.rice .jam{text-align:center;background:#fff0f2;color:#b32c45;font-size:1.3em;font-weight:bold}
+.rice aside{margin-top:44px}
+.rice figcaption{margin:15px auto}
+.rice h1{font-size:clamp(20px,5.45vw,34px)}
+@media(max-width:740px){.rice .duo{display:block}
+.rice .menu{margin-top:15px;padding:14px}
+.rice .chat{padding:6px 12px}
+.rice .chat p{gap:7px}
+.rice .duo p{margin:1.2em auto}
+.rice .quote{font-size:1.07em}
+.rice .quote br{display:block}
+.rice h1{letter-spacing:-.03em}
+}
+
+.reactions { text-align: center; margin: 1.8rem 0; }
+
+.reactions button {
+  margin: 4px;
+  padding: 10px 14px;
+  min-height: 46px;
+  border-radius: 28px;
+  font: bold 15px sans-serif;
+  cursor: pointer;
+  background: white;
+  color: #36516b;
+  border: 1px solid #c2d5e0;
+}
+
+.reactions button[value="good"] { color: #136859; border-color: #75c9b9; }
+
+.reactions button[aria-pressed="true"] { background: #395678; color: white; }
+
+.reactions button[value="good"][aria-pressed="true"] { background: #087769; }
+
+.reactions button:disabled { cursor: wait; }
+
+.reactions [role="status"] { font-size: .875rem; }

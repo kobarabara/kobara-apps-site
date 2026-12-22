@@ -14,7 +14,7 @@
   <meta property="og:title" content="飲み会の日程調整・ルーレットと楽団運営｜Kobara Apps ブログ">
   <meta property="og:description" content="会議の役割決め、飲み会の日程調整やルーレット、楽団の掲示板や楽譜配布。Kobara Appsの使い方を身近なエピソードで紹介します。">
   <meta property="og:url" content="https://apps.kobaracreative.com/blog/">
-  <meta property="og:image" content="https://apps.kobaracreative.com/assets/schedule-meeting.webp">
+  <meta property="og:image" content="https://apps.kobaracreative.com/assets/rice-0.webp">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
 {
@@ -25,6 +25,7 @@
   "inLanguage": "ja",
   "name": "Kobara Apps ブログ",
   "blogPost": [
+    {"@type": "BlogPosting", "headline": "私も、あのルーレット企画、やってみたかったのよ！", "url": "https://apps.kobaracreative.com/blog/rice-roulette", "image": "https://apps.kobaracreative.com/assets/rice-0.webp"},
     {
       "@type": "BlogPosting",
       "headline": "あれ？ 私、先週も議事録書きませんでしたっけ？｜Kobara Scheduleで会議の役割決め",
@@ -66,34 +67,35 @@
   </script>
   <link rel="stylesheet" href="assets/site-footer-center.css">
   <link rel="stylesheet" href="assets/home.css?v=measurement1">
-</head>
+  <link rel="stylesheet" href="assets/blog-filter.css"></head>
 <body data-page="blog/">
   <div class="site-shell">
     <div id="site-header"></div>
     <main class="container">
       <h1>ブログ一覧</h1>
-      <div class="blog">
-        <a href="blog/schedule-meeting">
+      <section id="browse" hidden><div id="tabs"><button aria-pressed="true">すべて</button><button aria-pressed="false">Music</button><button aria-pressed="false">Schedule</button><button aria-pressed="false">ルーレット企画</button><button aria-pressed="false">開発者の日常</button></div><div id="themes">シーンで探す　<button aria-pressed="false">飲み会</button><button aria-pressed="false">会議</button><button aria-pressed="false">練習</button><button aria-pressed="false">楽譜</button><button aria-pressed="false">YouTube企画</button></div><div id="count" role="status"></div></section><div class="blog">
+        <a data-tags="Schedule ルーレット企画 開発者の日常 YouTube企画 飲み会" href="blog/rice-roulette"><img src="assets/rice-0.webp" width="623" height="623" alt=""><span><small>YouTube企画</small>私も、あのルーレット企画、やってみたかったのよ！</span></a>
+        <a data-tags="Schedule 会議" href="blog/schedule-meeting">
           <img src="assets/schedule-meeting.webp" width="1024" height="512" style="max-width: 100%; height: auto;" loading="lazy" alt="">
           <span><small>会議の役割決め</small>あれ？ 私、先週も<br>議事録書きませんでしたっけ？</span>
         </a>
-        <a href="blog/ensemble-board">
+        <a data-tags="Music 練習" href="blog/ensemble-board">
           <img src="assets/ensemble-board.webp" width="1024" height="512" style="max-width: 100%; height: auto;" loading="lazy" alt="">
           <span><small>楽団運営</small>えっ！ 今日、譜面台持参だったの！？<br>楽団の連絡は掲示板で</span>
         </a>
-        <a href="blog/schedule-roulette">
+        <a data-tags="Schedule ルーレット企画 飲み会" href="blog/schedule-roulette">
           <img src="assets/schedule-roulette.webp" width="1774" height="887" style="max-width: 100%; height: auto;" loading="lazy" alt="">
           <span><small>飲み会の余興</small>飲み会の幹事を任されちゃった！【当日編】<br>みんなのスマホでルーレットを回そう！</span>
         </a>
-        <a href="blog/ensemble-sheet-music">
+        <a data-tags="Music 楽譜" href="blog/ensemble-sheet-music">
           <img src="assets/ensemble-sheet-music.webp" width="1774" height="887" style="max-width: 100%; height: auto;" loading="lazy" alt="">
           <span><small>楽団運営</small>「あれ？ 楽譜、どこに送ってくれたっけ？」<br>Ensemble Portalで楽団の楽譜を配布する</span>
         </a>
-        <a class="arrange-link" href="blog/kobara-arrange">
+        <a data-tags="Schedule 飲み会" class="arrange-link" href="blog/kobara-arrange">
           <img src="assets/arrange-party.webp" width="1774" style="max-width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain;" loading="lazy" alt="">
           <span><small>日程調整</small>飲み会の幹事を任されちゃった！<br>Kobara Arrangeで日程調整からお店の案内まで</span>
         </a>
-        <a href="blog/ensemble-portal">
+        <a data-tags="Music 練習" href="blog/ensemble-portal">
           <img src="assets/ensemble-cellist.webp?v=white" width="1774" style="max-width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain;" loading="lazy" alt="">
           <span><small>楽団運営</small>「今度の練習、何処だっけ？」<br>Ensemble Portalで練習の連絡をまとめる</span>
         </a>
@@ -102,5 +104,5 @@
     <div id="site-footer"></div>
   </div>
   <script src="assets/layout-footer-center.js?v=measurement1"></script>
-</body>
+  <script type="module" src="assets/blog-filter.js"></script></body>
 </html>

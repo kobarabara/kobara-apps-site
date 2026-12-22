@@ -1,0 +1,7 @@
+#browse{max-width:42rem;margin:1.5rem auto 0;text-align:left}
+#browse button{font:inherit;font-size:14px;color:#15655e;border:1px solid #c3dcd8;background:white;padding:8px 15px;border-radius:25px;margin:3px 5px 3px 0;cursor:pointer}
+#themes{margin:10px 0;font-size:14px}
+#themes button{padding:6px 10px;border:0;background:#f5efdf;color:#684121}
+#browse button[aria-pressed=true]{color:white;background:#09685d}
+#count{font-size:14px;margin-top:20px;color:#586372}
+.blog a[hidden]{display:none!important}
