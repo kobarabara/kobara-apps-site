@@ -1040,23 +1040,28 @@
           <details class="task" id="hp-top" data-topic="hp_top" open>
             <summary><span>HPのトップに写真・GIF・動画を載せる</span><span class="responsibility">HP編集担当</span></summary>
             <div class="procedure">
-              <p class="conclusion">スーパープレミアム（契約名 Premium）では、団体名とページ内リンクの間に1種類の素材を表示できます。</p>
+              <p class="conclusion">団体名の下に、写真1枚か、2〜5枚のスライドショーを表示できます。</p>
               <ol>
-                <li><strong>「メニュー」</strong>→<strong>「団体管理」</strong>→<strong>「公開プロフィール」</strong>で<strong>「HPのトップ」</strong>を探します。</li>
-                <li><strong>「トップの表示」</strong>を選び、<strong>「トップの素材」</strong>の<strong>「ファイルを選ぶ」</strong>で写真を一度に5枚まで、またはGIFかショート動画を1点選びます。</li>
-                <li><strong>「保存前に確認する」</strong>で写真の順番や再生を確認し、<strong>「この内容で保存する」</strong>を押します。</li>
-                <li>公開中なら<strong>「公開用Webページを開く」</strong>で、団体名の下に素材が出たら完了です。</li>
+                <li><strong>「メニュー」</strong>→<strong>「団体管理」</strong>→<strong>「公開プロフィール」</strong>で<strong>「トップ写真を設定する」</strong>を押します。</li>
+                <li><strong>「HPのトップ」</strong>で<strong>「写真のスライドショー」</strong>を選び、<strong>「ファイルを選ぶ」</strong>を押します。1枚だけでも同じ操作です。GIFやショート動画は該当する種類を選びます。</li>
+                <li><strong>「保存前に確認する」</strong>で写真の順番と、ほかの変更も確認し、<strong>「この内容で保存する」</strong>を押します。</li>
+                <li>HPを公開中なら<strong>「公開用Webページを開く」</strong>を押し、団体名の下に写真が出たら完了です。</li>
               </ol>
-              <p class="tip">写真・GIFは各5MB、動画は15MBまで。GIF・動画は30秒以内です。<strong>「表示しない」</strong>で素材を残せます。選び直すときは<strong>「編集に戻る」</strong>を押します。動画の処理が混み合うと、空きができるまで待機します。<strong>「待機をやめる」</strong>を押しても、選んだ動画は残ります。</p>
+              <p class="tip">スーパープレミアムのHP編集担当者が設定できます。写真は1枚5MBまでです。修正は<strong>「編集に戻る」</strong>を押します。新しい素材を選んで保存すると、以前の素材はすべて入れ替わります。</p>
               <div class="profile-use">
-                <h3>選べる素材と注意点</h3>
+                <h3>写真を追加する・順番を変える</h3>
+                <p><strong>「＋ 写真を追加」</strong>で選んだ写真を残したまま追加し、<strong>「選び直す」</strong>で今回の選択をやり直します。ボタンが出ない端末ではまとめて選んでください。</p>
                 <p><strong>「写真のスライドショー」</strong>　JPEG・PNG・WebP。写真が2枚以上なら順番に切り替わります。見本の<strong>「前へ」「後へ」</strong>で順番を変え、不要な写真は<strong>「選択を外す」</strong>で除きます。ボタンが出ない端末では写真を選び直してください。</p>
+                <p>スマホで撮った写真を選べないときは、HEIC形式ならJPEGに変換します。5MBや2,400万画素を超える写真は、サイズを小さくしてから選び直してください。</p>
+                <h3>GIFやショート動画を使う</h3>
+                <p>「トップの表示」で種類を選び、<strong>「ファイルを選ぶ」</strong>で1点選びます。GIFは5MB、動画は15MBまでで、どちらも30秒以内です。動画の処理が混んでいるときは、<strong>「待機をやめる」</strong>を押しても選んだ動画は残ります。</p>
                 <p><strong>「アニメーションGIF」</strong>　動くGIFを選びます。180コマまでで、大きい場合は解像度を下げてください。「停止」で静止画に戻ります。端末の動きを減らす設定が有効なら「再生」で始まります。</p>
                 <p><strong>「ショート動画」</strong>　MP4・MOV（H.264またはHEVC、フルHD・毎秒60フレームまで）を使います。見る人が再生を押すまで音は出ません。</p>
+                <h3>公開前の確認と取り下げ</h3>
                 <p>関係者の許可を得た素材だけを選んでください。「写真・動画の説明」は公開されます。選び直して保存すると、以前の素材はすべて入れ替わります。</p>
                 <p>一時的に隠す場合は「トップの表示」で<strong>「表示しない」</strong>を選びます。削除する場合だけ<strong>「保存済みのトップ素材を削除する」</strong>を選んで確認・保存します。</p>
               </div>
-              <div class="related"><a href="#public">公開と受付に戻る</a><a href="#hp-permissions">HP編集権限を確認する</a><a href="#plan-comparison">プランの違い</a></div>
+              <div class="related"><a href="#album-add">練習風景を団員限定で保存する</a><a href="#hp-permissions">HP編集権限を確認する</a><a href="#plan-comparison">プランの違い</a><a href="#public">公開と受付に戻る</a></div>
             </div>
           </details>
           <details class="task" id="hp-concert" data-topic="hp_concert" open>
@@ -1183,17 +1188,21 @@
           <details class="task" id="album-add" data-topic="album_add" open>
             <summary><span>活動記録を団員限定で保存する</span><span class="responsibility">HP編集担当</span></summary>
             <div class="procedure">
-              <p class="conclusion">スーパープレミアムのHP編集担当者が記録を追加します。最初は団員限定です。</p>
+              <p class="conclusion">練習や演奏会の記録は、最初に団員限定で保存します。</p>
               <ol>
-                <li><strong>「メニュー」</strong>→<strong>「日常の確認」</strong>→<strong>「活動アルバム」</strong>で<strong>「＋ 記録を追加」</strong>を押します。</li>
-                <li><strong>「演奏会」</strong>か<strong>「練習風景」</strong>を選び、<strong>「活動日」</strong><strong>「タイトル」</strong>を入力します。</li>
-                <li><strong>「振り返り」</strong><strong>「写真を追加」</strong><strong>「団体の動画」</strong>のうち1つ以上を入力・選択します。</li>
+                <li><strong>「メニュー」</strong>→<strong>「団体管理」</strong>→<strong>「公開プロフィール」</strong>で<strong>「練習風景を追加する」</strong>を押します。別のタブが開きます。</li>
+                <li><strong>「練習風景」</strong>か<strong>「演奏会」</strong>を選び、<strong>「活動日」</strong>と<strong>「タイトル」</strong>を入力します。</li>
+                <li><strong>「写真を追加」</strong>の<strong>「ファイルを選ぶ」</strong>で写真を選びます。写真の代わりに<strong>「振り返り」</strong>や<strong>「団体の動画」</strong>だけでも保存できます。</li>
                 <li><strong>「団員限定で保存」</strong>を押し、記録に<strong>「団員限定」</strong>と出たら完了です。</li>
               </ol>
-              <p class="tip">写真は1枚5MB、計5枚までです。<strong>「＋ 記録を追加」</strong>が出ないときは、オーナーまたは管理者にHP編集権限を確認してください。</p>
+              <p class="tip">スーパープレミアムのHP編集担当者は<strong>「メニュー」</strong>→<strong>「日常の確認」</strong>→<strong>「活動アルバム」</strong>→<strong>「＋ 記録を追加」</strong>からも作成できます。写真は1枚5MB、合計5枚までです。</p>
               <div class="profile-use">
+                <h3>写真と表紙を選ぶ</h3>
+                <p>写真に写る方に団員との共有を確認します。<strong>「＋ 写真を追加」</strong>で写真を足し、<strong>「先頭へ」</strong>で表紙を選びます。ボタンがないときは最初の写真を先に選びます。編集時は保存済みの写真が先に並びます。</p>
+                <p>JPEG・PNG・WebPを選べます。iPhoneなどのHEIC形式はJPEGに変換し、1枚5MB以内、2,400万画素以下にします。</p>
+                <p><strong>「練習風景を追加する」</strong>が見つからないときは、オーナーまたは管理者にプランとHP編集権限を確認してください。作成をやめるときは<strong>「キャンセル」</strong>を押します。</p>
                 <h3>演奏会の公演記録とつなぐ</h3>
-                <p>種類を<strong>「演奏会」</strong>にして<strong>「関連する公演記録」</strong>を選ぶと、開催日と空欄のタイトルが入ります。公演記録の候補は、この団体のHPで公開中の年別の公演記録です。練習風景だけの記録も作れます。写真はJPEG・PNG・WebPで、先頭の1枚が表紙です。写真は団体の保存容量に含まれます。</p>
+                <p>種類を<strong>「演奏会」</strong>にして<strong>「関連する公演記録」</strong>を選ぶと、開催日と空欄のタイトルが入ります。公演記録の候補は、この団体のHPで公開中の年別の公演記録です。練習風景だけの記録も作れます。写真は団体の保存容量に含まれます。</p>
               </div>
               <div class="related"><a href="#hp-archive">年別の公演記録</a><a href="#album-publish">HPに公開する</a><a href="#hp-permissions">HP編集を任せる</a></div>
             </div>
@@ -1203,7 +1212,7 @@
             <div class="procedure">
               <p class="conclusion">団体HPを公開したうえで、公開許可を得た記録だけを1件ずつ掲載します。</p>
               <ol>
-                <li><strong>「メニュー」</strong>→<strong>「日常の確認」</strong>→<strong>「活動アルバム」</strong>で団員限定の記録を開きます。</li>
+                <li><strong>「公開プロフィール」</strong>→<strong>「活動アルバムを管理する」</strong>で、団員限定の記録を開きます。</li>
                 <li><strong>「HP公開を確認」</strong>を押し、文章・写真・動画を確認します。</li>
                 <li>関係者の許可を確認したらチェックを入れ、<strong>「HPに公開する」</strong>を押します。</li>
                 <li><strong>「HP公開中」</strong>と表示されたら<strong>「公開ページを見る」</strong>で確認します。</li>
