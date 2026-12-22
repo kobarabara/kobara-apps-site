@@ -47,9 +47,21 @@ test("invitation help can be followed without signing in", () => {
   assert.match(task("join", "join"), /団体の承認後.*迷惑メール/);
   const help = task("invite-delivery", "invite_delivery");
   assert.match(help, /迷惑メールフォルダ.*団体名で検索/);
-  assert.match(help, /参加手続きへ進む/);
-  assert.match(help, /宛先の確認と再送/);
+  assert.match(help, /入会手続きへ進む/);
+  assert.match(help, /宛先と配信状況の確認.*必要な場合だけ再送/);
   assert.doesNotMatch(help, /マイページ|メニュー/);
-  assert.match(task("invite-login","invite"), /参加手続きへ進む/);
+  assert.match(task("invite-login","invite"), /入会手続きへ進む/);
   assert.match(task("mail-help","mail_help"), /招待メールが届かないとき/);
+});
+
+test("delivery help distinguishes provider acceptance from membership, inbox placement and opens", () => {
+  const status = task("invite-status", "invite_status");
+  for (const label of ["入会希望者管理", "招待メール", "送信受付済み", "配信遅延", "受信サーバーに到着",
+    "配信失敗", "未確認", "最終送信", "再送回数（記録開始後）", "迷惑メールフォルダ"]) {
+    assert.ok(status.includes(label), label);
+  }
+  assert.match(status, /本人宛て.*CC・BCCの控え.*入会手続きは別/);
+  assert.match(status, /受信箱に入ったか、開封したかは分かりません/);
+  assert.match(status, /再送せず/);
+  assert.match(task("invite-delivery", "invite_delivery"), /参加申請が承認されました/);
 });

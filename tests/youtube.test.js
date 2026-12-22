@@ -33,7 +33,14 @@ test("member rights confirmation and homepage publication have separate instruct
   const homepage = task("hp-video", "hp_video");
   assert.match(homepage, /「公開HPに掲載する」/);
   assert.match(homepage, /チェックを外し/);
-  assert.match(homepage, /限定公開・非公開・公開状態を確認できない/);
+  assert.match(homepage, /公開動画と限定公開動画/);
+  assert.match(homepage, /限定公開でも、URLを知っている人は誰でも視聴・再共有/);
+  assert.match(homepage, /この動画と紹介文を、団員以外にも公開する許可を確認しました。/);
+  assert.match(homepage, /HP掲載確認待ち/);
+  assert.match(homepage, /1本ずつ確認して保存するまで非表示/);
+  assert.match(homepage, /会員ページを非表示にしてもHPの掲載は止まりません/);
+  assert.match(homepage, /「保存前に確認する」.*「この内容で保存する」/);
+  assert.doesNotMatch(homepage, /一般公開のみ|確認できた動画だけ|確認エラーの解消後/);
   assert.match(homepage, /従来の動画掲載権/);
   assert.match(guide, /href="#hp-video"/);
 });
@@ -47,7 +54,10 @@ test("terms and privacy anchors link the external policies, data flows and conta
   assert.match(terms, /href="privacy.html#youtube"/);
   assert.match(terms, /動画の視聴自体にPortalが料金を課すことはありません/);
   assert.match(privacy, /href="https:\/\/policies.google.com\/privacy"/);
-  assert.match(privacy, /YouTube Data API v3/);
+  assert.match(terms, /公開動画・限定公開動画/);
+  assert.match(privacy, /事前送信しません/);
+  assert.match(privacy, /「同意して読み込む」.*プライバシー強化モード/);
+  assert.doesNotMatch(privacy, /YouTube Data API v3/);
   assert.match(privacy, /動画ID.*IPアドレス.*Cookie/);
   assert.match(privacy, /同意しないとき/);
 });

@@ -249,6 +249,7 @@
             <h2>管理者・担当の方</h2>
             <div class="quick">
               <a href="#applicants">参加申請を承認</a>
+              <a href="#invite-status">招待メールの配信状況</a>
               <a href="#invite-copy">招待の再送・CC・BCC</a>
               <a href="#invite-issue">団員を招待</a>
               <a href="#practice-add">練習を追加</a>
@@ -302,7 +303,7 @@
               <ol>
                 <li>ログイン画面の<strong>「公開団体一覧・参加申請」</strong>から、希望する団体の<strong>「詳細を見る」</strong>を押します。</li>
                 <li><strong>「参加申請」</strong>を押し、必要事項を入力して<strong>「この内容で参加申請する」</strong>を押します。</li>
-                <li><strong>「参加申請を受け付けました」</strong>と出れば申請完了です。招待メールは<strong>団体の承認後</strong>に届きます。迷惑メールフォルダもご確認ください。</li>
+                <li><strong>「参加申請を受け付けました」</strong>と出れば申請完了です。招待メールは<strong>団体の承認後</strong>に送られます。迷惑メールフォルダもご確認ください。</li>
               </ol>
               <p class="tip"><strong>「受付休止」</strong>のときは申請できません。<strong>「団体一覧」</strong>で団体名を確認してください。</p>
               <div class="related"><a href="#invite-delivery">招待メールが届かないとき</a><a href="#invite-login">招待URLから参加する</a></div>
@@ -311,11 +312,11 @@
           <details class="task" id="invite-delivery" data-topic="invite_delivery" open>
             <summary><span>招待メールが届かないとき</span></summary>
             <div class="procedure">
-              <p class="conclusion">参加申請の招待メールは団体の承認後に届きます。申請し直す必要はありません。</p>
+              <p class="conclusion">参加申請の招待メールは団体の承認後に送られます。申請し直す必要はありません。</p>
               <ol>
-                <li>申請に使ったメールアドレスで、<strong>迷惑メールフォルダも含めて団体名で検索</strong>します。</li>
-                <li>申請した団体からの招待か確認し、迷惑メールに入っていたら指定を解除します。本文の<strong>「参加手続きへ進む」</strong>または参加リンクを開きます。</li>
-                <li>承認後も見つからなければ、団体の担当者に<strong>宛先の確認と再送</strong>を依頼します。</li>
+                <li>申請に使ったメールアドレスで、<strong>迷惑メールフォルダも含めて団体名で検索</strong>します。件名の目印は「参加申請が承認されました」または「再送」です。</li>
+                <li>申請した団体からの招待か確認し、迷惑メールに入っていたら指定を解除します。本文の<strong>「入会手続きへ進む」</strong>または参加リンクを開きます。</li>
+                <li>承認後も見つからなければ、団体の担当者に<strong>宛先と配信状況の確認</strong>を依頼し、必要な場合だけ再送をお願いします。</li>
               </ol>
               <p class="attention">参加リンクは申請者ご本人専用です。転送せず、心当たりのない招待は開かないでください。</p>
               <div class="related"><a href="#invite-login">招待URLから参加する</a><a href="#join">参加申請の手順</a></div>
@@ -326,7 +327,7 @@
             <div class="procedure">
               <p class="conclusion">登録済みの方は、ログイン後に<strong>「参加する」</strong>で確定します。</p>
               <ol>
-                <li>招待メールの<strong>「参加手続きへ進む」</strong>または招待URLを開きます。登録済みなら招待先のアドレスで<strong>「ログイン」</strong>。登録画面が出たら<strong>「既存アカウントでログイン」</strong>を選びます。</li>
+                <li>招待メールの<strong>「入会手続きへ進む」</strong>または招待URLを開きます。登録済みなら招待先のアドレスで<strong>「ログイン」</strong>。登録画面が出たら<strong>「既存アカウントでログイン」</strong>を選びます。</li>
                 <li><strong>「団体への参加確認」</strong>で団体名が合っていれば<strong>「参加する」</strong>→<strong>「この団体を開く」</strong>。違うときは<strong>「参加しない」</strong>を押します。</li>
                 <li>初めての方は<strong>「アカウント作成」</strong>で入力して<strong>「登録して参加する」</strong>を押します。招待先のホームが開けば完了です。</li>
               </ol>
@@ -844,8 +845,23 @@
                 <li><strong>「入会申請」</strong>で団体名と申請者を確認します。控えが必要な場合だけ、先に<strong>「CC・BCCを追加」</strong>を開きます。</li>
                 <li><strong>「承認」</strong>を押し、送信結果と<strong>「承認済み・入会手続き待ち」</strong>を確認します。本人の手続きが済むと<strong>「入会済み」</strong>になります。</li>
               </ol>
-              <p class="attention">送信できなかったときは、申請者のメールアドレスを確認し、同じ申請欄から招待メールを送り直します。</p>
+              <p class="attention">届かないときは、再送の前に<a href="#invite-status">招待メールの配信状況</a>と宛先を確認します。</p>
               <div class="related"><a href="#invite-copy">CC・BCCの追加と再送</a><a href="#join-alert">申請の新着通知と担当者設定</a><a href="#invite-login">招待URLから参加する</a></div>
+            </div>
+          </details>
+          <details class="task" id="invite-status" data-topic="invite_status" open>
+            <summary><span>招待メールの配信状況を確認する</span><span class="responsibility">団員管理担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">本人宛ての結果を確認できます。CC・BCCの控えと入会手続きは別です。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「団体管理」</strong>→<strong>「入会希望者管理」</strong>を開きます。</li>
+                <li>承認した方の<strong>「招待メール」</strong>で、直近の状況と「最終送信」「再送回数（記録開始後）」を確認します。最新の結果を見るには画面を更新します。</li>
+                <li><strong>「送信受付済み」</strong>は送信を依頼した段階です。<strong>「配信遅延」</strong>なら再送せず、しばらくお待ちください。</li>
+                <li><strong>「受信サーバーに到着」</strong>でも、受信箱に入ったか、開封したかは分かりません。迷惑メールフォルダも含めて団体名で検索してもらいます。</li>
+                <li><strong>「配信失敗」</strong>は表示された理由と宛先を確認します。<strong>「未確認」</strong>には記録開始前の申請も含まれます。ご本人に確認してから対応します。</li>
+              </ol>
+              <p class="tip">再送回数は、記録開始後に送信を受け付けた再送分です。配信の記録がないときは回数を表示しません。承認後もこの欄が見えないときは、団員管理担当にご相談ください。</p>
+              <div class="related"><a href="#invite-delivery">申請者向けの確認方法</a><a href="#invite-copy">再送とCC・BCC</a><a href="#applicants">申請の承認</a></div>
             </div>
           </details>
           <details class="task" id="invite-copy" data-topic="invite_copy" open>
@@ -860,7 +876,7 @@
               </ol>
               <p class="attention">CCのアドレスは全員に見え、BCCのアドレスは他の受信者に見えません。どちらにも申請者のアドレスと本人専用の参加リンクが届きます。控えを受け取った方は開かず、転送もしないでください。</p>
               <p class="tip">本文に個人名は入りません。再送直後は5分待って一覧を開き直します。入会済みの方には再送できません。招待メールの操作が表示されない場合は団員管理担当に依頼してください。</p>
-              <div class="related"><a href="#applicants">申請を承認する</a><a href="#join-alert">新着通知と担当者設定</a></div>
+              <div class="related"><a href="#invite-status">配信状況の見方</a><a href="#applicants">申請を承認する</a><a href="#join-alert">新着通知と担当者設定</a></div>
             </div>
           </details>
           <details class="task" id="join-alert" data-topic="join_alert" open>
@@ -1027,16 +1043,18 @@
           <details class="task" id="hp-video" data-topic="hp_video" open>
             <summary><span>YouTube動画を公開HPに載せる・外す</span><span class="responsibility">HP編集担当</span></summary>
             <div class="procedure">
-              <p class="conclusion">YouTubeで<strong>「公開」</strong>と確認できた動画だけを団体HPに載せられます。</p>
+              <p class="conclusion">YouTubeの<strong>公開動画と限定公開動画</strong>を団体HPに掲載できます。</p>
               <ol>
                 <li><strong>「メニュー」</strong>→<strong>「団体管理」</strong>→<strong>「公開プロフィール」</strong>で<strong>「動画」</strong>を探します。</li>
-                <li>登録済みの動画で<strong>「公開HPに掲載する」</strong>を選びます。新たに載せるときは動画と紹介文の公開許可を確認してチェックを入れます。</li>
+                <li>動画の<strong>「公開HPに掲載する」</strong>を選びます。<strong>「HP掲載確認待ち」</strong>の動画は選択済みです。</li>
+                <li><strong>「YouTube動画を開く」</strong>で内容を確認します。動画ごとに<strong>「この動画と紹介文を、団員以外にも公開する許可を確認しました。」</strong>にチェックを入れます。</li>
                 <li><strong>「保存前に確認する」</strong>で公開内容を読み、<strong>「この内容で保存する」</strong>を押します。</li>
                 <li><strong>「公開用Webページを開く」</strong>で動画の掲載を確認します。外すときは<strong>「公開HPに掲載する」</strong>のチェックを外し、もう一度確認・保存します。</li>
               </ol>
-              <p class="tip">限定公開・非公開・公開状態を確認できない動画は表示されません。会員ページを非表示にしてもHPの掲載は止まりません。</p>
+              <p class="attention">限定公開でも、URLを知っている人は誰でも視聴・再共有できます。HPに掲載すると、団員以外の方にも動画のURLが分かります。</p>
+              <p class="tip">以前から掲載を選んでいた動画は、HP編集担当者が1本ずつ確認して保存するまで非表示です。再掲載すると、紐づく公演記録や公開アルバムにも動画が再表示される場合があります。</p>
               <p class="tip">掲載できるのは、スーパープレミアムまたは従来の動画掲載権を持つ団体です。「動画」がない場合はプランとHP編集権限を確認します。公開プロフィールの表示もオンにしてください。</p>
-              <p class="attention">一時的な確認エラーの解消後やYouTubeで「公開」に戻したときに再表示される場合があります。掲載をやめるときは必ずチェックを外して保存します。公演記録や公開アルバムの関連動画も確認してください。</p>
+              <p class="tip">会員ページを非表示にしてもHPの掲載は止まりません。YouTubeの公開設定を変えても、HPの題名や紹介文は自動では消えません。</p>
               <div class="related"><a href="#video-edit">動画を登録する</a><a href="#hp-permissions">HP編集権限</a><a href="#hp-archive">公演記録に添える</a><a href="#hp-top">トップの素材</a></div>
             </div>
           </details>
@@ -1187,9 +1205,9 @@
                 <li><strong>「YouTube動画を開く」</strong>を押し、説明を読みます。同意する場合は<strong>「同意して読み込む」</strong>を押します。</li>
                 <li>YouTubeの再生ボタンを押し、映像が始まれば完了です。<strong>「閉じる」</strong>で元の画面に戻れます。</li>
               </ol>
-              <p class="tip">「ここでは再生できません」と表示されたら<strong>「YouTubeで見る」</strong>を押します。一覧にないときは検索語を消し、<strong>「すべてのカテゴリ」</strong>に戻して検索します。</p>
+              <p class="tip">ページ内で再生できないときは、プレーヤーの下の<strong>「YouTubeで見る」</strong>を押します。一覧にないときは検索語を消し、<strong>「すべてのカテゴリ」</strong>に戻して検索します。</p>
               <p class="attention">同意後は、再生前でも端末情報などがGoogleに送られる場合があります。YouTube内の広告は有料プランでも表示される場合があります。</p>
-              <p class="tip">子ども向けの動画や埋め込みできるか確認できない動画は、YouTubeでご覧ください。リンクも出ない場合は画面を更新し、団体の担当者にご確認ください。</p>
+              <p class="tip">投稿者の設定や年齢制限などにより、ページ内で再生できない場合があります。リンクも出ない場合は画面を更新し、団体の担当者にご確認ください。</p>
               <div class="related"><a href="#video-edit">動画を登録する</a><a href="#video-mail">動画の通知</a><a href="privacy.html#youtube">動画を開くときの情報送信</a></div>
             </div>
           </details>
@@ -1205,7 +1223,7 @@
               </ol>
               <p class="attention">限定公開でも、URLを知る人は団体外や退団後に視聴・再共有できます。外部に知られて困る動画は登録しないでください。</p>
               <p class="tip">第三者の動画は正規の投稿元を確認し、無断転載の疑いがあるものは避けます。自団体の動画は楽曲・編曲の権利、出演者や未成年者の保護者の許可、観客の映り込みを確認します。</p>
-              <p class="tip">追加や編集ができない場合は管理者に動画の編集権限を確認します。HP掲載中でURLを変えられないときは、HP編集担当に掲載解除を依頼します。別の動画に差し替えると掲載は止まります。</p>
+              <p class="tip">追加や編集ができない場合は管理者に動画の編集権限を確認します。HP掲載中や掲載確認待ちでURLを変えられないときは、HP編集担当に掲載解除を依頼します。別の動画に差し替えると掲載は止まります。</p>
               <div class="related"><a href="#video-remove">動画の登録を削除する</a><a href="#hp-video">公開HPへの掲載と解除</a><a href="terms.html#youtube">動画共有の利用条件</a></div>
             </div>
           </details>
