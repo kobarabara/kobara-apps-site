@@ -207,7 +207,7 @@ article header p::after { margin: 0 0 0 .45em; transform: scaleX(-1); }
   font-weight: bold;
   text-decoration: none;
 }
-.blog img { width: 36%; height: auto; border-radius: 10px; }
+.blog img { width: 36%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 40%; border-radius: 10px; }
 .blog > a { box-shadow: 0 5px 24px #9b72341a; border: 1px solid #f7dfad; }
 @media (max-width: 600px) {
   .blog { max-width: 480px; }
