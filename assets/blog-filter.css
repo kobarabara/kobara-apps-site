@@ -5,3 +5,28 @@
 #browse button[aria-pressed=true]{color:white;background:#09685d}
 #count{font-size:14px;margin-top:20px;color:#586372}
 .blog a[hidden]{display:none!important}
+
+@media (min-width: 741px) {
+  body { --container: 1420px; }
+  .container { width: min(93%, var(--container)); }
+  h1 { margin: 32px auto 24px; }
+  #browse:not([hidden]) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    max-width: none;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #dfe3da;
+  }
+  #themes, #count { margin: 0; }
+  #count { margin-left: auto; }
+  #browse button { margin: 3px 3px 3px 0; }
+  #browse button:hover { border-color: #09685d; }
+}
+@media (min-width: 1024px) {
+  #themes { border-left: 1px solid #d1d9ce; padding-left: 22px; }
+}
+@media (min-width: 1360px) {
+  .blog { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

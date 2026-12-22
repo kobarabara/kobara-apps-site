@@ -231,3 +231,34 @@ article header p::after { margin: 0 0 0 .45em; transform: scaleX(-1); }
 #measurement-settings #measurement-status{font-weight:bold;font-size:16px}
 #measurement-settings button:disabled{opacity:.6}
 #measurement-settings li{margin:5px 0}
+
+/* Keep the existing single-column phone layout. */
+@media (min-width: 741px) {
+  .blog {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    max-width: none;
+    margin-top: 1.25rem;
+  }
+  .blog-heading { grid-column: 1 / -1; }
+  .blog > a + a { margin-top: 0; }
+  .blog > a {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 13px 13px 19px;
+    line-height: 1.65;
+    color: #163454;
+  }
+  .blog img { width: 100%; }
+  .blog > a > span { padding: 0 4px; overflow-wrap: anywhere; text-wrap: balance; }
+  .blog .subtitle { display: block; text-wrap: balance; font-size: 0.9em; }
+  .blog span:has(.subtitle) br { display: none; }
+  .blog > a.arrange-link { color: #163454; }
+  .blog small { color: #09685d; margin-bottom: 5px; }
+  .blog > a:is(:hover, :focus-visible) { border-color: #68b3aa; box-shadow: 0 6px 22px #0c675916; }
+}
+@media (min-width: 1024px) {
+  .blog { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
