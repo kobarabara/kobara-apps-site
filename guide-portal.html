@@ -237,6 +237,7 @@
             <h2>団員・参加する方</h2>
             <div class="quick">
               <a href="#join">参加申請</a>
+              <a href="#invite-delivery">招待メールが届かない</a>
               <a href="#invite-login">招待後のログイン</a>
               <a href="#attendance">出欠を登録</a>
               <a href="#score-download">楽譜を開く</a>
@@ -260,6 +261,8 @@
         <nav class="mail-links" aria-label="メールの種類">
           <h2>メールを送る目的で選ぶ</h2>
           <a href="#notice-mail">掲示板の連絡</a><a href="#score-mail">楽譜の通知</a>
+          <a href="#video-mail">動画の通知</a><a href="#mail-proxy">代理送信</a>
+          <a href="#mail-senders">外部関係者の登録</a><a href="#mail-history">送信履歴</a>
           <a href="#attendance-mail">出欠の未登録</a><a href="#survey-remind">アンケートの再通知</a>
         </nav>
         <p class="hint">スマホでは「☰ メニュー」を開きます。「日常の確認」「連絡・共有」「団体管理」はメニュー内の見出しです。PCでは上部のリンクも使えます。</p>
@@ -299,10 +302,23 @@
               <ol>
                 <li>ログイン画面の<strong>「公開団体一覧・参加申請」</strong>から、希望する団体の<strong>「詳細を見る」</strong>を押します。</li>
                 <li><strong>「参加申請」</strong>を押し、必要事項を入力して<strong>「この内容で参加申請する」</strong>を押します。</li>
-                <li><strong>「参加申請を受け付けました」</strong>と出れば申請完了です。承認後は招待URLを開きます。</li>
+                <li><strong>「参加申請を受け付けました」</strong>と出れば申請完了です。招待メールは<strong>団体の承認後</strong>に届きます。迷惑メールフォルダもご確認ください。</li>
               </ol>
               <p class="tip"><strong>「受付休止」</strong>のときは申請できません。<strong>「団体一覧」</strong>で団体名を確認してください。</p>
-              <div class="related"><a href="#invite-login">招待URLから参加する</a><a href="#mail-help">団体のメールが届かないとき</a></div>
+              <div class="related"><a href="#invite-delivery">招待メールが届かないとき</a><a href="#invite-login">招待URLから参加する</a></div>
+            </div>
+          </details>
+          <details class="task" id="invite-delivery" data-topic="invite_delivery" open>
+            <summary><span>招待メールが届かないとき</span></summary>
+            <div class="procedure">
+              <p class="conclusion">参加申請の招待メールは団体の承認後に届きます。申請し直す必要はありません。</p>
+              <ol>
+                <li>申請に使ったメールアドレスで、<strong>迷惑メールフォルダも含めて団体名で検索</strong>します。</li>
+                <li>申請した団体からの招待か確認し、迷惑メールに入っていたら指定を解除します。本文の<strong>「参加手続きへ進む」</strong>または参加リンクを開きます。</li>
+                <li>承認後も見つからなければ、団体の担当者に<strong>宛先の確認と再送</strong>を依頼します。</li>
+              </ol>
+              <p class="attention">参加リンクは申請者ご本人専用です。転送せず、心当たりのない招待は開かないでください。</p>
+              <div class="related"><a href="#invite-login">招待URLから参加する</a><a href="#join">参加申請の手順</a></div>
             </div>
           </details>
           <details class="task" id="invite-login" data-topic="invite" open>
@@ -310,7 +326,7 @@
             <div class="procedure">
               <p class="conclusion">登録済みの方は、ログイン後に<strong>「参加する」</strong>で確定します。</p>
               <ol>
-                <li>届いた招待URLを開きます。登録済みなら招待先のアドレスで<strong>「ログイン」</strong>。登録画面が出たら<strong>「既存アカウントでログイン」</strong>を選びます。</li>
+                <li>招待メールの<strong>「参加手続きへ進む」</strong>または招待URLを開きます。登録済みなら招待先のアドレスで<strong>「ログイン」</strong>。登録画面が出たら<strong>「既存アカウントでログイン」</strong>を選びます。</li>
                 <li><strong>「団体への参加確認」</strong>で団体名が合っていれば<strong>「参加する」</strong>→<strong>「この団体を開く」</strong>。違うときは<strong>「参加しない」</strong>を押します。</li>
                 <li>初めての方は<strong>「アカウント作成」</strong>で入力して<strong>「登録して参加する」</strong>を押します。招待先のホームが開けば完了です。</li>
               </ol>
@@ -643,7 +659,7 @@
               <p class="conclusion">団体が宛先を選びます。団員本人がメール通知を切り替える設定はありません。退団・休団中の人には団員向けメールを送りません。</p>
               <ol>
                 <li><strong>「メニュー」</strong>→<strong>「マイページ」</strong>で団体名と<strong>「自分の登録情報」</strong>のメールアドレスを確認します。</li>
-                <li>掲示板・楽譜は送信時に選んだ人、出欠は選んだ未登録者が対象です。</li>
+                <li>掲示板・楽譜・動画は送信時に選んだ人、出欠は選んだ未登録者が対象です。</li>
                 <li>アンケートは公開前に決めた回答対象者、再通知はその中の未回答者が対象です。宛先については送信した担当者に確認してください。</li>
               </ol>
               <p class="tip">メール未登録の人には届きません。宛先を絞っても、掲示板の本文は団員全員に見えます。</p>
@@ -653,10 +669,10 @@
           <details class="task" id="mail-help" data-topic="mail_help" open>
             <summary><span>団体のメールが届かないとき</span></summary>
             <div class="procedure">
-              <p class="conclusion">通知メールが届かなくても、団体の画面で内容を確認できます。</p>
+              <p class="conclusion">入会前の方は<a href="#invite-delivery">招待メールが届かないとき</a>をご覧ください。入会済みの方は、団体の画面で通知内容を確認できます。</p>
               <ol>
                 <li><strong>「メニュー」</strong>→<strong>「マイページ」</strong>→<strong>「自分の登録情報」</strong>でメールアドレスを確認します。</li>
-                <li>迷惑メールと受信拒否設定を確認します。お知らせは<strong>「ホーム」</strong>、楽譜は<strong>「楽譜一覧」</strong>を開きます。</li>
+                <li>迷惑メールと受信拒否設定を確認します。お知らせは<strong>「ホーム」</strong>、楽譜は<strong>「楽譜一覧」</strong>、動画は<strong>「動画」</strong>を開きます。</li>
                 <li>アンケートは<strong>「メニュー」</strong>の<strong>「連絡・共有」</strong>→<strong>「アンケート」</strong>で、回答依頼があるか確認します。</li>
               </ol>
               <p class="tip">見つからなければ団体名と通知の種類を管理者へ伝えます。招待の場合は、招待先のアドレスを管理者と確認してください。</p>
@@ -679,14 +695,14 @@
           <details class="task" id="notice-mail" data-topic="notice_edit" open>
             <summary><span>掲示板から団員にメールを送る</span><span class="responsibility">連絡板担当</span></summary>
             <div class="procedure">
-              <p class="conclusion">Standard以上では、通知先を選んで保存するとメールが送られます。掲示板の本文は団員全員に見えます。</p>
+              <p class="conclusion">メールの宛先を絞っても、掲示板の本文は団員全員に見えます。</p>
               <ol>
-                <li><strong>「メニュー」</strong>→<strong>「ホーム」</strong>の<strong>「掲示板」</strong>で<strong>「編集」</strong>を押します。空のときは<strong>「お知らせを編集」</strong>です。</li>
-                <li>本文を入力し、<strong>「通知先」</strong>で<strong>「全員」</strong><strong>「パート指定」</strong><strong>「個人指定」</strong>などを選びます。<strong>「通知するメンバー」</strong>で宛先を調整します。</li>
-                <li><strong>「実際のメール送信対象」</strong>の名前と人数を確認し、<strong>「保存」</strong>を押します。ホームで内容と通知送信数を確認します。</li>
+                <li><strong>「ホーム」</strong>→<strong>「掲示板」</strong>で<strong>「編集」</strong>を押します。空のときは<strong>「お知らせを編集」</strong>です。</li>
+                <li>本文を入力し、<strong>「通知先」</strong>を選びます。<strong>「通知するメンバー」</strong>で宛先を調整します。</li>
+                <li><strong>「送信内容を確認」</strong>で宛先と本文を確認し、<strong>「保存して通知を送信する」</strong>を押します。ホームで掲示内容と送信数を確認します。</li>
               </ol>
-              <p class="attention">掲載だけなら<strong>「送らない」</strong>を選びます。選択した在籍者でメール登録済みの人に送ります。中止は<strong>「練習予定一覧へ戻る」</strong>です。</p>
-              <div class="related"><a href="#notice-post">Freeで掲示板に掲載する</a><a href="#mail-plan">メールのボタンが出ないとき</a><a href="#mail-help">団体のメールが届かないとき</a></div>
+              <p class="tip">掲載だけなら<strong>「送らない」</strong>→<strong>「保存」</strong>です。確認画面からは<strong>「修正する」</strong>で戻れます。</p>
+              <div class="related"><a href="#mail-proxy">代理送信</a><a href="#mail-review">送信前の確認</a><a href="#mail-history">送信履歴</a><a href="#notice-post">掲載だけにする</a><a href="#mail-plan">送信できないとき</a></div>
             </div>
           </details>
           <details class="task" id="notice-post" data-topic="notice_post" open>
@@ -698,21 +714,94 @@
                 <li>本文を入力し、全員に公開してよい内容か確認します。</li>
                 <li><strong>「保存」</strong>を押し、ホームの掲示板に内容が出れば完了です。</li>
               </ol>
-              <p class="tip">掲載をやめるときは<strong>「練習予定一覧へ戻る」</strong>を押します。団員へのメールはStandard以上で利用できます。</p>
+              <p class="tip">掲載をやめるときは<strong>「ホームへ戻る」</strong>を押します。団員へのメールはStandard以上で利用できます。</p>
               <div class="related"><a href="#mail-plan">メールのボタンが出ないとき</a><a href="#home">掲示板と練習予定を見る</a></div>
             </div>
           </details>
           <details class="task" id="score-mail" data-topic="score_notify" open>
             <summary><span>楽譜の登録をメールで知らせる</span><span class="responsibility">楽譜担当</span></summary>
             <div class="procedure">
-              <p class="conclusion">Standard以上の楽譜担当者が、公開中の曲を選んで通知できます。</p>
+              <p class="conclusion">Standard以上の楽譜担当者が、複数の曲をまとめて通知できます。</p>
               <ol>
-                <li><strong>「メニュー」</strong>→<strong>「楽譜一覧」</strong>を開き、曲が表示されたら<strong>「楽譜のアップロード通知」</strong>を押します。</li>
-                <li>公開中の曲と<strong>「通知先」</strong>を選びます。送らない人のチェックを外し、<strong>「実際のメール送信対象」</strong>の名前と人数を確認します。</li>
-                <li><strong>「通知を送信する」</strong>を押し、確認に進みます。一覧で送信数を確認します。</li>
+                <li><strong>「楽譜一覧」</strong>→<strong>「楽譜のアップロード通知」</strong>を押します。</li>
+                <li>公開中の曲を選び、必要なら<strong>「コメント（任意）」</strong>を入力します。<strong>「通知先」</strong>を選び、送らない人のチェックを外します。</li>
+                <li><strong>「送信内容を確認」</strong>で宛先と文面を確認し、<strong>「通知を送信する」</strong>を押します。一覧で送信数を確認します。</li>
               </ol>
-              <p class="tip">中止は<strong>「楽譜一覧へ戻る」</strong>。曲が出ない場合は<strong>「表示中」</strong>と検索条件を確認します。選択した在籍者でメール登録済みの人に送ります。</p>
-              <div class="related"><a href="#score-upload">Standard・Premiumで新しい曲を登録する</a><a href="#mail-help">団体のメールが届かないとき</a></div>
+              <p class="tip">コメントは今回のメールだけに入ります。変更は<strong>「修正する」</strong>、中止は<strong>「楽譜一覧へ戻る」</strong>です。</p>
+              <p class="tip">コメントは500文字以内で改行できます。空欄ならメールにコメント欄は出ません。</p>
+              <div class="related"><a href="#mail-proxy">代理送信</a><a href="#mail-review">送信前の確認</a><a href="#mail-history">送信履歴</a><a href="#score-upload">楽譜を登録する</a></div>
+            </div>
+          </details>
+          <details class="task" id="video-mail" data-topic="video_notify" open>
+            <summary><span>動画の共有をメールで知らせる</span><span class="responsibility">動画担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">Standard以上の動画担当者が、会員向けの動画をまとめて通知できます。</p>
+              <ol>
+                <li><strong>「動画」</strong>→<strong>「動画の共有通知」</strong>を押します。</li>
+                <li>表示中の動画を選び、必要なら<strong>「コメント（任意）」</strong>を入力します。<strong>「通知先」</strong>を選び、送らない人のチェックを外します。</li>
+                <li><strong>「送信内容を確認」</strong>で宛先と文面を確認し、<strong>「通知を送信する」</strong>を押します。動画一覧で送信数を確認します。</li>
+              </ol>
+              <p class="tip">コメントは今回のメールだけに入ります。届くのは会員用の一覧へのリンクです。動画がないときは<strong>「動画一覧へ戻る」</strong>から表示設定を確認します。</p>
+              <p class="tip">コメントは500文字以内で改行できます。空欄ならメールにコメント欄は出ません。</p>
+              <p class="attention">限定公開の動画も、YouTubeのURLはコメントやタイトルに貼らず、会員用の動画一覧から案内してください。</p>
+              <div class="related"><a href="#mail-proxy">代理送信</a><a href="#mail-review">送信前の確認</a><a href="#mail-history">送信履歴</a><a href="#video-edit">動画を登録する</a><a href="#video">動画の再生方法</a></div>
+            </div>
+          </details>
+          <details class="task" id="mail-proxy" data-topic="mail_proxy" open>
+            <summary><span>依頼者の名前で代理送信する</span><span class="responsibility">各機能の編集担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">依頼者は同じ団体の在籍団員か、登録済みの外部関係者から選びます。</p>
+              <ol>
+                <li>担当する通知画面で<strong>「通知先」</strong>を選び、<strong>「代理で送信する」</strong>を選びます。</li>
+                <li><strong>「送信者（依頼者）」</strong>を選び、<strong>「送信内容を確認」</strong>で差出人と署名の両方を確認します。</li>
+                <li>依頼を受けたことにチェックを入れて送信します。送信後に件数を確認します。</li>
+              </ol>
+              <p class="tip">代理送信者には操作中の名前が入ります。依頼者がいなければ<strong>「修正する」</strong>で戻り、外部関係者の登録を管理者に依頼します。</p>
+              <p class="tip">本人送信は「自分の名前で送信する」を選びます。署名の例をご覧ください。<br>本人送信　<strong>送信者　</strong>田中 花子<br>代理送信　<strong>送信者：</strong>田中 花子（<strong>代理送信　</strong>佐藤 太郎）</p>
+              <div class="related"><a href="#mail-senders">外部関係者の登録</a><a href="#mail-review">送信内容を確認する</a></div>
+            </div>
+          </details>
+          <details class="task" id="mail-senders" data-topic="mail_senders" open>
+            <summary><span>代理送信の外部関係者を登録する</span><span class="responsibility">オーナー・管理者</span></summary>
+            <div class="procedure">
+              <p class="conclusion">オーナー・管理者が、代理送信を依頼する先生などの氏名を登録します。</p>
+              <ol>
+                <li><strong>「メニュー」</strong>→<strong>「マスタ管理」</strong>→<strong>「代理送信の外部関係者」</strong>を開きます。</li>
+                <li>本人の同意を得て<strong>「氏名」</strong>を入力し、<strong>「登録する」</strong>を押します。</li>
+                <li><strong>「登録済みの外部関係者」</strong>に表示されたら完了です。</li>
+              </ol>
+              <p class="tip">削除は<strong>「登録を解除」</strong>→<strong>「解除を確定する」</strong>です。メールアドレスや会員権限は追加されません。</p>
+              <p class="attention">登録を解除すると履歴の氏名は非表示になります。すでに届いたメールの署名は変わりません。</p>
+              <div class="related"><a href="#mail-proxy">代理送信の方法</a></div>
+            </div>
+          </details>
+          <details class="task" id="mail-review" data-topic="mail_review" open>
+            <summary><span>送信前に文面を確認する</span><span class="responsibility">各機能の編集担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">確認画面を開いただけでは送信されません。</p>
+              <ol>
+                <li><strong>「実際のメール送信対象」</strong>と件数、差出人、件名、本文、末尾の署名を確認します。</li>
+                <li>訂正は<strong>「修正する」</strong>を押します。代理送信では依頼を受けたことを確認します。</li>
+                <li>内容が正しければ画面下の送信ボタンを一度だけ押します。送信数が表示されます。</li>
+              </ol>
+              <p class="tip">確認後に宛先や内容が変わったときは、もう一度確認してください。</p>
+              <p class="tip">「全員」「出欠登録メンバー」「パート指定」「個人指定」から選べます。メール未登録の人は除外し、同じアドレスには1通だけ送ります。</p>
+              <p class="tip">「送信内容を確認」から30分を過ぎたら、送る前にもう一度内容を確認します。</p>
+              <div class="related"><a href="#notice-mail">掲示板の連絡</a><a href="#score-mail">楽譜の通知</a><a href="#video-mail">動画の通知</a></div>
+            </div>
+          </details>
+          <details class="task" id="mail-history" data-topic="mail_history" open>
+            <summary><span>送信履歴を確認する</span><span class="responsibility">各機能の編集担当</span></summary>
+            <div class="procedure">
+              <p class="conclusion">自分が編集できる機能の送信履歴を確認できます。</p>
+              <ol>
+                <li>担当する通知の入力画面を開き、上部の<strong>「送信履歴」</strong>を押します。</li>
+                <li>日時、送信者、代理送信者、内容と送信件数を確認します。</li>
+                <li>一部送信や送信失敗の場合、再送前に担当者間で受信状況を確認します。</li>
+              </ol>
+              <p class="tip">宛先の一覧やコメントは履歴に残りません。件数は受信や開封を保証しません。</p>
+              <p class="tip">この機能の導入後に送った通知を表示します。通知のコメントや宛先アドレスは履歴に保存しません。</p>
+              <div class="related"><a href="#mail-help">メールが届かないとき</a></div>
             </div>
           </details>
           <details class="task" id="attendance-mail" data-topic="attendance_notify" open>
@@ -1098,10 +1187,10 @@
                 <li><strong>「YouTube動画を開く」</strong>を押し、説明を読みます。同意する場合は<strong>「同意して読み込む」</strong>を押します。</li>
                 <li>YouTubeの再生ボタンを押し、映像が始まれば完了です。<strong>「閉じる」</strong>で元の画面に戻れます。</li>
               </ol>
-              <p class="tip">再生枠が出ないときは<strong>「YouTubeで見る」</strong>があれば開きます。一覧にないときは検索語を消し、<strong>「すべてのカテゴリ」</strong>に戻して検索します。</p>
+              <p class="tip">「ここでは再生できません」と表示されたら<strong>「YouTubeで見る」</strong>を押します。一覧にないときは検索語を消し、<strong>「すべてのカテゴリ」</strong>に戻して検索します。</p>
               <p class="attention">同意後は、再生前でも端末情報などがGoogleに送られる場合があります。YouTube内の広告は有料プランでも表示される場合があります。</p>
               <p class="tip">子ども向けの動画や埋め込みできるか確認できない動画は、YouTubeでご覧ください。リンクも出ない場合は画面を更新し、団体の担当者にご確認ください。</p>
-              <div class="related"><a href="#video-edit">動画を登録する</a><a href="privacy.html#youtube">動画を開くときの情報送信</a></div>
+              <div class="related"><a href="#video-edit">動画を登録する</a><a href="#video-mail">動画の通知</a><a href="privacy.html#youtube">動画を開くときの情報送信</a></div>
             </div>
           </details>
           <details class="task" id="video-edit" data-topic="video_edit" open>
@@ -1235,7 +1324,7 @@
                 <tr><th scope="row">AI相談</th><td colspan="2">サポーター本人</td><td>団員全員</td></tr>
               </tbody>
             </table>
-            <p><strong>全プラン共通</strong>　団員管理、練習予定、出欠、掲示板、アンケート、<a href="#video">団員向けのYouTube動画共有</a>を使えます。</p>
+            <p><strong>全プラン共通</strong>　団員管理、練習予定、出欠、掲示板、アンケート、<a href="#video">団員向けのYouTube動画共有</a>を使えます。<a href="#video-mail">動画のメール通知</a>はStandard以上です。</p>
             <p class="aside-text">動画一覧と再生画面にはPortal独自の広告を表示しません。YouTube内の広告は、プランやサポーター加入にかかわらず表示される場合があります。</p>
             <div class="profile-use" id="hp-plans">
               <h3>団体HPに何を載せたいですか？</h3>
