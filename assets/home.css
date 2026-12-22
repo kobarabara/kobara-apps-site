@@ -262,3 +262,32 @@ article header p::after { margin: 0 0 0 .45em; transform: scaleX(-1); }
 @media (min-width: 1024px) {
   .blog { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Ads are served only on the app homepage. Keep artwork unobscured. */
+.site-footer-ads:has(.site-ad-card) {
+  margin-top: 36px;
+  border-top: 1px solid #dedfd8;
+  padding-top: 26px;
+}
+.site-ad-card__body::before {
+  content: "広告";
+  display: block;
+  width: fit-content;
+  padding: 2px 8px;
+  border: 1px solid #cfcfc8;
+  border-radius: 5px;
+  color: #535c66;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+.site-ad-card.is-footer-100 .site-ad-card__body { align-self: center; }
+@media (min-width: 981px) {
+  .site-side-column:not(:empty) { align-content: start; }
+  .app-selection:has(.site-ad-card) .catalog { align-self: start; }
+}
+@media (min-width: 1280px) {
+  main:has(#site-side-ads .site-ad-card) .blog {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
