@@ -6,7 +6,7 @@
   </url>
 
   <url>
-    <loc>https://apps.kobaracreative.com/schedule.html</loc>
+    <loc>https://apps.kobaracreative.com/schedule</loc>
   </url>
 
   <url>
@@ -51,4 +51,7 @@
   <url>
     <loc>https://apps.kobaracreative.com/blog/schedule-meeting</loc>
   </url>
+  <url><loc>https://apps.kobaracreative.com/party-games</loc></url>
+  <url><loc>https://apps.kobaracreative.com/roulette</loc></url>
+  <url><loc>https://apps.kobaracreative.com/meeting-roles</loc></url>
 </urlset>

@@ -1,103 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Kobara Schedule｜ログイン不要の日程調整ツール</title>
-  <meta name="description" content="ログイン不要で使える日程調整ツール。候補日を作成し、参加者が回答して、予定を見やすく整理できます。">
-  <link rel="canonical" href="https://apps.kobaracreative.com/schedule.html">
-
-  <meta property="og:title" content="Kobara Schedule｜ログイン不要の日程調整ツール">
-  <meta property="og:description" content="候補日を共有して、参加者の回答をまとめて確認できるシンプルな日程調整ツール">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://apps.kobaracreative.com/schedule.html">
-
-  <link rel="stylesheet" href="assets/site-footer-center.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ログイン不要の日程調整｜飲み会や会議の候補日を投票｜Kobara Schedule</title>
+<meta name="description" content="飲み会や会議の候補日を共有して、参加者がスマホで投票。主催者の設定により、メールアドレスを集めずに日程調整できます。">
+<link rel="canonical" href="https://apps.kobaracreative.com/schedule">
+<meta property="og:title" content="ログイン不要の日程調整｜飲み会や会議の候補日を投票｜Kobara Schedule">
+<meta property="og:description" content="飲み会や会議の候補日を共有して、参加者がスマホで投票。主催者の設定により、メールアドレスを集めずに日程調整できます。">
+<meta property="og:url" content="https://apps.kobaracreative.com/schedule">
+<meta property="og:image" content="https://apps.kobaracreative.com/assets/arrange-party.webp">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site-footer-center.css">
+<link rel="stylesheet" href="assets/schedule-tools.css">
 </head>
-
-<body data-page="schedule.html">
-  <div class="site-shell">
-    <div id="site-header"></div>
-
-    <main class="site-main">
-      <div class="container">
-
-        <section class="section">
-          <div class="hero-main">
-            <span class="eyebrow">Simple scheduling tool</span>
-            <h1 class="section-title">Kobara Schedule</h1>
-            <p class="section-lead">
-              ログイン不要で使える、シンプルな日程調整ツールです。
-              候補日を出して共有し、参加者の回答をまとめて確認できます。
-            </p>
-
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="https://schedule-engine-kobarabara-412f5655eb4f.herokuapp.com/scheduler/">直接開く</a>
-              <a class="btn btn-secondary" href="index.html">トップへ戻る</a>
-            </div>
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="apps-grid">
-            <article class="app-card">
-              <h2>できること</h2>
-              <ul class="app-points">
-                <li>候補日をまとめて登録</li>
-                <li>共有URLで参加者に案内</li>
-                <li>参加者が回答</li>
-                <li>結果を一覧で確認</li>
-                <li>確定後の出欠確認にも対応</li>
-              </ul>
-            </article>
-
-            <article class="app-card">
-              <h2>こんな場面に</h2>
-              <ul class="app-points">
-                <li>少人数の打ち合わせ</li>
-                <li>趣味の集まり</li>
-                <li>練習日やイベント候補の調整</li>
-                <li>グループ内の予定整理</li>
-              </ul>
-            </article>
-          </div>
-        </section>
-
-        <section class="section">
-          <article class="info-card">
-            <h2>使い方の流れ</h2>
-
-            <div class="apps-grid">
-              <article class="app-card">
-                <h3>1. 候補日を登録</h3>
-                <p>日程候補をまとめて作成します。</p>
-              </article>
-
-              <article class="app-card">
-                <h3>2. URLを共有</h3>
-                <p>参加者に共有して回答してもらいます。</p>
-              </article>
-
-              <article class="app-card">
-                <h3>3. 結果を確認</h3>
-                <p>参加しやすい日程を見やすく確認できます。</p>
-              </article>
-
-              <article class="app-card">
-                <h3>4. 日程を整理</h3>
-                <p>必要に応じて確定後の出欠確認にも使えます。</p>
-              </article>
-            </div>
-          </article>
-        </section>
-
-      </div>
-    </main>
-
-    <div id="site-footer"></div>
-  </div>
-
-  <script src="assets/layout-footer-center.js?v=measurement1"></script>
-</body>
-</html>
+<body data-page="schedule.html"><div class="site-shell">
+<div id="site-header"></div>
+<main class="tools">
+<nav class="navs" aria-label="目的別ガイド"><a href="party-games">宴会ネタ</a><a href="roulette">ルーレット共有</a><a href="meeting-roles">会議の役割決め</a><a href="schedule" aria-current="page">日程調整</a></nav>
+<div class="intro">
+<div><small>Kobara Schedule</small><h1>みんなが集まれる日を<br>リンクひとつで。</h1><p>飲み会や会議の候補日を共有して、参加者がスマホで投票。主催者の設定により、メールアドレスを集めずに日程調整できます。</p><a class="go" href="https://schedule-engine-kobarabara-412f5655eb4f.herokuapp.com/scheduler/">候補日を選ぶ　→</a></div>
+<img src="assets/arrange-party.webp" alt="" width="1024" style="height:auto">
+</div>
+<h2>お店を予約するまでの３ステップ</h2>
+<div class="steps"><section><div class="num">01　幹事</div><h3>候補日を登録</h3><p>イベント名と主催者名を入力し、カレンダーで候補日を選択。時刻が未定なら空欄のまま進めます。</p></section>
+<section><div class="num">02　参加者</div><h3>招待リンクから投票</h3><p>幹事は公開範囲を確認して投票を開始し、参加者用リンクをグループへ。参加者は「投票する・修正する」から都合のよい日を回答します。</p></section>
+<section><div class="num">03　幹事</div><h3>日程を確定</h3><p>回答がそろったら日ごとの参加状況を比べ、開催日を確定します。予約人数が必要なら、確定後に出欠も確認できます。</p></section>
+</div>
+<h2>メールアドレスなしで回答してもらうには？</h2><p>主催者が「名前だけでの参加」を許可し、参加者のメールアドレスを必須にしない設定で始めます。主催者コードは参加者に送らず、控えを手元に保管してください。</p><div class="sample"><h3>グループに送る案内文</h3><pre>新年会の候補日を３つ用意しました。
+金曜日までに、参加できる日をすべて教えてください。
+同じ名字の方は下の名前もお願いします。
+参加者用リンク → </pre><button type="button" hidden>コピーする</button><span role="status"></span></div><p>案内文の末尾に参加者用リンクを貼り、日程や締切を書き換えてお使いください。</p><a href="party-games">日程が決まったら、宴会の余興を選ぶ →</a>
+<div class="links"><a class="go" href="https://schedule-engine-kobarabara-412f5655eb4f.herokuapp.com/scheduler/">候補日を選ぶ　→</a><a href="blog/kobara-arrange">飲み会の幹事を任されたら</a></div>
+<nav class="navs" aria-label="関連する使い方"><a href="party-games">宴会ネタ</a><a href="roulette">ルーレット共有</a><a href="meeting-roles">会議の役割決め</a><a href="schedule" aria-current="page">日程調整</a></nav>
+</main>
+<div id="site-footer"></div></div>
+<script src="assets/layout-footer-center.js?v=measurement1"></script>
+<script src="assets/schedule-copy.js"></script>
+</body></html>

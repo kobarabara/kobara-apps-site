@@ -1,0 +1,24 @@
+.tools{max-width:1050px;width:92%;margin:32px auto 65px;color:#1e3152;font-size:17px;line-height:1.85}
+.tools a{color:#214da2;font-weight:bold;text-underline-offset:4px}
+.tools .navs{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:15px;margin:20px 0}
+.tools .navs a[aria-current]{color:#7133a4;text-decoration-thickness:3px}
+.tools .intro{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:28px;background:linear-gradient(115deg,#fff1d7,#fff9f4 46%,#eee9ff);padding:clamp(20px,3vw,42px);border:1px solid #f1e0d5;border-radius:28px}
+.tools img{display:block;width:100%;border-radius:18px;box-shadow:0 9px 27px #60235c19}
+.tools h1,.tools h2,.tools h3{line-height:1.45;text-align:left;color:#1d3156;margin:0;text-wrap:balance;letter-spacing:0}
+.tools h1{font-size:clamp(25px,3vw,39px);margin-top:7px}
+.tools h1:before,.tools h1:after,.tools h2:before,.tools h2:after{content:none}
+.tools small,.tools .num{color:#6840a5;font-size:15px;letter-spacing:.04em;font-weight:bold}
+.tools .go,.tools button{display:inline-block;background:#5931a0;color:white;padding:12px 21px;font-weight:bold;font-size:16px;border-radius:14px;text-decoration:none;cursor:pointer;border:0;text-align:center}
+.tools .go:hover,.tools button:hover{background:#37216b}
+.tools h2{font-size:clamp(21px,2.5vw,29px);margin:40px 0 18px}
+.tools .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tools section,.tools .sample{background:white;border:1px solid #e6e3ee;border-radius:18px;padding:22px;box-shadow:0 6px 18px #34245908}
+.tools h3{font-size:20px;margin-top:8px}
+.tools p{margin:12px 0 18px}
+.tools section p:last-child{margin-bottom:0}
+.tools .sample{background:#f3f6ff;margin:20px 0}
+.tools pre{font:inherit;white-space:pre-wrap;line-height:1.9;margin:12px 0}
+.tools .links{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:22px 0}
+.tools video{display:block;width:100%;max-width:560px;background:white;border-radius:18px}
+@media(max-width:800px){.tools{font-size:16px;margin-top:14px}.tools .steps,.tools .intro{grid-template-columns:1fr;gap:15px}.tools .navs{gap:7px 15px;font-size:14px}.tools section,.tools .sample{padding:17px}.tools .go{display:block;width:100%;box-sizing:border-box}.tools .intro img{max-width:490px;margin:auto}}
+.tools button[hidden]{display:none}
