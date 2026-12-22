@@ -1,0 +1,32 @@
+html{scroll-behavior:auto}
+.tools [hidden]{display:none}
+.tools .intro{grid-template-columns:minmax(0,1fr) auto}
+.tools .intro p{max-width:35em}
+.tools .intro h1{font-size:clamp(26px,4vw,42px)}
+.tools select{max-width:100%;padding:9px 12px;background:#fff;color:#20315b;border-radius:10px;border:1px solid #a19ab4;font:inherit;font-weight:600}
+#result{display:block;font-size:1.13em;font-weight:bold;color:#593390;margin:12px 0;min-height:3.7em;line-height:1.55}
+#current{display:inline-block;font-size:.9em;margin:9px}
+.tools button:disabled{opacity:.6}
+.dial{position:relative;width:clamp(190px,26vw,292px);margin:10px auto}
+.dial:after{content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%);border:16px solid transparent;border-top:32px solid #b13254}
+#wheel{display:block;width:100%;aspect-ratio:1;background:conic-gradient(from -18deg,#ffd597 0 10%,#ffd0d5 10% 20%,#e2ceff 20% 30%,#b6e2ff 30% 40%,#9be4d3 40% 50%,#ffd597 50% 60%,#ffd0d5 60% 70%,#e2ceff 70% 80%,#b6e2ff 80% 90%,#9be4d3 90%);border:7px solid white;border-radius:50%;box-shadow:0 8px 28px #58357024;transition:transform 2s cubic-bezier(.16,.65,.13,1)}
+@media(prefers-reduced-motion:reduce){#wheel{transition:none}}
+.jump{display:flex;flex-wrap:wrap;gap:7px}
+.jump a{border-radius:24px;background:#fff;border:1px solid #c6dad7;padding:6px 14px;font-size:15px;color:#14635e;text-decoration:none}
+.jump a:hover{background:#def5ed}
+.bank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:22px 0}
+.tools .topic{display:flex;flex-direction:column;scroll-margin-top:15px}
+.tools .topic:target{border-color:#8057bb}
+.tools .topic h2{font-size:22px;margin:0}
+.topic p{font-size:15px;color:#475970}
+.topic ol{padding-left:2em;margin:0 0 18px}
+.topic li{padding:6px 0;line-height:1.5;border-bottom:1px dotted #d8dfe7}
+.topic li::marker{color:#77529e;font-weight:bold}
+.topic .enhanced{margin-top:auto}
+.tools .topic button{padding:10px 14px;font-size:15px;margin:3px 3px 3px 0}
+.tools .copy{background:#e9f7f4;color:#115d57}
+.tools .copy:hover{background:#c3efe9}
+.topic a,.topic [role=status]{display:block;margin-top:6px;font-size:15px}
+.topic textarea{width:100%;font-size:16px}
+#play{scroll-margin-top:8px}
+@media(max-width:800px){.bank,.tools .intro{grid-template-columns:minmax(0,1fr)}.dial{width:156px;grid-row:1}.tools .intro{gap:2px;padding:16px}.tools .intro p{margin:6px 0}.tools .intro small{display:none}#current{margin:8px 3px;font-size:14px}#result{font-size:17px;min-height:0}}
