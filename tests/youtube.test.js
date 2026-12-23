@@ -26,13 +26,14 @@ test("member playback describes the thumbnail, fallback and return path", () => 
   assert.doesNotMatch(guide, /「YouTube動画を開く」/);
   assert.match(member, /「閉じる」/);
   assert.match(member, /「YouTubeで見る」/);
-  assert.match(member, /「すべてのカテゴリ」/);
+  assert.match(member, /「キーワード」.*「全カテゴリ」.*「検索」/);
   assert.doesNotMatch(guide, /「同意して読み込む」|「送信内容と利用規約」|同意後は/);
   assert.match(guide, /YouTube内の広告は、プランやサポーター加入にかかわらず/);
 });
 
 test("member rights confirmation and homepage publication have separate instructions", () => {
   const editor = task("video-edit", "video_edit");
+  assert.match(editor, /「＋ 動画を追加」.*「＋ 追加」/);
   assert.match(editor, /「会員ページに表示する」/);
   assert.match(editor, /権利と出演者の許可/);
   assert.match(editor, /限定公開.*退団後/);

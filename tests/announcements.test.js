@@ -21,7 +21,7 @@ test("scores and videos are reviewed before sending, and comments are per delive
     assert.match(guide, /空欄/);
   }
   const video = task("video-mail","video_notify");
-  assert.match(video, /動画の共有通知/);
+  assert.match(video, /「動画の共有通知」.*「共有通知」/);
   assert.match(video, /会員用の一覧/);
   assert.match(video, /YouTubeのURLは.*貼らず/);
 });
