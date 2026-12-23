@@ -595,13 +595,11 @@
           <details class="task" id="survey-retention" data-topic="survey_retention" open>
             <summary><span>退団後のアンケート回答はどうなる？</span><span class="responsibility">団員・管理者</span></summary>
             <div class="procedure">
-              <p class="conclusion">アンケートの回答と集計は退団後も残ります。記名回答は団員情報との紐付けが外れ、回答者名が表示されなくなります。</p>
-              <ol>
-                <li>在籍中は<strong>「メニュー」</strong>→<strong>「連絡・共有」</strong>→<strong>「アンケート」</strong>を開きます。</li>
-                <li><strong>「回答を依頼されているアンケート」</strong>で題名と回答状況を確認します。</li>
-                <li>自由記述に入力した氏名などは残ります。気になる内容があれば、退団前にアンケートの作成者に相談してください。</li>
-              </ol>
-              <p class="tip">退団後はこの団体の回答を開けません。再入団しても以前の回答とは結び付きません。</p>
+              <p class="conclusion">退団が確定しても回答総数は変わりません。自由記述の扱いは回答形式によって異なります。</p>
+              <p><strong>記名式</strong>　回答を団員情報から切り離し、回答者名を表示しません。短文・長文の自由記述は削除します。選択肢・日付・評価は集計に残ります。</p>
+              <p><strong>匿名式</strong>　回答者と回答内容を結び付けていないため、自由記述も残ります。氏名や連絡先の書き込みにご注意ください。</p>
+              <p><strong>退団前に確認するには</strong>　「メニュー」→「連絡・共有」→「アンケート」を開き、「回答を依頼されているアンケート」で題名と回答状況を確認します。</p>
+              <p class="tip">退団後は以前の回答を開けません。再入団しても以前の回答は引き継がれず、以前のアンケートの再通知先にも自動では戻りません。</p>
               <div class="related"><a href="#survey-inbox">回答できるアンケートが見つからないとき</a><a href="#survey-update">記名式の回答を編集する</a></div>
             </div>
           </details>
@@ -672,6 +670,8 @@
                 <li>見つからないときは、団体名を確認して作成者に相談します。</li>
               </ol>
               <p class="tip">公開後は質問と回答対象を変更できません。</p>
+              <p>記名式の「集計のみ」は、退団などで名前を表示しない回答です。「団員名あり」と合わせて「回答総数」になります。</p>
+              <div class="related"><a href="#survey-retention">退団後のアンケート回答はどうなる？</a></div>
             </div>
           </details>
           <details class="task" id="survey-results" data-topic="survey_results" open>
@@ -681,8 +681,10 @@
               <ol>
                 <li><strong>「メニュー」</strong>→<strong>「連絡・共有」</strong>→<strong>「アンケート」</strong>を開きます。</li>
                 <li><strong>「作成・共同編集しているアンケート」</strong>で<strong>「結果を見る」</strong>を押します。</li>
-                <li><strong>「回答結果」</strong>の<strong>「回答総数」</strong>は退団者の回答を含みます。現在の対象者と回答状況は<strong>「回答対象者一覧」</strong>で確認します。</li>
+                <li><strong>「回答総数」</strong>には退団した方の回答も含まれます。現在の対象者と回答状況は<strong>「回答対象者一覧」</strong>で確認します。</li>
               </ol>
+              <p><strong>記名式の内訳</strong>　退団などで名前を表示しない回答があると「団員名あり」と「集計のみ」に分かれます。「集計のみ」の分は「質問ごとの集計」で確認できます。退団した方の自由記述は削除されます。</p>
+              <p class="tip">たとえば、回答者が1名で、その方が退団した場合、回答総数は1件、団員名ありは0件、集計のみは1件です。</p>
               <p class="tip">匿名式では名前と回答内容を結び付けて表示しません。アンケートを削除すると質問・回答・集計も消え、元に戻せません。</p>
               <div class="related"><a href="#survey-retention">退団後のアンケート回答はどうなる？</a><a href="#survey-remind">未回答者に再通知する</a></div>
             </div>
@@ -987,14 +989,17 @@
           <details class="task" id="member-departure" data-topic="departure" open>
             <summary><span>退団を確定する</span><span class="responsibility">オーナー・管理者</span></summary>
             <div class="procedure">
-              <p class="conclusion">退団すると、この団体の所属や出欠は元に戻せません。アンケートの回答と集計は、団員情報との紐付けを外して残します。</p>
+              <p class="conclusion">退団を確定すると、この団体の所属や個人の出欠記録は元に戻せません。アンケートの集計は残ります。</p>
+              <p class="attention"><strong>確定前にご確認ください。</strong> 記名式の自由記述は削除します。匿名式の自由記述は残ります。</p>
               <ol>
                 <li><strong>「メニュー」</strong>→<strong>「団体管理」</strong>→<strong>「メンバー・権限管理」</strong>で対象者の<strong>「編集」</strong>を押します。</li>
                 <li><strong>「退団手続きへ」</strong>を押します。休団の場合はここで止め、<strong>「有効」</strong>を外して<strong>「保存」</strong>します。</li>
-                <li>団体名と本人を確認します。自由記述に書かれた氏名などは残ります。以前の参加申請が表示されたら、本人の申請かを選びます。</li>
-                <li><strong>「退団」</strong>と入力し<strong>「退団を確定して削除」</strong>を押します。一覧から対象者が消えれば完了です。</li>
+                <li>団体名と本人を確認します。以前の参加申請が表示されたら、本人の申請かを選びます。</li>
+                <li>「退団」と入力し、本人から申請がある場合は<strong>「承認して退団を確定」</strong>、申請がない場合は<strong>「退団を確定して削除」</strong>を押します。一覧から対象者が消えれば完了です。</li>
               </ol>
-              <p class="attention">中止は<strong>「編集へ戻る」</strong>。管理者は一般団員・編集者、オーナーは管理者も手続きできます。本人・オーナー・システム管理者は対象外です。他団体とアカウントは残ります。</p>
+              <p>確定せずに戻るには、申請がある場合は<strong>「退団申請一覧へ」</strong>、申請がない場合は<strong>「編集へ戻る」</strong>を押します。</p>
+              <p>管理者は一般団員・編集者、オーナーは管理者も手続きできます。本人・オーナー・システム管理者は対象外です。他団体の所属とアカウントは残ります。</p>
+              <p class="tip">最後の団体を退団した方は、次に「退団が完了しました」と表示されたら<strong>「残してマイページへ」</strong>を押します。退団でアカウントが自動削除されることはありません。</p>
               <div class="related"><a href="#survey-retention">退団後のアンケート回答はどうなる？</a><a href="#permissions">メンバーの権限を確認する</a><a href="#access">操作ボタンが見つからないとき</a></div>
             </div>
           </details>

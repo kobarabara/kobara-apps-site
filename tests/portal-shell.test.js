@@ -12,6 +12,25 @@ test("guide names both ways to open the butler", () => {
   assert.match(section("help"), /ページ下部.*「こばら執事に聞く」.*「メニュー」/);
   assert.match(section("help"), /「この画面の使い方」.*「操作から探す」/);
 });
+test("survey retention distinguishes named and anonymous text wherever departure is explained", () => {
+  const retention = section("survey-retention");
+  assert.match(retention, /記名式.*回答者名.*自由記述は削除.*選択肢・日付・評価は集計/);
+  assert.match(retention, /匿名式.*自由記述も残ります/);
+  assert.match(retention, /再入団しても.*再通知先にも自動では戻りません/);
+  const departure = section("member-departure");
+  assert.match(departure, /記名式の自由記述は削除.*匿名式の自由記述は残ります/);
+  assert.match(departure, /申請がある場合は「承認して退団を確定」.*申請がない場合は「退団を確定して削除」/);
+  assert.match(departure, /「退団申請一覧へ」.*「編集へ戻る」/);
+  assert.match(departure, /最後の団体.*「残してマイページへ」/);
+  assert.doesNotMatch(guide, /自由記述に(入力した|書かれた)氏名などは残ります/);
+});
+test("survey guide explains why the total may exceed the list of names", () => {
+  const results = section("survey-results");
+  assert.match(section("survey-access"), /集計のみ.*名前を表示しない回答.*団員名あり.*回答総数/);
+  assert.match(results, /「回答総数」.*退団.*「回答対象者一覧」/);
+  assert.match(results, /「団員名あり」.*「集計のみ」.*「質問ごとの集計」/);
+  assert.match(results, /匿名式では名前と回答内容を結び付けて表示しません/);
+});
 test("homepage instructions follow the page order and distinguish the public album from editing", () => {
   const top = section("hp-top");
   assert.match(top, /ロゴのすぐ下.*「トップ写真・スライドショー」/);
