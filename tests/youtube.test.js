@@ -14,10 +14,12 @@ function task(anchor, topic) {
   return sections[1].split("</details>")[0].replace(/<[^>]*>/g, "");
 }
 
-test("member playback describes the consent step, offline fallback and return path", () => {
+test("member playback describes the thumbnail, fallback and return path", () => {
   const member = task("video", "videos");
   assert.match(member, /Freeを含む全プラン/);
-  assert.match(member, /再生枠.*「送信内容と利用規約」.*「同意して読み込む」/);
+  assert.match(member, /サムネイル.*中央.*「▶」.*画像が出なくても/);
+  assert.match(member, /動画の画像はYouTubeから読み込みます。.*「YouTube動画について」/);
+  assert.doesNotMatch(member, /IPアドレス|動画ID|端末情報|参照元のサイト/);
   assert.match(member, /同じ枠.*YouTubeの再生ボタン/);
   assert.match(member, /別の動画.*前の動画は止まります/);
   assert.match(member, /公開HP.*同じ手順/);
@@ -25,7 +27,7 @@ test("member playback describes the consent step, offline fallback and return pa
   assert.match(member, /「閉じる」/);
   assert.match(member, /「YouTubeで見る」/);
   assert.match(member, /「すべてのカテゴリ」/);
-  assert.doesNotMatch(member, /画像を押し|サムネイルを押/);
+  assert.doesNotMatch(guide, /「同意して読み込む」|「送信内容と利用規約」|同意後は/);
   assert.match(guide, /YouTube内の広告は、プランやサポーター加入にかかわらず/);
 });
 
@@ -36,7 +38,7 @@ test("member rights confirmation and homepage publication have separate instruct
   assert.match(editor, /限定公開.*退団後/);
   const homepage = task("hp-video", "hp_video");
   assert.match(homepage, /「公開HPに掲載する」/);
-  assert.match(homepage, /再生枠.*「同意して読み込む」.*再生ボタン/);
+  assert.match(homepage, /サムネイル中央の「▶」.*同じ枠.*再生ボタン/);
   assert.match(homepage, /チェックを外し/);
   assert.match(homepage, /公開動画と限定公開動画/);
   assert.match(homepage, /限定公開でも、URLを知っている人は誰でも視聴・再共有/);
@@ -61,8 +63,9 @@ test("terms and privacy anchors link the external policies, data flows and conta
   assert.match(privacy, /href="https:\/\/policies.google.com\/privacy"/);
   assert.match(terms, /公開動画・限定公開動画/);
   assert.match(privacy, /事前送信しません/);
-  assert.match(privacy, /「同意して読み込む」.*プライバシー強化モード/);
+  assert.match(privacy, /サムネイルを表示するとき.*再生ボタンを押す前.*i\.ytimg\.com.*動画ID.*画像の届け先.*IPアドレス.*参照元のページのURLを送らない/);
+  assert.match(privacy, /再生ボタンを押したとき.*プライバシー強化モード/);
   assert.doesNotMatch(privacy, /YouTube Data API v3/);
   assert.match(privacy, /動画ID.*IPアドレス.*Cookie/);
-  assert.match(privacy, /同意しないとき.*再生枠を表示しただけではYouTubeのプレーヤーを読み込みません/);
+  assert.doesNotMatch(privacy, /同意しないとき|同意して読み込む|読み込むたびに同意/);
 });
