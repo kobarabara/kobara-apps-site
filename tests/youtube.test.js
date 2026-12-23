@@ -17,7 +17,11 @@ function task(anchor, topic) {
 test("member playback describes the consent step, offline fallback and return path", () => {
   const member = task("video", "videos");
   assert.match(member, /Freeを含む全プラン/);
-  assert.match(member, /「YouTube動画を開く」.*「同意して読み込む」/);
+  assert.match(member, /再生枠.*「送信内容と利用規約」.*「同意して読み込む」/);
+  assert.match(member, /同じ枠.*YouTubeの再生ボタン/);
+  assert.match(member, /別の動画.*前の動画は止まります/);
+  assert.match(member, /公開HP.*同じ手順/);
+  assert.doesNotMatch(guide, /「YouTube動画を開く」/);
   assert.match(member, /「閉じる」/);
   assert.match(member, /「YouTubeで見る」/);
   assert.match(member, /「すべてのカテゴリ」/);
@@ -32,6 +36,7 @@ test("member rights confirmation and homepage publication have separate instruct
   assert.match(editor, /限定公開.*退団後/);
   const homepage = task("hp-video", "hp_video");
   assert.match(homepage, /「公開HPに掲載する」/);
+  assert.match(homepage, /再生枠.*「同意して読み込む」.*再生ボタン/);
   assert.match(homepage, /チェックを外し/);
   assert.match(homepage, /公開動画と限定公開動画/);
   assert.match(homepage, /限定公開でも、URLを知っている人は誰でも視聴・再共有/);
@@ -59,5 +64,5 @@ test("terms and privacy anchors link the external policies, data flows and conta
   assert.match(privacy, /「同意して読み込む」.*プライバシー強化モード/);
   assert.doesNotMatch(privacy, /YouTube Data API v3/);
   assert.match(privacy, /動画ID.*IPアドレス.*Cookie/);
-  assert.match(privacy, /同意しないとき/);
+  assert.match(privacy, /同意しないとき.*再生枠を表示しただけではYouTubeのプレーヤーを読み込みません/);
 });
